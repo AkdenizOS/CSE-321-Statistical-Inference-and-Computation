@@ -39,6 +39,54 @@ The course is organized as eight topics, not fourteen weekly slots.
 
 Topics 1-6 are the midterm scope; 7-8 are added for the final.
 
+## Fall 2026-2027
+
+In this term the course is an applied inference course that starts where CSE 122
+stopped, at hypothesis testing; topics 1-5 above are its prerequisite. Source:
+[course information](resources/2026-2027-fall/00-course-info.pdf).
+
+**Instructor:** Prof. Dr. Alper Bilge · **Teaching assistant:** Melih Öz · melihoz@akdeniz.edu.tr
+**Time:** Fridays 09:30 · **Location:** D206 · no separate laboratory session
+
+| Component | Weight |
+|-----------|--------|
+| Notebook submission | 20% |
+| Midterm | 30% |
+| Final | 50% |
+
+No project. A guided Jupyter notebook is released every week and handed in as an
+`.ipynb` file. Notebooks are checked for effort, not marked for correctness: a wrong
+answer costs nothing, but the notebook has to show attempted cells, code you wrote
+yourself and an answer to the interpretation question. Worked solutions are released
+after the deadline. You may discuss assignments with classmates, not solve them together.
+
+| Week | Topic | Reading (McClave & Sincich) | Material |
+|------|-------|-----------------------------|----------|
+| 1 | Introduction and bridge; descriptive vs. inferential statistics | Ch. 1 | [slides](resources/2026-2027-fall/01-from-description-to-inference.pdf) · [topic 1](weeks/01-statistics-and-statistical-thinking.md) |
+| 2 | Probability toolkit and sampling distributions; the CLT | Ch. 6 | [slides](resources/2026-2027-fall/02-probability-toolkit-and-sampling-distributions.pdf) · [notebook](resources/2026-2027-fall/notebooks/week02_sampling_distributions.ipynb) (due Oct 16) · [topic 6](weeks/06-sampling-distributions.md) |
+| 3 | Hypothesis testing I: framework, p-values, z and t tests | §8.1–8.5 | [slides](resources/2026-2027-fall/03-hypothesis-testing-i.pdf) · [notebook](resources/2026-2027-fall/notebooks/week03_hypothesis_testing.ipynb) (due Oct 19) · [topic 8](weeks/08-hypothesis-testing.md) |
+| 4 | Hypothesis testing II: proportion and variance tests, power | §8.6–8.8 | [slides](resources/2026-2027-fall/04-hypothesis-testing-ii.pdf) · [notebook](resources/2026-2027-fall/notebooks/week04_power_and_sample_size.ipynb) (due Nov 6) · [topic 8](weeks/08-hypothesis-testing.md) |
+| 5 | Two-sample inference I: independent means, pooled vs. Welch | §9.1–9.2 | |
+| 6 | Two-sample inference II: paired, proportions, variances | §9.3–9.6 | |
+| 7 | Categorical data: goodness of fit, contingency tables | Ch. 13 | |
+| 8 | **Midterm examination** | | |
+| 9 | Experimental design and ANOVA I: completely randomised design | §10.1–10.3 | |
+| 10 | ANOVA II: randomised block and two-factor factorial designs | §10.4–10.5 | |
+| 11 | Simple linear regression and correlation | Ch. 11 | |
+| 12 | Multiple regression I: building and interpreting the model | §12.1–12.7 | |
+| 13 | Multiple regression II: model comparison and diagnostics | §12.8–12.12 | |
+| 14 | Nonparametric methods; review and wrap-up | Ch. 14 | |
+
+The schedule is tentative. Notebooks run with the packages in
+[`requirements.txt`](resources/2026-2027-fall/notebooks/requirements.txt), locally in VS Code or in Colab.
+
+Question banks for weeks 1–4 are in [`resources/2026-2027-fall/examples/`](resources/2026-2027-fall/examples/).
+
+| Set | Full version | Questions only |
+|-----|--------------|----------------|
+| Question Bank 1 | [PDF](resources/2026-2027-fall/examples/question-bank-1-weeks-01-04.pdf) | [PDF](resources/2026-2027-fall/examples/question-bank-1-weeks-01-04-questions-only.pdf) |
+| Question Bank 2 | [PDF](resources/2026-2027-fall/examples/question-bank-2-weeks-01-04.pdf) | [PDF](resources/2026-2027-fall/examples/question-bank-2-weeks-01-04-questions-only.pdf) |
+
 ## How to study with this repository
 
 **1. Open the topic you are on** in [`weeks/`](weeks/). Each note gives the goals,
@@ -53,7 +101,9 @@ and the instructor's own lecture note for that chapter.
 
 **3. Practice with [`exams/prep/`](exams/prep/) first.** `problems-for-midterm.pdf`
 and `problems-for-final.pdf` come from the instructor — they are the closest thing
-to knowing what will be asked.
+to knowing what will be asked. Both sets cover the probability topics (1-6) and hold
+no hypothesis-testing questions; for Fall 2026-2027 practice from the McClave & Sincich
+exercises of Ch. 6 and Ch. 8 and the released notebook solutions.
 
 **4. Then [`exams/practice/`](exams/practice/)** for extra sets from other courses
 and universities, and [`exams/`](exams/README.md) for photographs of real papers.
@@ -69,7 +119,7 @@ README.md        This page
 course-info.md   Resource map (textbook page offsets, topic → chapter), Turkish ↔ English glossary
 weeks/NN-*.md    One file per topic: the shared plan on top, everyone's notes below
 exams/           Photographs of real papers, prep/ (the instructor's pre-exam problem sets), practice/ (practice exams from elsewhere)
-resources/       books/ (McClave & Sincich official, Walpole supplementary), lecture-notes/ (the instructor's slides, chapter by chapter), supplement/ (topic summaries, descriptive statistics through hypothesis testing)
+resources/       books/ (McClave & Sincich official, Walpole supplementary), lecture-notes/ (the instructor's slides, chapter by chapter), supplement/ (topic summaries, descriptive statistics through hypothesis testing), 2026-2027-fall/ (that term's course information, weekly slides, notebooks/, examples/)
 ```
 
 ## Taking notes
@@ -105,7 +155,7 @@ shared plan — which is the point.
 
 | Term | Instructor | Schedule | Midterm | Final | Notes |
 |------|-----------|----------|---------|-------|-------|
-| Fall 2026-2027 | TBD — fill in during week 1 | TBD | TBD | TBD | Efe — in every week file |
+| Fall 2026-2027 | Prof. Dr. Alper Bilge | Fridays 09:30, D206 | Week 8 | TBD | [Schedule, assessment and material](#fall-2026-2027); Efe — in every week file |
 
 ## Contributing
 

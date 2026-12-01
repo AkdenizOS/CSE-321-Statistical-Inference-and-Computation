@@ -1,0 +1,19 @@
+# CSE 321 notebooks: Python packages
+# Recommended: Python 3.11. The first cell of each notebook checks your versions.
+#
+# Week 2 notebook tested on 2 Oct 2026 (student and solution versions, every cell):
+#   Python 3.11.13   numpy 1.26.4   matplotlib 3.10.3   ipykernel 6.29.5   (Jupyter kernel)
+#   Python 3.11.15   numpy 1.26.4   matplotlib 3.9.2    ipykernel 7.3.0    (Jupyter kernel)
+#   Python 3.10.18   numpy 2.2.6    matplotlib 3.10.7   ipykernel 7.0.1    (Jupyter kernel)
+#   Python 3.9.9     numpy 2.0.2    matplotlib 3.9.4                       (cells run as a script)
+#
+# Week 3 and Week 4 notebooks tested on 5 Oct 2026 (student and solution versions, every cell):
+#   Python 3.11.13   numpy 1.26.4   scipy 1.16.0   matplotlib 3.10.3   (Jupyter kernel)
+#   Python 3.11.15   numpy 1.26.4   scipy 1.14.1   matplotlib 3.9.2    (Jupyter kernel)
+#   Python 3.10.18   numpy 2.2.6    scipy 1.15.3   matplotlib 3.10.7   (Jupyter kernel)
+#
+# Install:  pip install -r requirements.txt
+numpy>=1.26,<3
+scipy>=1.11,<2
+matplotlib>=3.9,<4
+ipykernel>=6.29

@@ -18,6 +18,7 @@
 - [McClave & Sincich — Ch. 1 (statistics, data, and statistical thinking)](../resources/books/mcclave-sincich-statistics-13e.pdf#page=31)
 - [Walpole — Ch. 1 (introduction to statistics and data analysis)](../resources/books/walpole-probability-and-statistics-9e.pdf#page=22)
 - [Lecture note 01](../resources/lecture-notes/01-chapter-01.pdf)
+- [Fall 2026-2027 week 1 slides — From Description to Inference](../resources/2026-2027-fall/01-from-description-to-inference.pdf)
 
 ## Practice
 - [ ] Work the end-of-chapter exercises in McClave & Sincich

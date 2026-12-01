@@ -20,6 +20,8 @@
 - [McClave & Sincich — Ch. 8 (tests of hypothesis)](../resources/books/mcclave-sincich-statistics-13e.pdf#page=398)
 - [Walpole — Ch. 10 (one- and two-sample tests of hypotheses)](../resources/books/walpole-probability-and-statistics-9e.pdf#page=340)
 - [Supplement 7 (hypothesis testing)](../resources/supplement/7%20Hypothesis%20Testing.pdf)
+- [Fall 2026-2027 week 3 slides — Hypothesis Testing I](../resources/2026-2027-fall/03-hypothesis-testing-i.pdf) · [notebook](../resources/2026-2027-fall/notebooks/week03_hypothesis_testing.ipynb)
+- [Fall 2026-2027 week 4 slides — Hypothesis Testing II](../resources/2026-2027-fall/04-hypothesis-testing-ii.pdf) · [notebook](../resources/2026-2027-fall/notebooks/week04_power_and_sample_size.ipynb)
 
 ## Practice
 - [ ] Work the end-of-chapter exercises in McClave & Sincich

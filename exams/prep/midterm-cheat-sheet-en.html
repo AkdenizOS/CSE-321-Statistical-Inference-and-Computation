@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CSE 321 Midterm Cheat Sheet</title>
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 8mm; }
+  :root { --ink: #1d1d1f; --pen: #1f3f8f; --rule: #e6e9f0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #fff; color: var(--ink); }
+  body {
+    font-family: "Patrick Hand", "Comic Sans MS", cursive;
+    font-size: 14.2px; line-height: 1.24;
+  }
+  .page {
+    width: 194mm; height: 281mm; overflow: hidden;
+    background-image: repeating-linear-gradient(to bottom, transparent 0 17px, var(--rule) 17px 17.6px);
+  }
+  h1 {
+    font-family: "Caveat", cursive; font-size: 30px; margin: 0 0 3px; color: var(--pen);
+    border-bottom: 1.5px solid var(--pen);
+  }
+  h1 small { font-family: "Patrick Hand", cursive; font-size: 15px; color: var(--ink); }
+  .cols { column-count: 3; column-gap: 9px; column-rule: 1px dashed #c9cfdc; }
+  h2 {
+    font-family: "Caveat", cursive; font-size: 21px; color: var(--pen);
+    margin: 5px 0 1px; break-after: avoid;
+  }
+  .box { break-inside: avoid; margin-bottom: 3px; }
+  p { margin: 0 0 2px; }
+  .f { font-size: 15.4px; margin: 1px 0 1px 6px; }
+  .n { color: #555; font-size: 13px; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; margin: 1px 0 3px; }
+  td, th { border: 1px solid #9aa3b5; padding: 0 3px; text-align: left; vertical-align: top; }
+  th { font-weight: normal; color: var(--pen); }
+  ul { margin: 0 0 2px; padding-left: 13px; }
+  li { margin: 0; }
+  b { color: var(--pen); font-weight: normal; text-decoration: underline; text-underline-offset: 2px; }
+</style>
+</head>
+<body>
+<div class="page">
+<h1>CSE 321 · Midterm cheat sheet <small>(Weeks 1–4)</small></h1>
+<div class="cols">
+
+<div class="box">
+<h2>Symbols</h2>
+<table>
+<tr><td>μ / x̄</td><td>population mean / sample mean</td></tr>
+<tr><td>σ / s</td><td>population / sample std. deviation</td></tr>
+<tr><td>σ² / s²</td><td>variance (std. dev. squared)</td></tr>
+<tr><td>p / p̂</td><td>population / sample proportion</td></tr>
+<tr><td>μ₀, p₀, σ₀</td><td>value claimed by H₀</td></tr>
+<tr><td>n</td><td>sample size (observations in one sample)</td></tr>
+<tr><td>SE</td><td>standard error = spread of a statistic</td></tr>
+<tr><td>df</td><td>degrees of freedom = n − 1</td></tr>
+<tr><td>α</td><td>significance level = P(Type I)</td></tr>
+<tr><td>β</td><td>P(Type II), power = 1 − β</td></tr>
+</table>
+</div>
+
+<div class="box">
+<h2>1 · Describing data</h2>
+<p><b>Parameter</b>: fixed, unknown (μ, σ, p). <b>Statistic</b>: from the sample, varies (x̄, s, p̂).</p>
+<p class="f">x̄ = Σx / n &nbsp;&nbsp; median = middle of sorted data</p>
+<p class="f">s² = Σ(x − x̄)² / (n − 1) &nbsp;&nbsp; s = √s²</p>
+<p class="n">n − 1 makes s² an unbiased estimator of σ².</p>
+<p class="f">z = (x − μ) / σ → how many std. devs away</p>
+<p class="f">IQR = Q3 − Q1</p>
+<p class="f">outlier: &lt; Q1 − 1.5·IQR &nbsp;or&nbsp; &gt; Q3 + 1.5·IQR</p>
+<table>
+<tr><th></th><th>Chebyshev (any data)</th><th>Empirical (bell)</th></tr>
+<tr><td>±1s</td><td>no guarantee</td><td>≈ 68%</td></tr>
+<tr><td>±2s</td><td>at least 75%</td><td>≈ 95%</td></tr>
+<tr><td>±3s</td><td>at least 89%</td><td>≈ 99.7%</td></tr>
+</table>
+<p class="n">Chebyshev: at least 1 − 1/k². Skewed: mean moves toward the tail, median does not.</p>
+</div>
+
+<div class="box">
+<h2>Data &amp; sampling</h2>
+<p><b>Qualitative</b> (categories) · <b>Quantitative</b> (numbers)</p>
+<p>Sources: published · designed experiment (we assign) · observational (we only watch)</p>
+<p>Simple random: everyone has an equal chance · <b>stratified</b>: split into groups, sample from each · <b>cluster</b>: pick groups, take everyone in them · <b>systematic</b>: every k-th</p>
+<p>Bias: <b>selection</b> (sample not representative) · <b>nonresponse</b> (non-responders differ) · <b>measurement</b> (bad instrument/question)</p>
+<p class="n">Only a random sample supports inference. Charts: does the axis start at 0? Was the data cherry-picked?</p>
+</div>
+
+<div class="box">
+<h2>2 · Variables &amp; SE</h2>
+<p class="f">E(X ± Y) = μₓ ± μᵧ</p>
+<p class="f">Var(X ± Y) = σₓ² + σᵧ² ± 2·Cov(X,Y)</p>
+<p class="n">Independent → Cov = 0 → variances <b>add</b>, even for a difference. Never add std. devs!</p>
+<p class="f">s<sub>xy</sub> = Σ(x − x̄)(y − ȳ) / (n − 1)</p>
+<p class="f">r = s<sub>xy</sub> / (sₓ · sᵧ) &nbsp; −1 ≤ r ≤ 1, no units</p>
+<p class="n">r: direction + strength of a linear relationship. Correlation ≠ causation.</p>
+<p class="f">SE(x̄) = σ / √n &nbsp;(no σ → s / √n)</p>
+<p class="n">n × 4 → SE ÷ 2. Std. dev. does not change with n; SE does.</p>
+<p><b>CLT</b>: for large n, the distribution of x̄ ≈ normal, centre μ, spread σ/√n. A single observation does not become normal. n must grow, not the number of repetitions.</p>
+<p class="f">SE(p̂) = √( p(1 − p) / n ) &nbsp; condition: np, n(1−p) ≥ 15</p>
+<p><b>Bootstrap</b>: resample our data with replacement → statistic → its SD = SE estimate. <b>Monte Carlo</b>: generate data from an assumed model.</p>
+<p><b>Good estimator</b>: unbiased + small variance.</p>
+</div>
+
+<div class="box">
+<h2>3 · Test logic</h2>
+<p>H₀: always "=" &nbsp;·&nbsp; Hₐ: what you want to show; &gt; (upper), &lt; (lower), ≠ (two-tailed)</p>
+<p>Steps: <b>H₀/Hₐ → condition → statistic → p or critical value → sentence</b></p>
+<p class="f">statistic = (estimate − H₀ value) / SE</p>
+<p><b>p-value</b>: "If H₀ were true, how likely would a result at least this extreme be?" Small → the data hardly fit H₀ → evidence against H₀. p = 0.03 does <u>not</u> mean "H₀ is true with probability 3%".</p>
+<p>p ≤ α → <b>reject</b> H₀ ("there is enough evidence that …")<br>
+p &gt; α → <b>fail to reject</b> ("not enough evidence"). Never "accept H₀".</p>
+<p class="n">Two-tailed: p = 2 × one-tail area.</p>
+<table>
+<tr><th></th><th>H₀ true</th><th>H₀ false</th></tr>
+<tr><td>reject</td><td>Type I (α)</td><td>correct (power)</td></tr>
+<tr><td>fail to reject</td><td>correct</td><td>Type II (β)</td></tr>
+</table>
+<p class="n">α ↓ → β ↑. Power ↑: n ↑, α ↑, true difference ↑, σ ↓.</p>
+</div>
+
+<div class="box">
+<h2>Tests for a mean</h2>
+<p class="f">n ≥ 30: &nbsp;z = (x̄ − μ₀) / (s / √n)</p>
+<p class="f">n &lt; 30: &nbsp;t = (x̄ − μ₀) / (s / √n), df = n − 1</p>
+<p class="n">t condition: population ≈ normal. t has heavier tails → larger critical value than z. Give p from the table as a range (0.02 &lt; p &lt; 0.05).</p>
+<table>
+<tr><th>α</th><th>one-tailed z</th><th>two-tailed z</th></tr>
+<tr><td>0.10</td><td>1.282</td><td>1.645</td></tr>
+<tr><td>0.05</td><td>1.645</td><td>1.96</td></tr>
+<tr><td>0.01</td><td>2.326</td><td>2.576</td></tr>
+</table>
+</div>
+
+<div class="box">
+<h2>4 · Proportion &amp; variance tests</h2>
+<p class="f">z = (p̂ − p₀) / √( p₀(1 − p₀) / n )</p>
+<p class="n">Use p₀ in the SE (we assume H₀), not p̂. Condition: np₀ ≥ 15 and n(1−p₀) ≥ 15. If it fails → <b>exact binomial</b> test.</p>
+<p class="f">χ² = (n − 1)s² / σ₀², &nbsp;df = n − 1</p>
+<p class="n">Never negative, right-skewed, mean = df. Data <u>must</u> be normal; a larger n does not fix that.</p>
+</div>
+
+<div class="box">
+<h2>Power, n, CI</h2>
+<p>Computing β: (1) cut-off under H₀: x̄* = μ₀ + z<sub>α</sub>·SE &nbsp;(2) under the true μₐ: z = (x̄* − μₐ)/SE &nbsp;(3) β = P(x̄ &lt; x̄*) = left area. <span class="n">(upper-tailed test)</span></p>
+<p class="f">n = ( (z<sub>α</sub> + z<sub>β</sub>) · σ / δ )² &nbsp; ↑ round up</p>
+<p class="n">δ: difference to detect. Two-tailed: use z<sub>α/2</sub>. Power 0.80 → z<sub>β</sub> = 0.842. Halve δ → n × 4.</p>
+<p class="f">CI: x̄ ± z*·SE &nbsp;(small n: t*)</p>
+<p class="f">CI proportion: p̂ ± z*·√( p̂(1 − p̂) / n )</p>
+<p class="n">95% CI excludes μ₀ ⇔ two-tailed test rejects at α = 0.05.</p>
+<p><b>Significant ≠ important</b>: with a large n even a tiny difference gives a small p. Look at the effect size.</p>
+<p><b>Bonferroni</b>: m tests → each at α / m. P(any false alarm) ≤ α, power drops.</p>
+</div>
+
+<div class="box">
+<h2>Which test?</h2>
+<table>
+<tr><th>Testing</th><th>Statistic</th><th>Condition</th></tr>
+<tr><td>mean, n ≥ 30</td><td>z</td><td>random sample</td></tr>
+<tr><td>mean, n &lt; 30</td><td>t, n−1 df</td><td>pop. ≈ normal</td></tr>
+<tr><td>proportion</td><td>z</td><td>np₀, n(1−p₀) ≥ 15</td></tr>
+<tr><td>variance</td><td>χ², n−1 df</td><td>normal (strict)</td></tr>
+</table>
+<p class="n">Write the condition first, then compute.</p>
+</div>
+
+<div class="box">
+<h2>Example: t test (Q17)</h2>
+<p>μ₀ = 3.70 · n = 16 · x̄ = 3.655 · s = 0.08 · α = 0.05, two-tailed</p>
+<p class="f">H₀: μ = 3.70 &nbsp; Hₐ: μ ≠ 3.70</p>
+<p class="f">SE = 0.08 / √16 = 0.02</p>
+<p class="f">t = (3.655 − 3.70) / 0.02 = −2.25, df = 15</p>
+<p class="f">|t| = 2.25 &gt; 2.131 → reject H₀</p>
+<p class="n">2.131 &lt; 2.25 &lt; 2.602 → one tail 0.01–0.025 → ×2 → 0.02 &lt; p &lt; 0.05</p>
+</div>
+
+</div>
+</div>
+</body>
+</html>

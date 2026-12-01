@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>CSE 321 Vize Cheat Sheet</title>
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 8mm; }
+  :root { --ink: #1d1d1f; --pen: #1f3f8f; --rule: #e6e9f0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #fff; color: var(--ink); }
+  body {
+    font-family: "Patrick Hand", "Comic Sans MS", cursive;
+    font-size: 14.2px; line-height: 1.24;
+  }
+  .page {
+    width: 194mm; height: 281mm; overflow: hidden;
+    background-image: repeating-linear-gradient(to bottom, transparent 0 17px, var(--rule) 17px 17.6px);
+  }
+  h1 {
+    font-family: "Caveat", cursive; font-size: 30px; margin: 0 0 3px; color: var(--pen);
+    border-bottom: 1.5px solid var(--pen);
+  }
+  h1 small { font-family: "Patrick Hand", cursive; font-size: 15px; color: var(--ink); }
+  .cols { column-count: 3; column-gap: 9px; column-rule: 1px dashed #c9cfdc; }
+  h2 {
+    font-family: "Caveat", cursive; font-size: 21px; color: var(--pen);
+    margin: 5px 0 1px; break-after: avoid;
+  }
+  .box { break-inside: avoid; margin-bottom: 3px; }
+  p { margin: 0 0 2px; }
+  .f { font-size: 15.4px; margin: 1px 0 1px 6px; }
+  .n { color: #555; font-size: 13px; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; margin: 1px 0 3px; }
+  td, th { border: 1px solid #9aa3b5; padding: 0 3px; text-align: left; vertical-align: top; }
+  th { font-weight: normal; color: var(--pen); }
+  ul { margin: 0 0 2px; padding-left: 13px; }
+  li { margin: 0; }
+  b { color: var(--pen); font-weight: normal; text-decoration: underline; text-underline-offset: 2px; }
+</style>
+</head>
+<body>
+<div class="page">
+<h1>CSE 321 · Vize cheat sheet <small>(Hafta 1–4)</small></h1>
+<div class="cols">
+
+<div class="box">
+<h2>Semboller</h2>
+<table>
+<tr><td>μ / x̄</td><td>population mean / sample mean</td></tr>
+<tr><td>σ / s</td><td>population / sample std. deviation</td></tr>
+<tr><td>σ² / s²</td><td>variance (std. dev.'in karesi)</td></tr>
+<tr><td>p / p̂</td><td>population / sample proportion (oran)</td></tr>
+<tr><td>μ₀, p₀, σ₀</td><td>H₀'da iddia edilen değer</td></tr>
+<tr><td>n</td><td>sample size (bir sample'daki gözlem)</td></tr>
+<tr><td>SE</td><td>standard error = istatistiğin yayılımı</td></tr>
+<tr><td>df</td><td>degrees of freedom = n − 1</td></tr>
+<tr><td>α</td><td>significance level = P(Type I)</td></tr>
+<tr><td>β</td><td>P(Type II), power = 1 − β</td></tr>
+</table>
+</div>
+
+<div class="box">
+<h2>1 · Veriyi özetlemek</h2>
+<p><b>Parameter</b> sabit, bilinmez (μ, σ, p). <b>Statistic</b> sample'dan, değişir (x̄, s, p̂).</p>
+<p class="f">x̄ = Σx / n &nbsp;&nbsp; median = sıralı ortadaki</p>
+<p class="f">s² = Σ(x − x̄)² / (n − 1) &nbsp;&nbsp; s = √s²</p>
+<p class="n">n − 1: s²'yi σ² için unbiased yapar.</p>
+<p class="f">z = (x − μ) / σ → kaç std. dev. uzakta</p>
+<p class="f">IQR = Q3 − Q1</p>
+<p class="f">outlier: &lt; Q1 − 1,5·IQR &nbsp;veya&nbsp; &gt; Q3 + 1,5·IQR</p>
+<table>
+<tr><th></th><th>Chebyshev (her veri)</th><th>Empirical (çan)</th></tr>
+<tr><td>±1s</td><td>garanti yok</td><td>≈ %68</td></tr>
+<tr><td>±2s</td><td>en az %75</td><td>≈ %95</td></tr>
+<tr><td>±3s</td><td>en az %89</td><td>≈ %99,7</td></tr>
+</table>
+<p class="n">Chebyshev: en az 1 − 1/k². Skewed: mean kuyruğa kayar, median kaymaz.</p>
+</div>
+
+<div class="box">
+<h2>Veri &amp; örnekleme</h2>
+<p><b>Qualitative</b> (kategori) · <b>Quantitative</b> (sayı)</p>
+<p>Kaynak: published · designed experiment (biz atarız) · observational (sadece izleriz)</p>
+<p>Simple random: herkesin şansı eşit · <b>stratified</b>: gruplara böl, her gruptan seç · <b>cluster</b>: grupları seç, içindekilerin hepsi · <b>systematic</b>: her k'ıncı</p>
+<p>Bias: <b>selection</b> (sample temsil etmiyor) · <b>nonresponse</b> (cevap vermeyenler farklı) · <b>measurement</b> (ölçüm/soru hatalı)</p>
+<p class="n">Sadece random sample çıkarım yapmayı destekler. Grafik: eksen 0'dan başlamıyor mu, veri seçilmiş mi?</p>
+</div>
+
+<div class="box">
+<h2>2 · Değişkenler &amp; SE</h2>
+<p class="f">E(X ± Y) = μₓ ± μᵧ</p>
+<p class="f">Var(X ± Y) = σₓ² + σᵧ² ± 2·Cov(X,Y)</p>
+<p class="n">Bağımsız → Cov = 0 → çıkarmada da variance'lar <b>toplanır</b>. Std. dev.'leri toplama!</p>
+<p class="f">s<sub>xy</sub> = Σ(x − x̄)(y − ȳ) / (n − 1)</p>
+<p class="f">r = s<sub>xy</sub> / (sₓ · sᵧ) &nbsp; −1 ≤ r ≤ 1, birimsiz</p>
+<p class="n">r doğrusal ilişkinin yönü + gücü. Correlation ≠ causation.</p>
+<p class="f">SE(x̄) = σ / √n &nbsp;(σ yoksa s / √n)</p>
+<p class="n">n × 4 → SE ÷ 2. Std. dev. n ile değişmez, SE değişir.</p>
+<p><b>CLT</b>: n büyükse x̄'lerin dağılımı ≈ normal, merkezi μ, yayılımı σ/√n. Tek gözlem normal olmaz. Tekrar sayısı değil, n büyümeli.</p>
+<p class="f">SE(p̂) = √( p(1 − p) / n ) &nbsp; koşul: np, n(1−p) ≥ 15</p>
+<p><b>Bootstrap</b>: elimizdeki veriden yerine koyarak tekrar seç → istatistik → SD'si = SE tahmini. <b>Monte Carlo</b>: varsayılan modelden veri üret.</p>
+<p><b>Good estimator</b>: unbiased + küçük variance.</p>
+</div>
+
+<div class="box">
+<h2>3 · Test mantığı</h2>
+<p>H₀: hep "=" &nbsp;·&nbsp; Hₐ: kanıtlamak istediğin; &gt; (sağ), &lt; (sol), ≠ (iki kuyruk)</p>
+<p>Adımlar: <b>H₀/Hₐ → koşul → istatistik → p veya kritik değer → cümle</b></p>
+<p class="f">istatistik = (tahmin − H₀ değeri) / SE</p>
+<p><b>p-value</b>: "H₀ doğru olsaydı, elimdeki kadar (ya da daha) uç bir sonucu görme şansım ne olurdu?" Küçükse → bu veri H₀ ile zor uyuşuyor → H₀'a karşı kanıt. p = 0,03, "H₀ %3 ihtimalle doğru" demek <u>değil</u>.</p>
+<p>p ≤ α → H₀ <b>reddet</b> ("… için yeterli kanıt var")<br>
+p &gt; α → <b>reddetme</b> ("yeterli kanıt yok"). Asla "H₀ kabul".</p>
+<p class="n">İki kuyruk: p = 2 × tek kuyruk alanı.</p>
+<table>
+<tr><th></th><th>H₀ doğru</th><th>H₀ yanlış</th></tr>
+<tr><td>reddet</td><td>Type I (α)</td><td>doğru (power)</td></tr>
+<tr><td>reddetme</td><td>doğru</td><td>Type II (β)</td></tr>
+</table>
+<p class="n">α ↓ → β ↑. Power ↑: n ↑, α ↑, gerçek fark ↑, σ ↓.</p>
+</div>
+
+<div class="box">
+<h2>Mean testleri</h2>
+<p class="f">n ≥ 30: &nbsp;z = (x̄ − μ₀) / (s / √n)</p>
+<p class="f">n &lt; 30: &nbsp;t = (x̄ − μ₀) / (s / √n), df = n − 1</p>
+<p class="n">t koşulu: population ≈ normal. t'nin kuyrukları kalın → kritik değer z'den büyük. p'yi tablodan aralık olarak ver (0,02 &lt; p &lt; 0,05).</p>
+<table>
+<tr><th>α</th><th>tek kuyruk z</th><th>iki kuyruk z</th></tr>
+<tr><td>0,10</td><td>1,282</td><td>1,645</td></tr>
+<tr><td>0,05</td><td>1,645</td><td>1,96</td></tr>
+<tr><td>0,01</td><td>2,326</td><td>2,576</td></tr>
+</table>
+</div>
+
+<div class="box">
+<h2>4 · Oran &amp; variance testleri</h2>
+<p class="f">z = (p̂ − p₀) / √( p₀(1 − p₀) / n )</p>
+<p class="n">SE'de p₀ (H₀'ı varsayıyoruz), p̂ değil. Koşul: np₀ ≥ 15 ve n(1−p₀) ≥ 15. Sağlanmazsa → <b>exact binomial</b> test.</p>
+<p class="f">χ² = (n − 1)s² / σ₀², &nbsp;df = n − 1</p>
+<p class="n">Hep pozitif, sağa çarpık, ortalaması df. Veri <u>kesin</u> normal olmalı; n büyütmek kurtarmaz.</p>
+</div>
+
+<div class="box">
+<h2>Power, n, CI</h2>
+<p>β hesabı: (1) H₀ altında kesim noktası x̄* = μ₀ + z<sub>α</sub>·SE &nbsp;(2) gerçek μₐ altında z = (x̄* − μₐ)/SE &nbsp;(3) β = P(x̄ &lt; x̄*) = sol alan. <span class="n">(sağ kuyruk testi)</span></p>
+<p class="f">n = ( (z<sub>α</sub> + z<sub>β</sub>) · σ / δ )² &nbsp; ↑ yukarı yuvarla</p>
+<p class="n">δ: yakalanacak fark. İki kuyrukta z<sub>α/2</sub>. Power 0,80 → z<sub>β</sub> = 0,842. δ yarıya → n × 4.</p>
+<p class="f">CI: x̄ ± z*·SE &nbsp;(küçük n: t*)</p>
+<p class="f">CI oran: p̂ ± z*·√( p̂(1 − p̂) / n )</p>
+<p class="n">%95 CI μ₀'ı içermiyor ⇔ iki kuyruk test α = 0,05'te reddeder.</p>
+<p><b>Significant ≠ important</b>: büyük n'de minik fark bile küçük p verir. Etkinin büyüklüğüne bak.</p>
+<p><b>Bonferroni</b>: m test → her biri α / m. Yanlış alarm olasılığı ≤ α, power düşer.</p>
+</div>
+
+<div class="box">
+<h2>Hangi test?</h2>
+<table>
+<tr><th>Ne test?</th><th>İstatistik</th><th>Koşul</th></tr>
+<tr><td>mean, n ≥ 30</td><td>z</td><td>random sample</td></tr>
+<tr><td>mean, n &lt; 30</td><td>t, n−1 df</td><td>pop. ≈ normal</td></tr>
+<tr><td>proportion</td><td>z</td><td>np₀, n(1−p₀) ≥ 15</td></tr>
+<tr><td>variance</td><td>χ², n−1 df</td><td>normal (kesin)</td></tr>
+</table>
+<p class="n">Önce koşulu yaz, sonra hesapla.</p>
+</div>
+
+<div class="box">
+<h2>Örnek: t test (Q17)</h2>
+<p>μ₀ = 3,70 · n = 16 · x̄ = 3,655 · s = 0,08 · α = 0,05, iki kuyruk</p>
+<p class="f">H₀: μ = 3,70 &nbsp; Hₐ: μ ≠ 3,70</p>
+<p class="f">SE = 0,08 / √16 = 0,02</p>
+<p class="f">t = (3,655 − 3,70) / 0,02 = −2,25, df = 15</p>
+<p class="f">|t| = 2,25 &gt; 2,131 → H₀ reddet</p>
+<p class="n">2,131 &lt; 2,25 &lt; 2,602 → tek kuyruk 0,01–0,025 → ×2 → 0,02 &lt; p &lt; 0,05</p>
+</div>
+
+</div>
+</div>
+</body>
+</html>
