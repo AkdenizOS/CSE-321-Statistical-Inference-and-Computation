@@ -1,0 +1,287 @@
+{
+ "lead": "Slaytları izleyen etkileşimli dersler, konu notları, soru bankaları ve çıkmış sınavlar.",
+ "start": {
+  "title": "İlk dersten başla",
+  "page": "?konu=inference-and-data"
+ },
+ "parts": [
+  {
+   "title": "Temeller",
+   "note": "Veri, örneklem, olasılık ve sampling distribution",
+   "items": [
+    {
+     "slug": "inference-and-data",
+     "title": "Description'dan inference'a: population, sample, veri",
+     "lecture": "W1",
+     "min": 51,
+     "desc": "Population ve sample, parameter ve statistic, veri türleri, sampling design'ları, selection ve nonresponse bias, istatistikte etik.",
+     "tags": [
+      "QB1",
+      "Çıkmış sorular"
+     ]
+    },
+    {
+     "slug": "descriptive-recap",
+     "title": "Center, spread, z-score, box plot ve normal distribution",
+     "lecture": "W1",
+     "min": 60,
+     "desc": "Mean, median ve skew, variance ve neden n − 1, a + bx dönüşümü, Chebyshev ve empirical rule, z-score, quartile ve box plot, normal tablo.",
+     "tags": [
+      "CSE 122 tekrarı"
+     ]
+    },
+    {
+     "slug": "probability-toolkit",
+     "title": "Linear combination, covariance ve correlation",
+     "lecture": "W2",
+     "min": 50,
+     "desc": "Linear combination'ın mean'i ve variance'ı, SD'ler değil variance'lar toplanır, 2·Cov terimi, covariance ve correlation elle.",
+     "tags": [
+      "Zayıf nokta"
+     ]
+    },
+    {
+     "slug": "sampling-distributions",
+     "title": "Sampling distribution, standard error ve CLT",
+     "lecture": "W2",
+     "min": 59,
+     "desc": "Sampling distribution'ı elle kurmak, unbiased estimator, x̄'ın standard error'ı ve √n kuralı, Central Limit Theorem, p̂'nin dağılımı.",
+     "tags": [
+      "Çıkmış sorular"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hypothesis testing",
+   "note": "Ortalama, oran ve varyans testleri, güven aralığı, power",
+   "items": [
+    {
+     "slug": "tests-for-a-mean",
+     "title": "Hypothesis test mantığı: bir mean için z ve t",
+     "lecture": "W3",
+     "min": 59,
+     "desc": "H₀ ve Hₐ kurmak, Type I ve II error, rejection region, p-value'nun ne olduğu ve olmadığı, large-sample z ve small-sample t test.",
+     "tags": [
+      "Her sınavda"
+     ]
+    },
+    {
+     "slug": "proportion-variance-tests",
+     "title": "Proportion ve variance testleri",
+     "lecture": "W4",
+     "min": 64,
+     "desc": "Proportion için z test ve np₀ ≥ 15 şartı, şart bozulunca exact binomial, variance için chi-square testi, test seçimi.",
+     "tags": [
+      "Zayıf nokta"
+     ]
+    },
+    {
+     "slug": "power-and-sample-size",
+     "title": "Type II error, power ve sample size",
+     "lecture": "W4",
+     "min": 55,
+     "desc": "β'yı adım adım hesaplamak, power curve, power'ı değiştiren dört şey, gereken n ve simulation ile planlama.",
+     "tags": [
+      "W4 notebook"
+     ]
+    },
+    {
+     "slug": "intervals-and-using-tests",
+     "title": "Confidence interval'lar ve testleri doğru kullanmak",
+     "lecture": "W4",
+     "min": 61,
+     "desc": "z ve t interval, proportion ve variance interval'ı, \"95% confident\"ın anlamı, margin of error için n, CI ile test bağlantısı, Bonferroni.",
+     "tags": [
+      "Her sınavda"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "İki sample",
+   "note": "Bağımsız ve eşli örneklemler, kategorik veri",
+   "items": [
+    {
+     "slug": "two-sample-independent",
+     "title": "İki bağımsız sample: pooled ve Welch t",
+     "lecture": "W5",
+     "min": 57,
+     "desc": "μ₁ − μ₂ için z ile CI ve test, pooled t ve condition'ları, variance'lar farklıysa Welch t, hangi testin seçileceği.",
+     "tags": [
+      "McClave Ch.9"
+     ]
+    },
+    {
+     "slug": "paired-proportions-variances",
+     "title": "Paired design, iki proportion, iki variance",
+     "lecture": "W6",
+     "min": 56,
+     "desc": "Eşleştirmenin covariance ile kazancı, paired t, iki proportion için CI ve z test, iki variance için F testi.",
+     "tags": [
+      "McClave Ch.9"
+     ]
+    },
+    {
+     "slug": "categorical-data",
+     "title": "Goodness of fit ve contingency table",
+     "lecture": "W7",
+     "min": 61,
+     "desc": "Multinomial experiment, expected count ve χ², degrees of freedom, one-way test dört adımda, Eᵢ ≥ 5 şartı, two-way contingency table.",
+     "tags": [
+      "McClave Ch.13"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Model kurma",
+   "note": "ANOVA, regression ve nonparametric yöntemler",
+   "items": [
+    {
+     "slug": "anova",
+     "title": "Experimental design ve ANOVA",
+     "lecture": "W9–W10",
+     "min": 61,
+     "desc": "Completely randomized design, sum of squares ve F oranı, ANOVA tablosu, Tukey, Bonferroni ve Scheffé, randomized block ve factorial.",
+     "tags": [
+      "McClave Ch.10"
+     ]
+    },
+    {
+     "slug": "simple-regression",
+     "title": "Simple linear regression ve correlation",
+     "lecture": "W11",
+     "min": 57,
+     "desc": "Least squares doğrusu, β̂₀ ve β̂₁'i yorumlamak, slope için t test, r ve r², E(y) için confidence ve y için prediction interval.",
+     "tags": [
+      "McClave Ch.11"
+     ]
+    },
+    {
+     "slug": "multiple-regression",
+     "title": "Multiple regression ve diagnostics",
+     "lecture": "W12–W13",
+     "min": 64,
+     "desc": "Tek β için t test, R², adjusted R² ve global F test, interaction ve quadratic terim, model karşılaştırma ve residual analizi.",
+     "tags": [
+      "McClave Ch.12"
+     ]
+    },
+    {
+     "slug": "nonparametric",
+     "title": "Nonparametric yöntemler: sign, Wilcoxon, Kruskal–Wallis",
+     "lecture": "W14",
+     "min": 62,
+     "desc": "Sign test, Wilcoxon rank-sum ve signed-rank test, large-sample yaklaşımlar ve SciPy çıktısı, Kruskal–Wallis, Spearman.",
+     "tags": [
+      "Walpole Ch.16"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Finale hazırlık",
+   "note": "Doğru testi seçme ve sonucu yorumlama",
+   "items": [
+    {
+     "slug": "final-review",
+     "title": "Final çalışma dersi",
+     "lecture": "Final",
+     "min": 64,
+     "desc": "Doğru testi seç, varsayımları denetle, güven aralığını ve çıkarımı yorumla."
+    }
+   ]
+  },
+  {
+   "title": "Konu notları",
+   "note": "Sekiz konunun hedefleri, kavramları ve okuma listesi (İngilizce)",
+   "items": [
+    {
+     "title": "1 · Statistics, Data, and Statistical Thinking",
+     "file": "weeks/01-statistics-and-statistical-thinking.md"
+    },
+    {
+     "title": "2 · Methods for Describing Sets of Data",
+     "file": "weeks/02-describing-sets-of-data.md"
+    },
+    {
+     "title": "3 · Probability",
+     "file": "weeks/03-probability.md"
+    },
+    {
+     "title": "4 · Discrete Random Variables",
+     "file": "weeks/04-discrete-random-variables.md"
+    },
+    {
+     "title": "5 · Continuous Random Variables",
+     "file": "weeks/05-continuous-random-variables.md"
+    },
+    {
+     "title": "6 · Sampling Distributions",
+     "file": "weeks/06-sampling-distributions.md"
+    },
+    {
+     "title": "7 · Estimation with Confidence Intervals",
+     "file": "weeks/07-confidence-intervals.md"
+    },
+    {
+     "title": "8 · Tests of Hypothesis",
+     "file": "weeks/08-hypothesis-testing.md"
+    }
+   ]
+  },
+  {
+   "title": "Slaytlar ve soru bankaları",
+   "note": "2026–2027 güz slaytları ve hocanın soru bankaları",
+   "items": [
+    {
+     "title": "W1 · From description to inference",
+     "file": "resources/2026-2027-fall/01-from-description-to-inference.pdf"
+    },
+    {
+     "title": "W2 · Probability toolkit and sampling distributions",
+     "file": "resources/2026-2027-fall/02-probability-toolkit-and-sampling-distributions.pdf"
+    },
+    {
+     "title": "W3 · Hypothesis testing I",
+     "file": "resources/2026-2027-fall/03-hypothesis-testing-i.pdf"
+    },
+    {
+     "title": "W4 · Hypothesis testing II",
+     "file": "resources/2026-2027-fall/04-hypothesis-testing-ii.pdf"
+    },
+    {
+     "title": "Question Bank 1 (W1–4)",
+     "file": "resources/2026-2027-fall/examples/question-bank-1-weeks-01-04.pdf"
+    },
+    {
+     "title": "Question Bank 2 (W1–4)",
+     "file": "resources/2026-2027-fall/examples/question-bank-2-weeks-01-04.pdf"
+    }
+   ]
+  },
+  {
+   "title": "Çıkmış sınavlar",
+   "note": "Çıkmış sınavlar ve hocanın sınav öncesi soruları",
+   "items": [
+    {
+     "title": "Vize öncesi sorular",
+     "file": "exams/prep/problems-for-midterm.pdf"
+    },
+    {
+     "title": "Final öncesi sorular",
+     "file": "exams/prep/problems-for-final.pdf"
+    },
+    {
+     "title": "2025–2026 final, B grubu",
+     "file": "exams/2025-2026-final-group-b"
+    },
+    {
+     "title": "Tarihsiz final",
+     "file": "exams/undated-stats-final.pdf"
+    }
+   ]
+  }
+ ]
+}
