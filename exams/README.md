@@ -7,6 +7,7 @@ the year could not be established, the file name starts with `undated-`.
 |------|-------|-----------|
 | [2024-2025-probability](2024-2025-probability/) | 22 photographs | A probability exam, photographed 08/11/2024 |
 | [2025-2026](2025-2026-final-group-b/) | `page-1` … `page-5` | The final, **Group B**, photographed 16/01/2026. Multiple choice plus true/false; the pages that could be read cover questions 13-23 — quartiles, data collection methods, conditional probability, sampling distributions, hypergeometric, confidence intervals for a variance, sample size for a margin of error, and uniform distributions. Marked "Page 3 of 4" and "Page 4 of 4", so at least the first two pages are missing |
+| [2026-2027 Fall](2026-2027-fall-midterm-keys.pdf) | `2026-2027-fall-midterm-keys.pdf` | Fall 2026-2027 **Midterm** official answer keys with worked solutions for **Groups A–D** (20 multiple-choice questions, 45 min, +5 / −1.25). Covers weeks 1–4: descriptive statistics (SD, box plots, Chebyshev, scatterplots/correlation), sampling designs, linear combinations of independent RVs, sampling distributions & CLT (mean and proportion), SE scaling, hypothesis testing (z, t, χ², exact binomial, p-value interpretation, Type I/II errors, power, sample size) |
 | [undated](undated-stats-final.pdf) | `stats-final.pdf` | A five-page statistics final. The scan carries no year and the OCR is poor |
 
 The photographs are dated (Nov 2024, Jan 2026) but the cohort they came from is

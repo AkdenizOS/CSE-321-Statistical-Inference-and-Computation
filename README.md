@@ -66,12 +66,12 @@ after the deadline. You may discuss assignments with classmates, not solve them 
 | 2 | Probability toolkit and sampling distributions; the CLT | Ch. 6 | [slides](resources/2026-2027-fall/02-probability-toolkit-and-sampling-distributions.pdf) · [notebook](resources/2026-2027-fall/notebooks/week02_sampling_distributions.ipynb) (due Oct 16) · [topic 6](weeks/06-sampling-distributions.md) |
 | 3 | Hypothesis testing I: framework, p-values, z and t tests | §8.1–8.5 | [slides](resources/2026-2027-fall/03-hypothesis-testing-i.pdf) · [notebook](resources/2026-2027-fall/notebooks/week03_hypothesis_testing.ipynb) (due Oct 19) · [topic 8](weeks/08-hypothesis-testing.md) |
 | 4 | Hypothesis testing II: proportion and variance tests, power | §8.6–8.8 | [slides](resources/2026-2027-fall/04-hypothesis-testing-ii.pdf) · [notebook](resources/2026-2027-fall/notebooks/week04_power_and_sample_size.ipynb) (due Nov 6) · [topic 8](weeks/08-hypothesis-testing.md) |
-| 5 | Two-sample inference I: independent means, pooled vs. Welch | §9.1–9.2 | |
-| 6 | Two-sample inference II: paired, proportions, variances | §9.3–9.6 | |
-| 7 | Categorical data: goodness of fit, contingency tables | Ch. 13 | |
-| 8 | **Midterm examination** | | |
-| 9 | Experimental design and ANOVA I: completely randomised design | §10.1–10.3 | |
-| 10 | ANOVA II: randomised block and two-factor factorial designs | §10.4–10.5 | |
+| 5 | Two-sample inference I: independent means, pooled vs. Welch | §9.1–9.2 | [slides](resources/2026-2027-fall/05-comparing-two-means.pdf) · [notebook](resources/2026-2027-fall/notebooks/week05_06_two_samples.ipynb) |
+| 6 | Two-sample inference II: paired, proportions, variances | §9.3–9.6 | [slides](resources/2026-2027-fall/06-two-samples-ii.pdf) · [notebook](resources/2026-2027-fall/notebooks/week05_06_two_samples.ipynb) |
+| 7 | Categorical data: goodness of fit, contingency tables | Ch. 13 | [slides](resources/2026-2027-fall/07-categorical-data.pdf) |
+| 8 | **Midterm examination** | | [keys A–D](exams/2026-2027-fall-midterm-keys.pdf) |
+| 9 | Experimental design and ANOVA (one-way, multiple comparisons, blocks, interaction) | §10.1–10.5 | [slides](resources/2026-2027-fall/08-experimental-design-and-anova.pdf) |
+| 10 | ANOVA II: randomised block and two-factor factorial designs | §10.4–10.5 | *(covered in Week 9 slides)* |
 | 11 | Simple linear regression and correlation | Ch. 11 | |
 | 12 | Multiple regression I: building and interpreting the model | §12.1–12.7 | |
 | 13 | Multiple regression II: model comparison and diagnostics | §12.8–12.12 | |
@@ -80,12 +80,14 @@ after the deadline. You may discuss assignments with classmates, not solve them 
 The schedule is tentative. Notebooks run with the packages in
 [`requirements.txt`](resources/2026-2027-fall/notebooks/requirements.txt), locally in VS Code or in Colab.
 
-Question banks for weeks 1–4 are in [`resources/2026-2027-fall/examples/`](resources/2026-2027-fall/examples/).
+Question banks for weeks 1–4 and weeks 5–9 (final) are in [`resources/2026-2027-fall/examples/`](resources/2026-2027-fall/examples/).
 
 | Set | Full version | Questions only |
 |-----|--------------|----------------|
-| Question Bank 1 | [PDF](resources/2026-2027-fall/examples/question-bank-1-weeks-01-04.pdf) | [PDF](resources/2026-2027-fall/examples/question-bank-1-weeks-01-04-questions-only.pdf) |
-| Question Bank 2 | [PDF](resources/2026-2027-fall/examples/question-bank-2-weeks-01-04.pdf) | [PDF](resources/2026-2027-fall/examples/question-bank-2-weeks-01-04-questions-only.pdf) |
+| Question Bank 1 (Weeks 1–4) | [PDF](resources/2026-2027-fall/examples/question-bank-1-weeks-01-04.pdf) | [PDF](resources/2026-2027-fall/examples/question-bank-1-weeks-01-04-questions-only.pdf) |
+| Question Bank 2 (Weeks 1–4) | [PDF](resources/2026-2027-fall/examples/question-bank-2-weeks-01-04.pdf) | [PDF](resources/2026-2027-fall/examples/question-bank-2-weeks-01-04-questions-only.pdf) |
+| Question Bank 3 — Final (Weeks 5–9) | [PDF](resources/2026-2027-fall/examples/question-bank-3-final-weeks-05-09.pdf) | [PDF](resources/2026-2027-fall/examples/question-bank-3-final-weeks-05-09-questions-only.pdf) |
+| Question Bank 4 — Final In Class (Weeks 5–9) | [PDF](resources/2026-2027-fall/examples/question-bank-4-final-in-class-weeks-05-09.pdf) | [PDF](resources/2026-2027-fall/examples/question-bank-4-final-in-class-weeks-05-09-questions-only.pdf) |
 
 ## How to study with this repository
 
