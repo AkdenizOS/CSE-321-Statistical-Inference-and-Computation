@@ -33,11 +33,11 @@
     .w-paired-proportions-variances-pick { border: 1px solid var(--border); border-radius: var(--radius-md); padding: 8px 12px; margin: 8px 0; background: var(--paper); }
   </style>
 <header class="lesson-head">
-          <div class="lesson-head__meta"><span class="chip">W6 · McClave §9.3–9.6</span><span class="chip chip--exam">McClave 9.31–9.117 alıştırmaları</span><span class="src">~56 dk · 11 bölüm</span></div>
+          <div class="lesson-head__meta"><span class="chip">W6 · McClave §9.3–9.6</span><span class="chip chip--exam">McClave 9.31–9.117 alıştırmaları</span><span class="src">~68 dk · 11 bölüm</span></div>
           <h1>Paired design, iki proportion, iki variance</h1>
           <p class="lead">Önceki derste iki bağımsız grubun mean'lerini karşılaştırdın. Bu derste iki sample karşılaştırmasının kalan üç hâlini öğreniyorsun: aynı birimin iki ölçümünü karşılaştıran <strong>paired design</strong>, iki oranı karşılaştıran <strong>two-proportion z test</strong> ve iki dağılımın yayılımını karşılaştıran <strong>F test</strong>. Arada iki sample çalışması için kaç gözlem gerektiğini hesaplıyorsun. Ders, hangi durumda hangi yöntemin seçileceğini gösteren bir tabloyla bitiyor.</p>
-          <p class="src">Not: Bu haftanın (Week 6) slaytları ve notebook'u repoda yok; konu McClave &amp; Sincich §9.3–9.6 ve Walpole §9.9, §9.11, §9.13, §10.9, §10.10 üzerinden anlatıldı. Hocanın örnekleri ve gösterimi biraz farklı olabilir. Bu konuda repoda henüz çıkmış soru da yok: sınav kutularındaki sorular McClave'in bölüm içi alıştırmaları (9.31–9.117). Bölüm sonundaki Supplementary Exercises (9.118–9.152) deneme sınavı için ayrıldı, onlara bakma. <a href="https://github.com/AkdenizOS/CSE-321-Statistical-Inference-and-Computation/blob/main/resources/books/mcclave-sincich-statistics-13e.pdf" target="_blank" rel="noopener">McClave 13e (PDF) ↗</a></p>
-          <!-- Kaynak: resources/2026-2027-fall/00-course-info.pdf (W6 satırı "Two-sample inference II: paired, proportions, variances §9.3–9.6") · 02-probability-toolkit-and-sampling-distributions.pdf slayt 19–20 (görüntüden okundu: Var(F − M) = 265, "That is why paired designs work (Week 6)") · 04-hypothesis-testing-ii.pdf slayt 13 (variance test needs normal data), 14 (This Week's Tests in Python), 27 (Which One-Sample Test?), görüntüden okundu · McClave & Sincich 13e §9.3–9.6 (kitap s.481–514, PDF s.483–516), Chapter Notes ve "Guide to Selecting a Two-Sample Hypothesis Test" (s.515–516), cevap anahtarı Chapter 9 · Walpole 9e §9.9 (s.291–294), §9.11, §9.13 (s.305–307), §10.9 (s.363–364), §10.10 (s.366–368). Bütün sayılar python3 -I (scipy, cse321 venv) ile kontrol edildi. Question Bank 2 kullanılmadı. -->
+          <p class="src">Kaynak: <a href="https://github.com/AkdenizOS/CSE-321-Statistical-Inference-and-Computation/blob/main/resources/2026-2027-fall/06-two-samples-ii.pdf" target="_blank" rel="noopener">Week 6 slaytları (PDF) ↗</a> ve <a href="https://github.com/AkdenizOS/CSE-321-Statistical-Inference-and-Computation/blob/main/resources/2026-2027-fall/notebooks/week05_06_two_samples.ipynb" target="_blank" rel="noopener">Week 5–6 notebook'u ↗</a>. Gösterim, kurallar ve baştaki örnekler slaytlardan; McClave §9.3–9.6 ve Walpole §9.9, §9.11, §9.13, §10.9, §10.10 ek açıklama ve alıştırma için kullanıldı. Hocanın bu haftadan final soruları menüde "Finale hazırlık" altında; buradaki sınav kutuları McClave'in bölüm içi alıştırmaları (9.31–9.117) ve slaydın "Your Turn" soruları. McClave'in bölüm sonundaki Supplementary Exercises (9.118–9.152) deneme sınavı için ayrıldı, onlara bakma. <a href="https://github.com/AkdenizOS/CSE-321-Statistical-Inference-and-Computation/blob/main/resources/books/mcclave-sincich-statistics-13e.pdf" target="_blank" rel="noopener">McClave 13e (PDF) ↗</a></p>
+          <!-- Kaynak: resources/2026-2027-fall/06-two-samples-ii.pdf (45 sayfa, hepsi) · notebooks/week05_06_two_samples.ipynb · 00-course-info.pdf (W6 satırı "Two-sample inference II: paired, proportions, variances §9.3–9.6") · 02-probability-toolkit-and-sampling-distributions.pdf slayt 19–20 (görüntüden okundu: Var(F − M) = 265, "That is why paired designs work (Week 6)") · 04-hypothesis-testing-ii.pdf slayt 13 (variance test needs normal data), 14 (This Week's Tests in Python), 27 (Which One-Sample Test?), görüntüden okundu · McClave & Sincich 13e §9.3–9.6 (kitap s.481–514, PDF s.483–516), Chapter Notes ve "Guide to Selecting a Two-Sample Hypothesis Test" (s.515–516), cevap anahtarı Chapter 9 · Walpole 9e §9.9 (s.291–294), §9.11, §9.13 (s.305–307), §10.9 (s.363–364), §10.10 (s.366–368). Bütün sayılar python3 -I (scipy, cse321 venv) ile kontrol edildi. Question Bank 2 kullanılmadı. -->
         </header>
 
 <article class="lesson">
@@ -98,7 +98,7 @@
 </section>
 
 <!-- 2 -->
-<section class="lsec" id="paired-design" data-min="5">
+<section class="lsec" id="paired-design" data-min="6">
   <h2>Paired difference experiment: aynı birim, iki koşul</h2>
   <div class="quiz" id="q-design-1">
     <p class="quiz__q">Hangisi bir <strong>paired difference experiment</strong>'tır?</p>
@@ -106,6 +106,17 @@
     <button class="quiz__opt">Rastgele 40 erkek ve ayrıca rastgele 40 kadın öğrencinin not ortalaması karşılaştırılıyor<span class="why">İki grup ayrı ayrı seçilmiş; bir gruptaki kişinin diğer gruptaki bir kişiyle eşi yok. Bu independent samples design'ı.</span></button>
     <button class="quiz__opt">İki gruptan veri toplandıktan sonra puanlar sıralanıp en büyük en büyükle eşleştiriliyor<span class="why">Eşleştirme veriye bakarak sonradan yapılamaz. McClave bunu açıkça "unethical statistical practice" diye niteliyor. Pairing deney kurulurken belirlenir.</span></button>
     <button class="quiz__opt">İki grubun sample size'ı eşit ($n_1 = n_2 = 30$) olduğu için<span class="why">Eşit $n$ eşleşme demek değil. Paired olmak için her gözlemin öbür gruptaki belirli bir gözlemle aynı birimden (ya da benzer bir eşten) gelmesi gerekir.</span></button>
+  </div>
+  <div class="box box--example">
+    <span class="box__label">Örnek · Week 6, slayt 5–6: aynı programlar, iki compiler</span>
+    <p>Sekiz benchmark programının her biri iki compiler'la derleniyor, çalışma süreleri saniye:</p>
+    <div class="table-wrap w-paired-proportions-variances-tw"><table>
+      <tr><th>Program</th><td>parse</td><td>regex</td><td>json</td><td>sort</td><td>matrix</td><td>crypto</td><td>zip</td><td>render</td></tr>
+      <tr><th>Eski</th><td>12.4</td><td>25.1</td><td>33.8</td><td>41.0</td><td>48.7</td><td>60.2</td><td>74.5</td><td>88.3</td></tr>
+      <tr><th>Yeni</th><td>12.0</td><td>23.7</td><td>33.1</td><td>39.5</td><td>48.0</td><td>58.9</td><td>73.7</td><td>87.1</td></tr>
+      <tr><th>$d$ = eski − yeni</th><td>0.4</td><td>1.4</td><td>0.7</td><td>1.5</td><td>0.7</td><td>1.3</td><td>0.8</td><td>1.2</td></tr>
+    </table></div>
+    <p>İki ayrı yayılım var. Programdan programa süreler çok farklı ($s \approx 25$ saniye). Aynı programın içindeki kazanç ise hep 1 saniye civarında ($s_d = 0.40$). Fark almak birinciyi siler. Test sonraki bölümde.</p>
   </div>
   <div class="box box--example">
     <span class="box__label">Örnek · McClave Table 9.3: yanlış analiz</span>
@@ -126,7 +137,7 @@
       <li>Çift, ya aynı birimin iki koşuldaki ölçümüdür (aynı kişiye iki ilaç, önce/sonra), ya da deney başlamadan benzer olan iki birimdir (IQ'su eşit iki çocuk, ikizler, aynı bölgedeki iki benzin istasyonu).</li>
       <li>Benzer birimler içinde karşılaştırma yapmaya <strong>blocking</strong> denir. Paired difference experiment, en basit <strong>randomized block experiment</strong>'tir; her çift bir block'tur.</li>
       <li>Fark alma, birimden birime değişen kaynakları (IQ, yaş, bölge, kişinin metabolizması) siler. Geriye koşulların etkisi ve küçük bir random error kalır.</li>
-      <li>Pairing deneyin <strong>tasarımında</strong> belirlenir. Veri toplandıktan sonra gözlemleri eşleştirmek geçersiz ve etik dışıdır.</li>
+      <li>Pairing deneyin <strong>tasarımında</strong> belirlenir. Veri toplandıktan sonra gözlemleri eşleştirmek geçersiz ve etik dışıdır. Week 6, slayt 16: independent sample'ları satır sırasına göre eşleştirmek, gerçek çiftleri yok saymak kadar yanlıştır.</li>
     </ul>
   </div>
   <div class="box box--example">
@@ -170,13 +181,13 @@
       <ol>
         <li><strong>(a)</strong> Her katılımcı iki sayı veriyor: konuşurken ve dinlerken gülme sayısı. Aynı kişinin iki sayısı bağımlıdır (çok gülen biri iki rolde de çok güler). Farklar katılımcı başına alınmalı.</li>
         <li><strong>(b)</strong> $\mu_d = \mu_S - \mu_A$: konuşurkenki ortalama gülme sayısı eksi dinlerkenki.</li>
-        <li><strong>(c)</strong> Hayır. $\bar x_d = 3.4 - 1.3 = 2.1$, ama bunun anlamlı olup olmadığı farkların standard deviation'ı $s_d$'ye bağlı. Mean'ler tek başına yetmez.</li>
+        <li><strong>(c)</strong> Hayır. $\bar d = 3.4 - 1.3 = 2.1$, ama bunun anlamlı olup olmadığı farkların standard deviation'ı $s_d$'ye bağlı. Mean'ler tek başına yetmez.</li>
         <li><strong>(d)</strong> Dört adım:
           <ol>
             <li>Hipotezler: $H_0: \mu_d = 0$, $H_a: \mu_d \ne 0$.</li>
             <li>Test statistic: paired t, $n_d = 28$ fark, df 27: $t = 3.14$.</li>
             <li>p-value $&lt; 0.01$; $\alpha = 0.05$ (hatta 0.01) ile reject $H_0$.</li>
-            <li>Sonuç: sağır ASL kullanıcılarının konuşurkenki ve dinlerkenki ortalama gülme sayıları farklı. $\bar x_d &gt; 0$ olduğu için konuşurken daha çok gülüyorlar.</li>
+            <li>Sonuç: sağır ASL kullanıcılarının konuşurkenki ve dinlerkenki ortalama gülme sayıları farklı. $\bar d &gt; 0$ olduğu için konuşurken daha çok gülüyorlar.</li>
           </ol></li>
       </ol>
     </div></details>
@@ -192,7 +203,7 @@
 </section>
 
 <!-- 3 -->
-<section class="lsec" id="paired-t" data-min="6">
+<section class="lsec" id="paired-t" data-min="7">
   <h2>Paired t: farkları tek bir sample gibi analiz et</h2>
   <div class="quiz" id="q-pt-1">
     <p class="quiz__q">Table 9.3'teki 8 çiftin farklarıyla paired t test yapıyorsun. t table'da kaç df kullanırsın?</p>
@@ -203,14 +214,14 @@
   </div>
   <div class="box box--intuition">
     <span class="box__label">Sezgi · iki sample'ı bir sample'a indirmek</span>
-    <p>Her çift için $d = x_1 - x_2$ hesapladığında elinde $n_d$ sayılık tek bir sample kalır. Soru "farkların population mean'i $\mu_d$ sıfır mı?" olur. Bu Week 3'ün one-sample t'sinin aynısı: $\bar x$ yerine $\bar x_d$, $s$ yerine $s_d$, $\mu_0$ yerine $D_0$.</p>
+    <p>Her çift için $d = x_1 - x_2$ hesapladığında elinde $n_d$ sayılık tek bir sample kalır. Soru "farkların population mean'i $\mu_d$ sıfır mı?" olur. Bu Week 3'ün one-sample t'sinin aynısı: $\bar x$ yerine $\bar d$, $s$ yerine $s_d$, $\mu_0$ yerine $D_0$. (Slaytlar farkların mean'ini $\bar d$ ile yazar; McClave'in $\bar x_d$'si aynı şey.)</p>
   </div>
   <div class="box box--rule">
     <span class="box__label">Kural · $\mu_d = \mu_1 - \mu_2$ için CI ve test (McClave §9.3)</span>
     <p><strong>Confidence interval:</strong></p>
-    $$\text{Large sample } (n_d \ge 30):\ \bar x_d \pm z_{\alpha/2}\frac{\sigma_d}{\sqrt{n_d}} \approx \bar x_d \pm z_{\alpha/2}\frac{s_d}{\sqrt{n_d}} \qquad \text{Small sample:}\ \bar x_d \pm t_{\alpha/2}\frac{s_d}{\sqrt{n_d}},\ \text{df} = n_d - 1$$
+    $$\text{Large sample } (n_d \ge 30):\ \bar d \pm z_{\alpha/2}\frac{\sigma_d}{\sqrt{n_d}} \approx \bar d \pm z_{\alpha/2}\frac{s_d}{\sqrt{n_d}} \qquad \text{Small sample:}\ \bar d \pm t_{\alpha/2}\frac{s_d}{\sqrt{n_d}},\ \text{df} = n_d - 1$$
     <p><strong>Test:</strong> $H_0: \mu_d = D_0$ (eşitlik için $D_0 = 0$).</p>
-    $$z_c \approx \frac{\bar x_d - D_0}{s_d/\sqrt{n_d}} \ (n_d \ge 30) \qquad t_c = \frac{\bar x_d - D_0}{s_d/\sqrt{n_d}},\ \text{df} = n_d - 1$$
+    $$z_c \approx \frac{\bar d - D_0}{s_d/\sqrt{n_d}} \ (n_d \ge 30) \qquad t_c = \frac{\bar d - D_0}{s_d/\sqrt{n_d}},\ \text{df} = n_d - 1$$
     <div class="table-wrap w-paired-proportions-variances-tw"><table>
       <tr><th></th><th>Lower-tailed</th><th>Upper-tailed</th><th>Two-tailed</th></tr>
       <tr><td>$H_a$</td><td>$\mu_d &lt; D_0$</td><td>$\mu_d &gt; D_0$</td><td>$\mu_d \ne D_0$</td></tr>
@@ -220,8 +231,20 @@
     <p><strong>Conditions:</strong> (1) farklar, farklar population'ından random bir sample. (2) Large sample'da $n_d \ge 30$ yeter (CLT); small sample'da <strong>farkların</strong> population'ı yaklaşık normal olmalı. $\sigma_1^2 = \sigma_2^2$ varsayımı <strong>gerekmez</strong>.</p>
   </div>
   <div class="box box--example">
+    <span class="box__label">Örnek · Week 6, slayt 8–11: yeni compiler daha mı hızlı?</span>
+    <p>Farklar (eski − yeni): 0.4, 1.4, 0.7, 1.5, 0.7, 1.3, 0.8, 1.2. $\alpha = 0.05$.</p>
+    <ol>
+      <li><strong>Hipotezler:</strong> $H_0: \mu_d = 0$, $H_a: \mu_d &gt; 0$ (eskisi daha yavaş).</li>
+      <li><strong>Farkların özeti:</strong> $\bar d = 8.0/8 = 1.0$, $\sum (d - \bar d)^2 = 1.12$, $s_d = \sqrt{1.12/7} = 0.40$.</li>
+      <li><strong>Test statistic:</strong> $SE = 0.40/\sqrt 8 = 0.1414$, $t = \dfrac{1.0 - 0}{0.1414} = 7.07$, df $= 8 - 1 = 7$.</li>
+      <li><strong>p-value:</strong> 7 df satırının son değerlerinden $t_{.001} = 4.785$. $7.07 &gt; 4.785$ ⇒ $p &lt; 0.001$ (yazılım: 0.0001).</li>
+      <li><strong>Sonuç:</strong> reject $H_0$. Yeni compiler'ın programları ortalamada daha hızlı çalışıyor.</li>
+    </ol>
+    <p><strong>95% CI:</strong> $1.0 \pm 2.365 \times 0.1414 = 1.0 \pm 0.33$, yani $(0.67,\ 1.33)$ saniye. Kanıt çok güçlü ama kazanç küçük: 48 saniyelik ortalama çalışma süresinin yaklaşık %2'si.</p>
+  </div>
+  <div class="box box--example">
     <span class="box__label">Örnek · Table 9.3, doğru analiz (dört adım)</span>
-    <p>Farklar: 5, 6, 6, 5, 3, 1, 5, 4. $\bar x_d = 35/8 = 4.375$, $s_d = 1.685$.</p>
+    <p>Farklar: 5, 6, 6, 5, 3, 1, 5, 4. $\bar d = 35/8 = 4.375$, $s_d = 1.685$.</p>
     <ol>
       <li><strong>Hipotezler:</strong> $\mu_d = \mu_1 - \mu_2$ (yeni − standart). $H_0: \mu_d = 0$, $H_a: \mu_d &gt; 0$.</li>
       <li><strong>Test statistic:</strong> $n_d = 8$ küçük ⇒ paired t; farkların yaklaşık normal olduğu varsayılıyor. $t = \dfrac{4.375 - 0}{1.685/\sqrt 8} = \dfrac{4.375}{0.596} = 7.34$, df 7.</li>
@@ -232,7 +255,7 @@
   </div>
   <div class="box box--example">
     <span class="box__label">Örnek · McClave Example 9.5: eşleştirilmiş maaşlar</span>
-    <p>Aynı bölümden ve benzer not ortalamalı birer erkek ve kadın mezun eşleştiriliyor, 10 çift. Farklar (erkek − kadın, dolar): 500, −100, 600, 0, 900, −200, 300, 1,100, 200, 700. $\bar x_d = 400$, $s_d = 434.613$, df 9, $t_{.025} = 2.262$:</p>
+    <p>Aynı bölümden ve benzer not ortalamalı birer erkek ve kadın mezun eşleştiriliyor, 10 çift. Farklar (erkek − kadın, dolar): 500, −100, 600, 0, 900, −200, 300, 1,100, 200, 700. $\bar d = 400$, $s_d = 434.613$, df 9, $t_{.025} = 2.262$:</p>
     $$400 \pm 2.262\left(\frac{434.613}{\sqrt{10}}\right) = 400 \pm 310.88 \approx (89,\ 711)$$
     <p>95% güvenle erkeklerin mean başlangıç maaşı kadınlarınkinden 89 ile 711 dolar arasında yüksek. Interval tamamen 0'ın üstünde: $\mu_d &gt; 0$, yani $\mu_1 &gt; \mu_2$. (Look Back: $\mu_d &lt; 0$ çıksaydı $\mu_1 &lt; \mu_2$ olurdu.)</p>
   </div>
@@ -274,7 +297,7 @@
     </ul>
   </div>
   <div class="quiz" id="q-pt-2">
-    <p class="quiz__q">$n_d = 9$ çift, $\bar x_d = -7$, $s_d^2 = 36$. $H_a: \mu_1 - \mu_2 &lt; 0$, $\alpha = 0.10$. Karar? ($t_{.10,8} = 1.397$)</p>
+    <p class="quiz__q">$n_d = 9$ çift, $\bar d = -7$, $s_d^2 = 36$. $H_a: \mu_1 - \mu_2 &lt; 0$, $\alpha = 0.10$. Karar? ($t_{.10,8} = 1.397$)</p>
     <button class="quiz__opt" data-correct>$t = -3.5 &lt; -1.397$, reject $H_0$<span class="why">Doğru. $s_d = 6$, $SE = 6/3 = 2$, $t = -7/2 = -3.5$. Lower-tailed rejection region $t &lt; -1.397$.</span></button>
     <button class="quiz__opt">$t = -7/36 = -0.19$, fail to reject<span class="why">Variance'ı ($s_d^2$) SE gibi kullandın. Önce $s_d = 6$, sonra $s_d/\sqrt{n_d} = 2$.</span></button>
     <button class="quiz__opt">$t = -3.5$, ama $-3.5 &lt; 1.397$ olduğu için fail to reject<span class="why">Lower-tailed test'te rejection region sol kuyruk: $t &lt; -t_\alpha$. Pozitif critical value ile karşılaştırmak yön hatası.</span></button>
@@ -307,7 +330,7 @@
     <details class="hint"><summary>İpucu 2</summary><div><p>df 5, $t_{.025,5} = 2.571$. $s_d^2$'yi bulduktan sonra $SE = \sqrt{s_d^2/6}$.</p></div></details>
     <details class="reveal"><summary>Çözümü göster</summary><div>
       <ol>
-        <li><strong>(a)</strong> $d$: 3, 2, 2, 4, 0, 1. $\bar x_d = 12/6 = 2$. $\sum(d - 2)^2 = 1 + 0 + 0 + 4 + 4 + 1 = 10$, $s_d^2 = 10/5 = 2$.</li>
+        <li><strong>(a)</strong> $d$: 3, 2, 2, 4, 0, 1. $\bar d = 12/6 = 2$. $\sum(d - 2)^2 = 1 + 0 + 0 + 4 + 4 + 1 = 10$, $s_d^2 = 10/5 = 2$.</li>
         <li><strong>(b)</strong> $\mu_d = \mu_1 - \mu_2$.</li>
         <li><strong>(c)</strong> $SE = \sqrt{2/6} = 0.577$. $2 \pm 2.571 \times 0.577 = 2 \pm 1.484$, yani $(0.52,\ 3.48)$.</li>
         <li><strong>(d)</strong> Dört adım:
@@ -315,7 +338,7 @@
             <li>Hipotezler: $H_0: \mu_d = 0$, $H_a: \mu_d \ne 0$.</li>
             <li>Test statistic: $n_d = 6$ küçük, farklar yaklaşık normal varsayılıyor ⇒ paired t: $t = 2/0.577 = 3.46$, df 5.</li>
             <li>Rejection region: $|t| &gt; t_{.025,5} = 2.571$. $3.46 &gt; 2.571$ (p-value 0.018).</li>
-            <li>Sonuç: reject $H_0$. Population 1 ile 2'nin mean'leri farklı; $\bar x_d &gt; 0$ olduğu için $\mu_1 &gt; \mu_2$. (c)'deki CI'ın 0'ı içermemesiyle tutarlı.</li>
+            <li>Sonuç: reject $H_0$. Population 1 ile 2'nin mean'leri farklı; $\bar d &gt; 0$ olduğu için $\mu_1 &gt; \mu_2$. (c)'deki CI'ın 0'ı içermemesiyle tutarlı.</li>
           </ol></li>
       </ol>
       <p>Kitabın cevabı: a. $\bar x_d = 2$, $s_d^2 = 2$ b. $\mu_d = \mu_1 - \mu_2$ c. $2 \pm 1.484$ d. $t = 3.46$, reject $H_0$.</p>
@@ -325,13 +348,13 @@
   <div class="box box--exam" data-exam="mcclave-9.39"><span class="box__label">McClave 9.39 · kitap alıştırması</span>
     <p>"A paired difference experiment yielded the following results: $n_d = 49$, $\bar x_d = 13$, $s_d = 6$. a. Test $H_0: \mu_d = 10$ against $H_a: \mu_d \ne 10$, where $\mu_d = (\mu_1 - \mu_2)$. Use $\alpha = .05$. b. Report the p-value for the test you conducted in part a. Interpret the p-value."</p>
     <details class="hint"><summary>İpucu 1</summary><div><p>$n_d = 49 \ge 30$: large-sample z. $SE = 6/\sqrt{49}$.</p></div></details>
-    <details class="hint"><summary>İpucu 2</summary><div><p>Pay $\bar x_d - D_0 = 13 - 10$. Two-tailed p $= 2P(Z &gt; |z|)$.</p></div></details>
+    <details class="hint"><summary>İpucu 2</summary><div><p>Pay $\bar d - D_0 = 13 - 10$. Two-tailed p $= 2P(Z &gt; |z|)$.</p></div></details>
     <details class="reveal"><summary>Çözümü göster</summary><div>
       <ol>
         <li><strong>Hipotezler:</strong> $H_0: \mu_d = 10$, $H_a: \mu_d \ne 10$.</li>
         <li><strong>Test statistic:</strong> $n_d = 49 \ge 30$ ⇒ large-sample z, farkların normal olması gerekmez. $z = \dfrac{13 - 10}{6/7} = \dfrac{3}{0.857} = 3.5$.</li>
         <li><strong>Rejection region / p-value:</strong> $|z| &gt; 1.96$; $3.5 &gt; 1.96$. $p = 2P(Z &gt; 3.5) \approx 2(0.00023) = 0.0005$.</li>
-        <li><strong>Sonuç:</strong> Reject $H_0$: mean fark 10'dan farklı (daha büyük). (b) $H_0$ doğru olsaydı, 13 kadar uç ya da daha uç bir $\bar x_d$ görme olasılığı yaklaşık 0.0005 olurdu; bu veri $\mu_d = 10$ ile pek uyumlu değil.</li>
+        <li><strong>Sonuç:</strong> Reject $H_0$: mean fark 10'dan farklı (daha büyük). (b) $H_0$ doğru olsaydı, 13 kadar uç ya da daha uç bir $\bar d$ görme olasılığı yaklaşık 0.0005 olurdu; bu veri $\mu_d = 10$ ile pek uyumlu değil.</li>
       </ol>
     </div></details>
     <p class="src">Not: Kitabın anahtarı "b. p ≈ .0006" diyor. z table 3.49'da bittiği için tablodan bulunan yaklaşık değer bu; kesin değer $2P(Z &gt; 3.5) = 0.00047$. Karar aynı.</p>
@@ -340,7 +363,7 @@
 </section>
 
 <!-- 4 -->
-<section class="lsec" id="pairing-gain" data-min="5">
+<section class="lsec" id="pairing-gain" data-min="6">
   <h2>Pairing ne kazandırır, neye mal olur?</h2>
   <div class="quiz" id="q-gain-1">
     <p class="quiz__q">Maaş verisi (Example 9.5) yanlışlıkla independent samples gibi analiz edilince 95% CI $(-10{,}537.50,\ 11{,}337.50)$ dolar çıkıyor, paired CI ise $(89,\ 711)$ dolar. Bu ne gösterir?</p>
@@ -357,6 +380,20 @@
       <li>Variance'taki azalma df kaybını karşılamazsa paired design net bilgi kaybettirir. Bu yüzden pairing'in değişkenliği belirgin azaltacağına deneye başlamadan ikna olmak gerekir. McClave: "most of the time, but not always."</li>
       <li>Farkların dağılımı normal değilse ve $n_d$ küçükse paired t yerine <strong>Wilcoxon signed rank test</strong> kullanılır (nonparametric dersi).</li>
     </ul>
+  </div>
+  <div class="box box--example">
+    <span class="box__label">Örnek · Week 6, slayt 12–15: çiftleri yok sayarsan</span>
+    <p>Compiler verisini iki independent sample sanıp Welch t uygula. Eski: mean 48.0, $s = 25.4$; yeni: mean 47.0, $s = 25.3$.</p>
+    <div class="table-wrap w-paired-proportions-variances-tw"><table>
+      <tr><th></th><th>Paired (doğru)</th><th>Independent (yanlış)</th></tr>
+      <tr><td>Fark</td><td>1.0</td><td>1.0</td></tr>
+      <tr><td>SE</td><td>$0.40/\sqrt 8 = 0.14$</td><td>$\sqrt{80.6 + 80.0} = 12.7$</td></tr>
+      <tr><td>$t$, df</td><td>7.07, 7</td><td>0.08, yaklaşık 14</td></tr>
+      <tr><td>One-tailed p</td><td>0.0001</td><td>0.47</td></tr>
+      <tr><td>Karar</td><td>Reject $H_0$</td><td>Fail to reject $H_0$</td></tr>
+    </table></div>
+    <p>Sayılar aynı, pay aynı; 90 kat büyüyen şey SE. Nedeni covariance:</p>
+    $$s_d^2 = s_1^2 + s_2^2 - 2\,\text{cov} = 645.44 + 640.12 - 2(642.70) = 0.16, \qquad r = 0.9999$$
   </div>
   <!-- Kaynak: McClave §9.3 Figure 9.14 (SPSS, independent CI −10,537.50 ile 11,337.50), "about 35 times wider", "most of the time, but not always", "What Do You Do When the Assumption of a Normal Distribution for the Population of Differences Is Not Satisfied?" kutusu (kitap s.487–488) · Walpole §9.9 "Tradeoff between Reducing Variance and Losing Degrees of Freedom" (s.292). Python: indep CI (−10537.50, 11337.50), genişlik oranı 35.18, r 0.9993. -->
   <div class="box box--trap">
@@ -386,7 +423,7 @@
         <li><strong>(d)</strong> Paired: $SE = 1.5/\sqrt{76} = 0.172$, $t = 3.3/0.172 = 19.18$.</li>
         <li><strong>(e)</strong> Paired t (19.18) çok daha büyük, $H_a$ için çok daha güçlü kanıt. Sebep: $\sigma_d^2 = \sigma_1^2 + \sigma_2^2 - 2\,\text{Cov}$ ⇒ $\text{Cov} \approx (6.9^2 + 6.2^2 - 1.5^2)/2 = 41.9$, $\rho \approx 41.9/(6.9 \times 6.2) = 0.98$. Bir kampçının başlangıç ve bitiş BMI'ı neredeyse birlikte hareket ediyor.</li>
         <li><strong>(f)</strong> Dört adım: (1) $H_0: \mu_d = 0$, $H_a: \mu_d &gt; 0$. (2) $n_d = 76 \ge 30$, paired test statistic 19.18. (3) $p &lt; 0.0001 \le 0.01$. (4) Reject $H_0$: kamp sonundaki mean BMI başlangıçtakinden düşük.</li>
-        <li><strong>(g)</strong> Hayır. $n_d = 76 \ge 30$: CLT sayesinde $\bar x_d$ yaklaşık normal, farkların dağılımı ne olursa olsun.</li>
+        <li><strong>(g)</strong> Hayır. $n_d = 76 \ge 30$: CLT sayesinde $\bar d$ yaklaşık normal, farkların dağılımı ne olursa olsun.</li>
         <li><strong>(h)</strong> Large sample: $3.3 \pm 2.576 \times 0.172 = 3.3 \pm 0.44$, yani $(2.86,\ 3.74)$. (t ile, df 75, $t_{.005} = 2.643$: $(2.85,\ 3.75)$.) 99% güvenle kamp, mean BMI'ı 2.86 ile 3.74 puan arasında düşürüyor.</li>
       </ol>
     </div></details>
@@ -409,7 +446,7 @@
       <ol>
         <li><strong>(a)</strong> Her hastanın sağlık durumu iki kez ölçülüyor (önce ve sonra). Aynı hastanın iki puanı birlikte hareket ediyor (correlation 0.86).</li>
         <li><strong>(b)</strong> Before − after: −7, −12, −9, −9, 1, −13, −16, −3, −7, −2, −6, −10, −9, −9, 1, −14, 0, −11, −11, −10, −12, −7, −4, −2, −8, −1, 4, −17, −11, −12, −5, −13.</li>
-        <li><strong>(c)</strong> $\bar x_d = -7.63$, $s_d = 5.27$.</li>
+        <li><strong>(c)</strong> $\bar d = -7.63$, $s_d = 5.27$.</li>
         <li><strong>(d)</strong> $SE = 5.27/\sqrt{32} = 0.932$. $-7.63 \pm 1.645 \times 0.932 = -7.63 \pm 1.53$, yani $(-9.16,\ -6.09)$. (t ile, df 31, $t_{.05} = 1.696$: $\pm 1.58$.)</li>
         <li><strong>(e)</strong> Interval tamamen negatif: $\mu_{before} - \mu_{after} &lt; 0$, yani $\mu_{before} &lt; \mu_{after}$. 90% güvenle müze objesine dokunmak mean sağlık puanını 6.1 ile 9.2 puan arasında yükseltiyor. Evet, olumlu etki var.</li>
       </ol>
@@ -433,7 +470,7 @@
     <details class="reveal"><summary>Çözümü göster</summary><div>
       <ol>
         <li><strong>Hipotezler:</strong> $\mu_d = \mu_{EW} - \mu_{NS}$. $H_0: \mu_d = 0$, $H_a: \mu_d &lt; 0$ (north-south daha çok enerji üretir).</li>
-        <li><strong>Test statistic:</strong> 5 ay, her ay iki yönde ölçüm ⇒ paired t; farkların yaklaşık normal olduğu varsayılıyor. $\bar x_d = -283.6$, $s_d = 86.44$, $SE = 86.44/\sqrt 5 = 38.66$, $t = -283.6/38.66 = -7.34$, df 4.</li>
+        <li><strong>Test statistic:</strong> 5 ay, her ay iki yönde ölçüm ⇒ paired t; farkların yaklaşık normal olduğu varsayılıyor. $\bar d = -283.6$, $s_d = 86.44$, $SE = 86.44/\sqrt 5 = 38.66$, $t = -283.6/38.66 = -7.34$, df 4.</li>
         <li><strong>Rejection region:</strong> $\alpha = 0.05$: $t &lt; -2.132$. $-7.34 &lt; -2.132$. p-value: 4 df'te $t_{.001} = 7.173$, yani $p &lt; 0.001$ (yazılım: 0.0009).</li>
         <li><strong>Sonuç:</strong> Reject $H_0$. Araştırmacılara katılırız: north-south yollarının üstündeki paneller ortalamada daha çok enerji üretiyor.</li>
       </ol>
@@ -450,7 +487,7 @@
 </section>
 
 <!-- 5 -->
-<section class="lsec" id="two-prop-ci" data-min="5">
+<section class="lsec" id="two-prop-ci" data-min="6">
   <h2>İki proportion: p̂₁ − p̂₂ ve confidence interval</h2>
   <div class="quiz" id="q-pci-1">
     <p class="quiz__q">$\hat p_1 = 0.5$, $n_1 = 100$; $\hat p_2 = 0.4$, $n_2 = 100$. CI için $\hat p_1 - \hat p_2$'nin standard error'ı yaklaşık kaçtır?</p>
@@ -474,6 +511,13 @@
     <p>$p_1, p_2$ bilinmediği için CI'da yerlerine $\hat p_1, \hat p_2$ konur:</p>
     $$(\hat p_1 - \hat p_2) \pm z_{\alpha/2}\sqrt{\frac{\hat p_1\hat q_1}{n_1} + \frac{\hat p_2\hat q_2}{n_2}}$$
     <p><strong>Conditions:</strong> (1) iki sample, iki population'dan independent ve random seçilmiş. (2) Sample'lar büyük: $n_1\hat p_1 \ge 15$, $n_1\hat q_1 \ge 15$, $n_2\hat p_2 \ge 15$, $n_2\hat q_2 \ge 15$. Dört sayının <strong>dördü de</strong> 15 ve üstü olmalı. Week 4 slaytlarındaki tek proportion condition'ının ($np_0, n(1 - p_0) \ge 15$) iki sample'lık hâli.</p>
+  </div>
+  <div class="box box--example">
+    <span class="box__label">Örnek · Week 6, slayt 24: B sayfasının kazancı ne kadar?</span>
+    <p>Kayıt sayfasının iki sürümü, her biri 1,000 ziyaret. A: 100 kayıt, $\hat p_A = 0.100$. B: 123 kayıt, $\hat p_B = 0.123$. Condition: 100, 900, 123, 877, hepsi $\ge 15$.</p>
+    $$SE = \sqrt{\frac{0.100(0.900)}{1000} + \frac{0.123(0.877)}{1000}} = \sqrt{\frac{0.0900 + 0.1079}{1000}} = 0.0141$$
+    $$0.023 \pm 1.96 \times 0.0141 = 0.023 \pm 0.028 \ \Rightarrow\ (-0.005,\ 0.051)$$
+    <p>95% güvenle B'nin kayıt oranı A'nınkinden 0.5 puan düşük ile 5.1 puan yüksek arasında bir yerde. 0 içeride: fark gösterilemedi.</p>
   </div>
   <div class="box box--example">
     <span class="box__label">Örnek · seçmen anketi (McClave §9.4)</span>
@@ -564,7 +608,7 @@
 </section>
 
 <!-- 6 -->
-<section class="lsec" id="two-prop-test" data-min="6">
+<section class="lsec" id="two-prop-test" data-min="7">
   <h2>İki proportion için z test: pooled p̂</h2>
   <div class="quiz" id="q-ptest-1">
     <p class="quiz__q">$x_1 = 30$, $n_1 = 100$ ve $x_2 = 50$, $n_2 = 150$. $H_0: p_1 = p_2$ testinde kullanılan pooled $\hat p$ kaçtır?</p>
@@ -592,6 +636,17 @@
       <li>$H_0: p_1 - p_2 = D_0$ ve $D_0 \ne 0$ ise $H_0$ iki oranın eşit olduğunu söylemez; pooling yapılmaz. Pay $(\hat p_1 - \hat p_2) - D_0$, SE unpooled: $\sqrt{\hat p_1\hat q_1/n_1 + \hat p_2\hat q_2/n_2}$.</li>
       <li>Sample'lar küçükse z test geçerli olmayabilir. McClave'in cevabı: <strong>Fisher's exact test</strong> (Chapter 13, categorical data dersi).</li>
     </ul>
+  </div>
+  <div class="box box--example">
+    <span class="box__label">Örnek · Week 6, slayt 20–23: A/B testi</span>
+    <p>A: 1,000 ziyarette 100 kayıt. B: 1,000 ziyarette 123 kayıt. B daha mı iyi? $\alpha = 0.05$.</p>
+    <ol>
+      <li><strong>Hipotezler:</strong> $H_0: p_A = p_B$, $H_a: p_B &gt; p_A$. Condition: 100, 900, 123, 877, hepsi $\ge 15$.</li>
+      <li><strong>Pooled $\hat p$:</strong> $\hat p = \dfrac{100 + 123}{2000} = 0.1115$, $\hat q = 0.8885$. $SE = \sqrt{0.1115 \times 0.8885\left(\tfrac{1}{1000} + \tfrac{1}{1000}\right)} = 0.0141$.</li>
+      <li><strong>Test statistic:</strong> $z = \dfrac{0.123 - 0.100}{0.0141} = 1.63$. $p = 1 - 0.9484 = 0.052$.</li>
+      <li><strong>Sonuç:</strong> $0.052 &gt; 0.05$ (ya da $1.63 &lt; 1.645$) ⇒ fail to reject $H_0$. B'nin daha çok kayıt getirdiğine dair yeterli kanıt yok.</li>
+    </ol>
+    <p><strong>Week 4 aynı 123 kayıtla neden $p = 0.008$ buldu?</strong> Orada %10 <em>bilinen</em> bir sayıydı: $SE = \sqrt{0.1 \times 0.9/1000} = 0.0095$, $z = 2.42$. Burada A'nın oranı da bir sample'dan tahmin ediliyor; SE yaklaşık $\sqrt 2$ katına çıkıyor ve kanıt zayıflıyor. Bilinen bir değerle mi, başka bir sample'la mı karşılaştırdığına bak.</p>
   </div>
   <div class="box box--example">
     <span class="box__label">Örnek · sigara içenlerin oranı azaldı mı? (McClave Example 9.6–9.7)</span>
@@ -735,7 +790,7 @@
 </section>
 
 <!-- 7 -->
-<section class="lsec" id="sample-size" data-min="5">
+<section class="lsec" id="sample-size" data-min="6">
   <h2>İki sample için sample size</h2>
   <div class="quiz" id="q-ss-1">
     <p class="quiz__q">McClave Example 9.8'de formül $n = 768.32$ verdi. Her gruptan kaç birim alırsın?</p>
@@ -764,6 +819,18 @@
     <p><strong>9.9, iki makine:</strong> kusur oranları 0.03 civarı, fark 0.005 içinde, 95%.</p>
     $$n = \frac{1.96^2(0.03 \times 0.97 + 0.03 \times 0.97)}{0.005^2} = 8{,}943.2 \ \Rightarrow\ 8{,}944$$
     <p>Makine başına yaklaşık 9,000 parça. Nadir olaylar arasındaki küçük farkı kesin ölçmek çok gözlem ister.</p>
+  </div>
+  <div class="box box--rule">
+    <span class="box__label">Kural · hedef power için sample size (Week 6, slayt 25)</span>
+    <p>Yukarıdaki formüller istenen <em>interval genişliği</em> içindir. İstenen şey "gerçek fark $\delta$ ise test bunu yakalasın" olunca (one-tailed test, grup başına $n$):</p>
+    $$n = \frac{(z_\alpha + z_\beta)^2 (p_1q_1 + p_2q_2)}{\delta^2}$$
+    <p>$\delta = p_1 - p_2$ yakalamak istediğin fark, power $= 1 - \beta$. Power 0.80 için $z_\beta = 0.842$.</p>
+  </div>
+  <div class="box box--example">
+    <span class="box__label">Örnek · Week 6, slayt 25–26: sayfa başına kaç ziyaretçi?</span>
+    <p>Gerçek oranlar %10 ve %12.3 olsun ($\delta = 0.023$). $\alpha = 0.05$ one-tailed, power 0.80:</p>
+    $$n = \frac{(1.645 + 0.842)^2(0.0900 + 0.1079)}{0.023^2} = 2313.5 \ \Rightarrow\ 2{,}314 \text{ (sayfa başına)}$$
+    <p>1,000 ziyaretçiyle power sadece 0.50. A/B testinin $p = 0.052$'de kalması "fark yok" demek değil; deney bu büyüklükteki farkı ancak yarı yarıya yakalayabilirdi.</p>
   </div>
   <!-- Kaynak: McClave §9.5 giriş, Example 9.8 (n = 768.32 ≈ 769), Example 9.9 (n = 8,943.2), p1 = p2 = .5 konservatif paragrafı, üç "Determination of Sample Size" kutusu ve n2 = a(n1) düzeltmeleri (kitap s.501–504). Python: 768.32, 8943.24. -->
   <div class="box box--trap">
@@ -921,7 +988,7 @@
 </section>
 
 <!-- 9 -->
-<section class="lsec" id="f-test" data-min="6">
+<section class="lsec" id="f-test" data-min="7">
   <h2>İki variance için F test</h2>
   <div class="quiz" id="q-ft-1">
     <p class="quiz__q">$H_0: \sigma_1^2 = \sigma_2^2$, $H_a: \sigma_1^2 \ne \sigma_2^2$, $\alpha = 0.10$. Büyük variance'ı üste koyduğunda hangi tablo değeriyle karşılaştırırsın?</p>
@@ -950,6 +1017,16 @@
     </ul>
   </div>
   <div class="box box--example">
+    <span class="box__label">Örnek · Week 6, slayt 30–32: hangi tedarikçinin voltajı daha kararlı?</span>
+    <p>Tedarikçi A: 12 ölçüm, $s_A = 23.7$ mV, $s_A^2 = 563.6$ (yuvarlanmamış $s$'den). Tedarikçi B: 16 ölçüm, $s_B = 12.5$ mV, $s_B^2 = 156.25$. $\alpha = 0.05$, two-tailed.</p>
+    <ol>
+      <li><strong>Hipotezler:</strong> $H_0: \sigma_A^2 = \sigma_B^2$, $H_a: \sigma_A^2 \ne \sigma_B^2$.</li>
+      <li><strong>Test statistic:</strong> büyük variance üste: $F = \dfrac{563.6}{156.25} = 3.61$, df $(12 - 1,\ 16 - 1) = (11, 15)$.</li>
+      <li><strong>Karar:</strong> two-tailed ⇒ üst kuyrukta $\alpha/2 = 0.025$: $F_{.025}(11, 15) = 3.01$. $3.61 &gt; 3.01$ ($p = 0.023$) ⇒ reject $H_0$.</li>
+      <li><strong>Sonuç:</strong> iki tedarikçinin variance'ları farklı; B'nin voltajı daha kararlı.</li>
+    </ol>
+  </div>
+  <div class="box box--example">
     <span class="box__label">Örnek · fare ağırlıkları (McClave Example 9.10–9.11)</span>
     <p>Metabolizma deneyi için ağırlıkça homojen fareler gerekiyor. Tedarikçi 1'den 13, tedarikçi 2'den 18 fare tartılıyor (ons). MINITAB: $s_1^2 = 0.0409$, $s_2^2 = 0.00964$. $\alpha = 0.10$.</p>
     <ol>
@@ -967,7 +1044,8 @@
   </div>
   <div class="box box--intuition">
     <span class="box__label">Sezgi · F test, Week 4'teki $\chi^2$ testinin kardeşi</span>
-    <p>Week 4 slayt 13: tek variance için $\chi^2$ testi veri normal değilse yanlış alarm oranını tutamıyor ve $n$ büyüdükçe durum <strong>düzelmiyor</strong> (skewed veride $n = 500$'de %20). t testi ise büyük $n$'de toparlanıyor. F test, iki $\chi^2$ statistic'inin oranı; aynı zaafı taşır. McClave: "The F-test is much less robust (i.e., much more sensitive) to departures from normality than the t-test." Normallikten şüphe varsa Levene's test gibi nonparametric bir yöntem kullanılır.</p>
+    <p>Week 4 slayt 13: tek variance için $\chi^2$ testi veri normal değilse yanlış alarm oranını tutamıyor ve $n$ büyüdükçe durum <strong>düzelmiyor</strong> (skewed veride $n = 500$'de %20). t testi ise büyük $n$'de toparlanıyor. F test, iki $\chi^2$ statistic'inin oranı; aynı zaafı taşır. McClave: "The F-test is much less robust (i.e., much more sensitive) to departures from normality than the t-test." </p>
+    <p>Week 6, slayt 33: veri exponential gibi sağa çarpıksa, variance'lar <em>eşitken</em> bile F test yaklaşık %30 oranında yanlış reddediyor ve $n$ büyüdükçe kötüleşiyor (grup başına 10'da yaklaşık .22, 160'ta .32). Çarpık veride <strong>Brown–Forsythe</strong> kullan: median etrafında hesaplanan Levene testi, %5'i koruyor.</p>
   </div>
   <!-- Kaynak: McClave §9.6 Example 9.10 (Table 9.9, Figure 9.19–9.20: s² .0409 / .00964, F = 4.24, F.05 = 2.38), Example 9.11 (F.01 = 3.46, p < .02, MINITAB p = .007), CI ve test kutuları, dipnot (σ1²/σ2² = k), conditions kutusu, Example 9.12 (Figure 9.21: F = .85, p = .8148, CI .2358–3.3096), "What Do You Do If the Assumption of Normal Population Distributions Is Not Satisfied?" kutusu (kitap s.508–511) · 04-hypothesis-testing-ii.pdf slayt 13 (görüntüden okundu) · Walpole §10.10 Example 10.13 (s.368). Python: mice s² 0.040858 / 0.009642, F 4.2375, F.05(12,17) 2.3807, F.01 3.4552, p 0.00712; reading F 0.84598, p 0.81475, CI (0.2358, 3.3096). -->
   <div class="box box--trap">
@@ -1072,7 +1150,7 @@
 </section>
 
 <!-- 10 -->
-<section class="lsec" id="which-test" data-min="5">
+<section class="lsec" id="which-test" data-min="7">
   <h2>Hangi iki sample yöntemi? Seçici ve Python</h2>
   <div class="quiz" id="q-which-1">
     <p class="quiz__q">12 sunucunun yanıt süresi yeni bir cache eklenmeden önce ve sonra ölçülüyor. Farkların dağılımı yaklaşık normal. Hangi yöntem?</p>
@@ -1082,22 +1160,43 @@
     <button class="quiz__opt">F test<span class="why">F test variance'ları karşılaştırır. Soru mean yanıt süresinin değişip değişmediği.</span></button>
   </div>
   <div class="box box--rule">
-    <span class="box__label">Kural · iki sample test seçici (Week 4 slayt 27'nin devamı, McClave Ch.9 rehberi)</span>
+    <span class="box__label">Kural · iki sample test seçici (Week 6, slayt 40 ve McClave Ch.9 rehberi)</span>
     <div class="table-wrap w-paired-proportions-variances-tw"><table>
       <tr><th>Parametre (anahtar kelime)</th><th>Tasarım / durum</th><th>Statistic</th><th>Reference</th><th>Condition</th></tr>
       <tr><td rowspan="3">$\mu_1 - \mu_2$ (difference in means)</td><td>Independent, $n_1, n_2 \ge 30$</td><td>$z = \dfrac{(\bar x_1 - \bar x_2) - D_0}{\sqrt{s_1^2/n_1 + s_2^2/n_2}}$</td><td>Normal</td><td>Independent random samples</td></tr>
-      <tr><td>Independent, küçük, $\sigma_1^2 \approx \sigma_2^2$</td><td>Pooled t</td><td>t, $n_1 + n_2 - 2$ df</td><td>İki population normal, eşit variance</td></tr>
-      <tr><td>Independent, küçük, variance'lar farklı</td><td>Welch t</td><td>t, Satterthwaite $\nu$</td><td>İki population normal</td></tr>
-      <tr><td rowspan="2">$\mu_d$ (paired difference in means)</td><td>Paired, $n_d \ge 30$</td><td>$z = \dfrac{\bar x_d - D_0}{s_d/\sqrt{n_d}}$</td><td>Normal</td><td>Random sample of differences</td></tr>
-      <tr><td>Paired, $n_d &lt; 30$</td><td>$t = \dfrac{\bar x_d - D_0}{s_d/\sqrt{n_d}}$</td><td>t, $n_d - 1$ df</td><td>Farklar yaklaşık normal</td></tr>
+      <tr><td>Independent, küçük (varsayılan)</td><td>Welch t</td><td>t, formülden $\nu$</td><td>İki population yaklaşık normal</td></tr>
+      <tr><td>Independent, küçük, variance'lar açıkça eşit</td><td>Pooled t de olur</td><td>t, $n_1 + n_2 - 2$ df</td><td>İki population yaklaşık normal, eşit variance</td></tr>
+      <tr><td rowspan="2">$\mu_d$ (paired difference in means)</td><td>Paired, $n_d \ge 30$</td><td>$z = \dfrac{\bar d - D_0}{s_d/\sqrt{n_d}}$</td><td>Normal</td><td>Random sample of differences</td></tr>
+      <tr><td>Paired, $n_d &lt; 30$</td><td>$t = \dfrac{\bar d - D_0}{s_d/\sqrt{n_d}}$</td><td>t, $n_d - 1$ df</td><td>Farklar yaklaşık normal</td></tr>
       <tr><td>$p_1 - p_2$ (proportions, fractions, percentages, rates)</td><td>Independent, büyük</td><td>Test: pooled $\hat p$; CI: unpooled</td><td>Normal</td><td>$n_1\hat p_1, n_1\hat q_1, n_2\hat p_2, n_2\hat q_2 \ge 15$</td></tr>
-      <tr><td>$\sigma_1^2/\sigma_2^2$ (variability, spread, ratio of variances)</td><td>Independent, her $n$</td><td>$F = s_1^2/s_2^2$ (two-tailed: büyük üstte)</td><td>F, $(n_1 - 1, n_2 - 1)$</td><td>İki population normal, kesin</td></tr>
+      <tr><td>$\sigma_1^2/\sigma_2^2$ (variability, spread, ratio of variances)</td><td>Independent, her $n$</td><td>$F = s_1^2/s_2^2$ (two-tailed: büyük üstte)</td><td>F, $(n_1 - 1, n_2 - 1)$</td><td>İki population normal, kesin. Çarpıksa Brown–Forsythe</td></tr>
+      <tr><td>Bunların herhangi biri</td><td>Independent ya da paired</td><td>Permutation test</td><td>Karıştırılmış etiketler / işaretler</td><td>$H_0$ altında gruplar aynı dağılımdan</td></tr>
     </table></div>
-    <p>Condition tutmazsa: farklar normal değil ve $n_d$ küçük ⇒ Wilcoxon signed rank; iki independent sample küçük ve normal değil ⇒ Wilcoxon rank sum (nonparametric dersi); iki proportion'da sample küçük ⇒ Fisher's exact test (categorical data dersi); variance'larda normallik şüpheli ⇒ Levene's test.</p>
+    <p><strong>Önce tasarım:</strong> hedefi ve testi o belirler; sonra son sütundaki condition'ı kontrol et. Condition tutmazsa: farklar normal değil ve $n_d$ küçük ⇒ sign-flip permutation (ya da Wilcoxon signed rank); iki independent sample küçük ve normal değil ⇒ etiket karıştıran permutation (ya da Wilcoxon rank sum, nonparametric dersi); iki proportion'da sample küçük ⇒ Fisher's exact test (categorical data dersi); variance'larda normallik şüpheli ⇒ Brown–Forsythe.</p>
   </div>
   <!-- Kaynak: 04-hypothesis-testing-ii.pdf slayt 27 ("Which One-Sample Test?", görüntüden; "The condition column is part of the test: check it before you compute anything.") · McClave Chapter Notes "Key Words for Identifying the Target Parameter" ve "Guide to Selecting a Two-Sample Hypothesis Test and Confidence Interval" (kitap s.515–516) · McClave §9.3, §9.4, §9.6 "What Do You Do…" kutuları. -->
+  <h3>Normal eğriye güvenemiyorsan: permutation test</h3>
+  <div class="box box--example">
+    <span class="box__label">Örnek · Week 6, slayt 35–36: etiketleri karıştır, elle say</span>
+    <p>Sayfa yüklenme süresi (ms), eski cache: 13, 15, 16. Yeni cache: 9, 10, 12. $H_a$: yenisi daha hızlı.</p>
+    <ol>
+      <li><strong>Gözlenen fark:</strong> $14.67 - 10.33 = 4.33$ ms.</li>
+      <li><strong>$H_0$ doğruysa</strong> etiketler anlamsız: altı sayının herhangi üçü "yeni" olabilirdi. $\binom{6}{3} = 20$ eşit olasılıklı bölüşüm var.</li>
+      <li><strong>Say:</strong> farkı 4.33 ya da daha büyük yapan bölüşüm sadece 1 tane (gözlenenin kendisi). One-tailed $p = 1/20 = 0.05$.</li>
+    </ol>
+    <p>Grup başına 3 gözlemle alabileceğin en küçük p-value bu. Daha güçlü kanıt için daha çok veri gerekir.</p>
+  </div>
+  <div class="box box--example">
+    <span class="box__label">Örnek · Week 6, slayt 37–38: grup başına 8</span>
+    <p>Eski: 118, 121, 125, 129, 134, 140, 152, 205 (mean 140.5). Yeni: 104, 108, 111, 115, 119, 122, 128, 141 (mean 118.5). Fark 22.0 ms; 205 normalliği şüpheli yapıyor.</p>
+    <p>$\binom{16}{8} = 12{,}870$ bölüşümün 205'i en az 22.0'lık fark veriyor: $p = 205/12870 = 0.016$. Welch t'nin one-tailed p'si 0.036: 205, $s$'yi şişirip $t$'yi zayıflatıyor. Bölüşümler sayılamayacak kadar çoksa bilgisayar 10,000 rastgele karıştırma yapar.</p>
+  </div>
+  <div class="box box--example">
+    <span class="box__label">Örnek · Week 6, slayt 39: paired veride işaretleri çevir</span>
+    <p>Paired tasarımda etiketler sadece çift içinde yer değiştirebilir; bu da farkın <strong>işaretini</strong> çevirir. Compiler verisinde $H_0$ doğruysa bir programın farkı $+1.4$ de $-1.4$ de olabilirdi. Sekiz fark için $2^8 = 256$ işaret deseni var. Gözlenen toplam 8.0 ve hepsi pozitif; bu kadar büyük toplamı veren başka desen yok: one-tailed $p = 1/256 = 0.0039$.</p>
+  </div>
   <h3>Kendin dene: test seçici</h3>
-  <p>Verinin tipini, tasarımı ve condition'ları seç; sayfa McClave'in rehberine göre yöntemi, statistic'i ve kontrol etmen gereken condition'ı gösteriyor.</p>
+  <p>Verinin tipini, tasarımı ve condition'ları seç; sayfa yöntemi, statistic'i ve kontrol etmen gereken condition'ı gösteriyor.</p>
   <p class="w-paired-proportions-variances-guess"><b>Önce tahmin et:</b> Aynı 20 öğrencinin iki sınavdaki geçme/kalma durumunu karşılaştırmak istiyorsun (evet/hayır, eşleşmiş). Bu dersin iki proportion z testi bu tasarıma uyar mı?</p>
   <div class="w-paired-proportions-variances-ctl">
     <label>Soru <select id="ws-type" class="btn btn--sm"><option value="mean">Mean'ler (quantitative)</option><option value="prop">Oranlar (qualitative)</option><option value="var">Değişkenlik (quantitative)</option></select></label>
@@ -1128,14 +1227,20 @@ stats.norm.sf(z)                                                 # 0.0089
 
 # F test, Example 9.10 (s1: supplier 1, s2: supplier 2)
 F = s1.var(ddof=1) / s2.var(ddof=1)                              # 4.24
-2 * stats.f.sf(F, len(s1) - 1, len(s2) - 1)                      # 0.0071</code></pre>
+2 * stats.f.sf(F, len(s1) - 1, len(s2) - 1)                      # 0.0071
+
+# Week 6, slayt 41: özet sayılardan
+stats.norm.sf(1.63)                                              # A/B testi, 0.052
+2 * stats.f.sf(563.6 / 12.5**2, 11, 15)                          # tedarikçiler, 0.023
+# Çarpık veride variance karşılaştırması: Brown–Forsythe
+stats.levene(a, b, center="median")</code></pre>
     <ul>
       <li><code>ttest_rel(a, b)</code> farkı <code>a - b</code> sırasıyla alır ve varsayılan p-value'su <strong>two-sided</strong>. One-tailed için <code>alternative="greater"</code> / <code>"less"</code> ver ya da işaret $H_a$'nın yönündeyse ikiye böl.</li>
       <li><code>ttest_rel</code> ile <code>ttest_1samp(new - standard, 0)</code> aynı sonucu verir: paired t, farklar üzerinde one-sample t.</li>
       <li>Aynı veriye <code>ttest_ind</code> uygulamak hata vermez, ama tasarım paired ise sonuç geçersizdir. Kod tasarımı bilmez; sen bilirsin.</li>
       <li>SciPy'da iki variance için tek satırlık F test yok (Week 4'teki $\chi^2$ gibi): <code>stats.f.sf</code> ile kurulur. Two-tailed p için büyük variance üstteyken sağ kuyruk ikiyle çarpılır.</li>
     </ul>
-    <p class="src">Not: Week 6 notebook'u repoda yok. Buradaki kod kitap örneklerinin yeniden hesabı; notebook görevleri notlandırılan ödevdir ve çözümleri burada verilmez.</p>
+    <p class="src">Hazır permutation testi: <code>stats.permutation_test</code>; paired veride <code>permutation_type="samples"</code> işaret çevirir. <a href="https://github.com/AkdenizOS/CSE-321-Statistical-Inference-and-Computation/blob/main/resources/2026-2027-fall/notebooks/week05_06_two_samples.ipynb" target="_blank" rel="noopener">Week 5–6 notebook'u ↗</a> Task 3–5'te bu testleri kendin kodlamanı istiyor; notlandırıldığı için çözümleri burada verilmez.</p>
   </div>
   <!-- Kaynak: 04-hypothesis-testing-ii.pdf slayt 14 ("This Week's Tests in Python", görüntüden: aynı biçim, "scipy has no one-line variance test: build it from chi2.sf") · çıktılar cse321 venv'deki SciPy ile McClave Table 9.3, Example 9.6 ve Table 9.9 verisinden üretildi: ttest_rel 7.34376 / 0.000157 / df 7; greater 7.84e-5; z 2.3685, sf 0.00893; F 4.2375, p 0.00712 · 00-course-info.pdf Academic Integrity. -->
   <div class="box box--trap">
@@ -1162,7 +1267,7 @@ F = s1.var(ddof=1) / s2.var(ddof=1)                              # 4.24
 </section>
 
 <!-- 11 -->
-<section class="lsec" id="final-check" data-min="4">
+<section class="lsec" id="final-check" data-min="7">
   <h2>Son kontrol</h2>
   <p>Kâğıt kalemle çöz, sonra cevaba bak.</p>
   <div class="quiz" id="q-final-1">
@@ -1173,7 +1278,7 @@ F = s1.var(ddof=1) / s2.var(ddof=1)                              # 4.24
     <button class="quiz__opt">$\sqrt{100 + 100 + 160} = 19.0$<span class="why">Bu toplamın ($X + Y$) SD'si. Farkta covariance terimi çıkarılır.</span></button>
   </div>
   <div class="quiz" id="q-final-2">
-    <p class="quiz__q">10 çiftlik bir paired deneyde $\bar x_d = 3$, $s_d = 4$. 95% CI?</p>
+    <p class="quiz__q">10 çiftlik bir paired deneyde $\bar d = 3$, $s_d = 4$. 95% CI?</p>
     <button class="quiz__opt" data-correct>$3 \pm 2.262 \times 4/\sqrt{10} = 3 \pm 2.86$<span class="why">Doğru. df 9, $t_{.025} = 2.262$, $SE = 1.265$.</span></button>
     <button class="quiz__opt">$3 \pm 1.96 \times 4/\sqrt{10}$<span class="why">$n_d = 10 &lt; 30$: z değil t, df 9.</span></button>
     <button class="quiz__opt">$3 \pm 2.101 \times 4/\sqrt{10}$<span class="why">2.101, df 18'in değeri ($n_1 + n_2 - 2$). Paired'da df $n_d - 1 = 9$.</span></button>
@@ -1198,6 +1303,32 @@ F = s1.var(ddof=1) / s2.var(ddof=1)                              # 4.24
     <button class="quiz__opt" data-correct>Analiz geçersiz; farklar üzerinden paired test yapılmalı, sonuç çok farklı çıkabilir<span class="why">Doğru. Kişinin iki kilosu güçlü pozitif correlated; independent t bu covariance'ı yok sayıp SE'yi şişirir.</span></button>
     <button class="quiz__opt">Diyet işe yaramıyor, $p &gt; 0.05$<span class="why">Yanlış analizden sonuç çıkmaz; üstelik fail to reject "etki yok" demek değildir.</span></button>
     <button class="quiz__opt">$n = 40 \ge 30$ olduğu için hangi test kullanıldığı fark etmez<span class="why">Büyük $n$ normallik sorununu çözer, bağımlılık sorununu değil. Tasarım paired ise SE de paired hesaplanmalı.</span></button>
+  </div>
+  <h3>Slayttaki "Your Turn" soruları (Week 6, slayt 42)</h3>
+  <div class="quiz" id="q-w6-turn-1">
+    <p class="quiz__q">"40 users time the same task on the old and the new interface. Which design is this, and which test?"</p>
+    <button class="quiz__opt" data-correct>Paired design; 40 fark üzerinde paired t, df 39<span class="why">Doğru. Her kullanıcı iki süre veriyor. 40 çift $\ge 30$ olduğu için farkların normal olması da şart değil.</span></button>
+    <button class="quiz__opt">Independent samples; Welch t, çünkü iki arayüz var<span class="why">Aynı kullanıcı iki kez ölçülüyor. Welch kullanıcıdan kullanıcıya hız farkını SE'ye katar ve kazancı gizler.</span></button>
+    <button class="quiz__opt">Paired design; paired t, df 78<span class="why">Tasarım doğru, df yanlış: $78 = 40 + 40 - 2$ independent t'nin df'i. Elinde 40 fark var, df 39.</span></button>
+  </div>
+  <div class="box box--exam" data-exam="w6-your-turn-2" id="w6-turn-2"><span class="box__label">Week 6, slayt 42 · Your Turn 2</span>
+    <p>"Version 3.1 crashed in 37 of 5,000 sessions, version 3.2 in 21 of 5,000. Test the difference. Are the conditions met?"</p>
+    <details class="hint"><summary>İpucu</summary><div><p>Dört sayıyı yaz (çöken ve çökmeyen), sonra pooled $\hat p$. "The difference" yön vermiyor: two-tailed.</p></div></details>
+    <details class="reveal"><summary>Çözümü göster</summary><div>
+      <ol>
+        <li><strong>Condition:</strong> 37, 4,963, 21, 4,979; hepsi $\ge 15$. Oturumlar independent kabul ediliyor. Sağlanıyor.</li>
+        <li><strong>Hipotezler:</strong> $H_0: p_1 - p_2 = 0$, $H_a: p_1 - p_2 \ne 0$; $\alpha = 0.05$.</li>
+        <li><strong>Test statistic:</strong> $\hat p_1 = 0.0074$, $\hat p_2 = 0.0042$, $\hat p = 58/10000 = 0.0058$. $SE = \sqrt{0.0058 \times 0.9942 \times \tfrac{2}{5000}} = 0.00152$. $z = 0.0032/0.00152 = 2.11$.</li>
+        <li><strong>p-value ve sonuç:</strong> $p = 2(1 - 0.9826) = 0.035 \le 0.05$ ⇒ reject $H_0$. İki sürümün çökme oranı farklı; 3.2 daha az çöküyor.</li>
+      </ol>
+    </div></details>
+  </div>
+  <div class="quiz" id="q-w6-turn-3">
+    <p class="quiz__q">"Ping jitter: 12 pings on each of two links, both histograms strongly right-skewed. Is the F test safe here? What would you use instead?"</p>
+    <button class="quiz__opt" data-correct>Hayır; Brown–Forsythe (median etrafında Levene) ya da permutation test<span class="why">Doğru. F test normal veri ister; çarpık veride variance'lar eşitken bile sık reddeder.</span></button>
+    <button class="quiz__opt">Evet, çünkü $n$'ler eşit<span class="why">Eşit $n$ pooled t'yi korur, F testini değil. F'in sorunu dağılımın şekli.</span></button>
+    <button class="quiz__opt">Hayır; her linkten 30'dan çok ping alıp yine F kullan<span class="why">CLT mean'ler için çalışır. Çarpık veride F testinin yanlış alarmı $n$ büyüdükçe artar.</span></button>
+    <button class="quiz__opt">Hayır; Welch t<span class="why">Welch mean'leri karşılaştırır. Jitter sorusu değişkenliği soruyor.</span></button>
   </div>
   <!-- Sıradaki konu: Categorical data: goodness of fit ve contingency table (χ², Fisher's exact test). -->
 </section>
@@ -1477,7 +1608,7 @@ const W = {
     const dec = rej => rej ? "<strong>Reject $H_0$</strong>" : "Fail to reject $H_0$";
     return `<table>
       <tr><th></th><th>Paired t (geçerli)</th><th>Independent pooled t (bu tasarımda geçersiz)</th></tr>
-      <tr><td>Tahmin</td><td>$\\bar x_d = ${W.g(c.dbar)}$</td><td>$\\bar x_1 - \\bar x_2 = ${W.g(c.m1 - c.m2)}$</td></tr>
+      <tr><td>Tahmin</td><td>$\\bar d = ${W.g(c.dbar)}$</td><td>$\\bar x_1 - \\bar x_2 = ${W.g(c.m1 - c.m2)}$</td></tr>
       <tr><td>Değişkenlik</td><td>$s_d = ${W.g(c.sd)}$</td><td>$s_p^2 = ${W.g(c.sp2)}$</td></tr>
       <tr><td>SE</td><td>${W.g(c.se)}</td><td>${W.g(c.seI)}</td></tr>
       <tr><td>t</td><td>${W.f(c.t, 3)}</td><td>${W.f(c.tI, 3)}</td></tr>
@@ -1503,7 +1634,7 @@ const W = {
     const show = Math.min(c.n, 10);
     for (let i = 0; i < show; i++) fr.push({ k: i, caption: `Çift ${i + 1}: $d_{${i + 1}} = ${W.g(p.a[i])} - ${W.g(p.b[i])} = ${W.g(c.d[i])}$. Toplam şimdiye kadar ${W.g(c.d.slice(0, i + 1).reduce((s, v) => s + v, 0))}.` });
     if (c.n > show) fr.push({ k: c.n - 1, caption: `Kalan ${c.n - show} çift aynı şekilde. Bütün farkların toplamı ${W.g(c.d.reduce((s, v) => s + v, 0))}.` });
-    fr.push({ k: c.n, caption: `$\\bar x_d = ${W.g(c.d.reduce((s, v) => s + v, 0))}/${c.n} = ${W.g(c.dbar)}$, $s_d = ${W.g(c.sd)}$. Artık elinde ${c.n} sayılık tek bir sample var.` });
+    fr.push({ k: c.n, caption: `$\\bar d = ${W.g(c.d.reduce((s, v) => s + v, 0))}/${c.n} = ${W.g(c.dbar)}$, $s_d = ${W.g(c.sd)}$. Artık elinde ${c.n} sayılık tek bir sample var.` });
     fr.push({ k: c.n, caption: `$SE = s_d/\\sqrt{n_d} = ${W.g(c.sd)}/\\sqrt{${c.n}} = ${W.g(c.se)}$; $t = (${W.g(c.dbar)} - ${p.d0})/${W.g(c.se)} = ${W.f(c.t, 3)}$, df $= ${c.df}$.` });
     fr.push({ k: c.n, caption: `Critical value ${W.f(c.crit, 3)}, p-value ${W.p(c.pv)} ⇒ ${c.rejP ? "reject $H_0$" : "fail to reject $H_0$"}. Aynı veride independent t: $t = ${W.f(c.tI, 3)}$, p ${W.p(c.pI)}.` });
     return fr;
@@ -1718,18 +1849,18 @@ const W = {
     }
     if (T === "var") {
       if (D === "paired") return { name: "Bu dersin yöntemi değil", stat: "", ref: "", cond: "F test iki <strong>independent</strong> sample'ın variance'larını karşılaştırır. Eşleşmiş ölçümlerde $s_1^2$ ile $s_2^2$ bağımsız değildir.", where: "—" };
-      if (Nm === "no") return { name: "Levene's test (nonparametric)", stat: "", ref: "", cond: "F test normallikten sapmaya çok duyarlı; büyük $n$ bunu düzeltmez.", where: "McClave §9.6 sonu; nonparametric kaynaklar" };
+      if (Nm === "no") return { name: "Brown–Forsythe (median etrafında Levene)", stat: "", ref: "", cond: "F test normallikten sapmaya çok duyarlı; büyük $n$ bunu düzeltmez.", where: "Bu ders, Bölüm 9" };
       return { name: "F test", stat: "$F = s_1^2/s_2^2$ (two-tailed: büyük $s^2$ üstte)", ref: "F, $(n_1 - 1, n_2 - 1)$ df", cond: "Independent random samples; <strong>iki population da normal</strong> (her $n$ için).", where: "Bu ders, Bölüm 8–9" };
     }
     if (D === "paired") {
-      if (N === "large") return { name: "Paired, large-sample z", stat: "$z = \\dfrac{\\bar x_d - D_0}{s_d/\\sqrt{n_d}}$", ref: "Normal", cond: "Random sample of differences, $n_d \\ge 30$; farkların dağılımı önemsiz.", where: "Bu ders, Bölüm 3" };
-      if (Nm === "no") return { name: "Wilcoxon signed rank test", stat: "", ref: "", cond: "Küçük $n_d$ ve farklar normal değil: paired t'nin condition'ı tutmuyor.", where: "Nonparametric dersi" };
-      return { name: "Paired t", stat: "$t = \\dfrac{\\bar x_d - D_0}{s_d/\\sqrt{n_d}}$", ref: "t, $n_d - 1$ df", cond: "Random sample of differences; <strong>farklar</strong> yaklaşık normal. Eşit variance gerekmez.", where: "Bu ders, Bölüm 3–4" };
+      if (N === "large") return { name: "Paired, large-sample z", stat: "$z = \\dfrac{\\bar d - D_0}{s_d/\\sqrt{n_d}}$", ref: "Normal", cond: "Random sample of differences, $n_d \\ge 30$; farkların dağılımı önemsiz.", where: "Bu ders, Bölüm 3" };
+      if (Nm === "no") return { name: "Sign-flip permutation test ya da Wilcoxon signed rank", stat: "", ref: "", cond: "Küçük $n_d$ ve farklar normal değil: paired t'nin condition'ı tutmuyor.", where: "Bu ders, Bölüm 10; nonparametric dersi" };
+      return { name: "Paired t", stat: "$t = \\dfrac{\\bar d - D_0}{s_d/\\sqrt{n_d}}$", ref: "t, $n_d - 1$ df", cond: "Random sample of differences; <strong>farklar</strong> yaklaşık normal. Eşit variance gerekmez.", where: "Bu ders, Bölüm 3–4" };
     }
     if (N === "large") return { name: "Large-sample z", stat: "$z = \\dfrac{(\\bar x_1 - \\bar x_2) - D_0}{\\sqrt{s_1^2/n_1 + s_2^2/n_2}}$", ref: "Normal", cond: "Independent random samples, $n_1 \\ge 30$ ve $n_2 \\ge 30$.", where: "Önceki ders (two-sample-independent)" };
-    if (Nm === "no") return { name: "Wilcoxon rank sum test", stat: "", ref: "", cond: "Küçük sample'lar ve population'lar normal değil.", where: "Nonparametric dersi" };
+    if (Nm === "no") return { name: "Permutation test ya da Wilcoxon rank sum", stat: "", ref: "", cond: "Küçük sample'lar ve population'lar normal değil.", where: "Bu ders, Bölüm 10; nonparametric dersi" };
     if (V === "neq") return { name: "Welch t", stat: "$t = \\dfrac{(\\bar x_1 - \\bar x_2) - D_0}{\\sqrt{s_1^2/n_1 + s_2^2/n_2}}$", ref: "t, Satterthwaite $\\nu$ (aşağı yuvarla)", cond: "İki population yaklaşık normal; variance'lar eşit sayılmaz.", where: "Önceki ders (two-sample-independent)" };
-    return { name: "Pooled t", stat: "$t = \\dfrac{(\\bar x_1 - \\bar x_2) - D_0}{\\sqrt{s_p^2(1/n_1 + 1/n_2)}}$", ref: "t, $n_1 + n_2 - 2$ df", cond: "İki population yaklaşık normal ve $\\sigma_1^2 = \\sigma_2^2$. F testinin reddetmemesi bu varsayımı kanıtlamaz.", where: "Önceki ders (two-sample-independent)" };
+    return { name: "Welch t (varsayılan); variance'lar açıkça eşitse pooled t de olur", stat: "$t = \\dfrac{(\\bar x_1 - \\bar x_2) - D_0}{\\sqrt{s_p^2(1/n_1 + 1/n_2)}}$", ref: "t, $n_1 + n_2 - 2$ df", cond: "Yukarıdaki pooled t için: iki population yaklaşık normal ve $\\sigma_1^2 = \\sigma_2^2$. F testinin reddetmemesi bu varsayımı kanıtlamaz.", where: "Önceki ders (two-sample-independent)" };
   }
   function run() {
     const r = pick();

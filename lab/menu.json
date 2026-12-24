@@ -177,7 +177,7 @@
      "slug": "two-sample-independent",
      "title": "İki bağımsız sample: pooled ve Welch t",
      "lecture": "W5",
-     "min": 57,
+     "min": 66,
      "desc": "μ₁ − μ₂ için z ile CI ve test, pooled t ve condition'ları, variance'lar farklıysa Welch t, hangi testin seçileceği.",
      "tags": [
       "McClave Ch.9"
@@ -187,7 +187,7 @@
      "slug": "paired-proportions-variances",
      "title": "Paired design, iki proportion, iki variance",
      "lecture": "W6",
-     "min": 56,
+     "min": 68,
      "desc": "Eşleştirmenin covariance ile kazancı, paired t, iki proportion için CI ve z test, iki variance için F testi.",
      "tags": [
       "McClave Ch.9"
@@ -197,7 +197,7 @@
      "slug": "categorical-data",
      "title": "Goodness of fit ve contingency table",
      "lecture": "W7",
-     "min": 61,
+     "min": 73,
      "desc": "Multinomial experiment, expected count ve χ², degrees of freedom, one-way test dört adımda, Eᵢ ≥ 5 şartı, two-way contingency table.",
      "tags": [
       "McClave Ch.13"
@@ -212,8 +212,8 @@
     {
      "slug": "anova",
      "title": "Experimental design ve ANOVA",
-     "lecture": "W9–W10",
-     "min": 61,
+     "lecture": "W9",
+     "min": 75,
      "desc": "Completely randomized design, sum of squares ve F oranı, ANOVA tablosu, Tukey, Bonferroni ve Scheffé, randomized block ve factorial.",
      "tags": [
       "McClave Ch.10"

@@ -30,11 +30,11 @@
     .w-categorical-data-code { font-family: 'JetBrains Mono', monospace; font-size: .82rem; background: var(--stone-100); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 8px 10px; overflow-x: auto; white-space: pre; }
   </style>
 <header class="lesson-head">
-          <div class="lesson-head__meta"><span class="chip">W7 · McClave Ch.13</span><span class="chip">Walpole §10.11–10.13</span><span class="chip chip--exam">Eski vize tabloları + McClave 13.1–13.46</span><span class="src">~61 dk · 12 bölüm</span></div>
+          <div class="lesson-head__meta"><span class="chip">W7 · McClave §13.1–13.4</span><span class="chip">Walpole §10.11–10.13</span><span class="chip chip--exam">Eski vize tabloları + McClave 13.1–13.46</span><span class="src">~73 dk · 12 bölüm</span></div>
           <h1>Categorical data: goodness of fit ve contingency table</h1>
           <p class="lead">Şimdiye kadar ölçülen bir sayının (mean, variance) ya da iki kategorili bir değişkenin (proportion) peşindeydin. Bu derste veri <em>sayım</em>: her gözlem birkaç kategoriden birine düşüyor ve kategorilerdeki sayıları sayıyorsun. Tek değişken için "kategori olasılıkları iddia edilen değerlere uyuyor mu?" sorusunu (goodness of fit), iki değişken için "bu iki değişken bağımsız mı?" sorusunu (test of independence) aynı istatistikle cevaplayacaksın: $\chi^2 = \sum (O - E)^2 / E$.</p>
-          <p class="src">Not: Bu haftanın (Week 7) slaytları ve notebook'u repoda yok; konu McClave &amp; Sincich Ch.13 ve Walpole §10.11–10.13 üzerinden anlatıldı. Hocanın örnekleri ve gösterimi biraz farklı olabilir. Repoda bu konuda doğrudan bir χ² sorusu da yok: sınav kutularında McClave'in bölüm içi alıştırmaları ve eski vize kâğıdındaki (ME_A 2023) iki yönlü tabloların χ² için uyarlanmış hâlleri var. Bölüm sonundaki Supplementary Exercises (13.47–13.73) deneme sınavına ayrıldı, onlara bakma. <a href="https://github.com/AkdenizOS/CSE-321-Statistical-Inference-and-Computation/blob/main/resources/books/mcclave-sincich-statistics-13e.pdf" target="_blank" rel="noopener">McClave 13e (PDF) ↗</a></p>
-          <!-- Kaynak: resources/2026-2027-fall/00-course-info.pdf (Week 7 satırı "Categorical data: goodness of fit, contingency tables · Ch. 13"; learning outcome 2 "chi-square ... inference under the appropriate conditions"; "Every classical method paired with its computational counterpart ... permutation tests") · README.md hafta tablosu · 04-hypothesis-testing-ii.pdf slayt 10–14 (chi-square statistic, variance testi, scipy çağrıları) ve slayt 26–27 (Bonferroni, Which One-Sample Test?) · Question Bank 1 slayt 2 (dört adım, kendi tablon) ve son slayt (tablo okuma) · McClave & Sincich 13e Ch.13 (kitap s.799–838, PDF s.801–840), Figure 13.2/13.3/13.5/SIA13.1 görüntüden okundu, cevap anahtarı kitap s.875–876 · Walpole 9e §10.11 Goodness-of-Fit, §10.12 Test for Independence, §10.13 Test for Homogeneity (kitap s.370–379) · exams/practice/ME_A_2023.pdf S1, S7, S10, S19, S23 (aynı kâğıt exams/2024-2025-probability/ fotoğraflarında da var; S19'un tablosu 13.48.29.jpeg'den okundu). Bütün sayılar python3 -I (scipy 1.13) ile kontrol edildi. Question Bank 2 kullanılmadı. -->
+          <p class="src">Kaynak: <a href="https://github.com/AkdenizOS/CSE-321-Statistical-Inference-and-Computation/blob/main/resources/2026-2027-fall/07-categorical-data.pdf" target="_blank" rel="noopener">Week 7 slaytları (PDF) ↗</a>. Kurallar ve baştaki örnekler slaytlardan; McClave Ch.13 ve Walpole §10.11–10.13 ek açıklama ve alıştırma için kullanıldı. Bu haftanın notebook'u repoda yok. Hocanın bu haftadan final soruları menüde "Finale hazırlık" altında; buradaki sınav kutularında slaydın "Your Turn" soruları, McClave'in bölüm içi alıştırmaları ve eski vize kâğıdındaki (ME_A 2023) iki yönlü tabloların χ² için uyarlanmış hâlleri var. McClave'in bölüm sonundaki Supplementary Exercises (13.47–13.73) deneme sınavına ayrıldı, onlara bakma. <a href="https://github.com/AkdenizOS/CSE-321-Statistical-Inference-and-Computation/blob/main/resources/books/mcclave-sincich-statistics-13e.pdf" target="_blank" rel="noopener">McClave 13e (PDF) ↗</a></p>
+          <!-- Kaynak: resources/2026-2027-fall/07-categorical-data.pdf (42 sayfa, hepsi) · 00-course-info.pdf (Week 7 satırı "Categorical data: goodness of fit, contingency tables · Ch. 13"; learning outcome 2 "chi-square ... inference under the appropriate conditions"; "Every classical method paired with its computational counterpart ... permutation tests") · README.md hafta tablosu · 04-hypothesis-testing-ii.pdf slayt 10–14 (chi-square statistic, variance testi, scipy çağrıları) ve slayt 26–27 (Bonferroni, Which One-Sample Test?) · Question Bank 1 slayt 2 (dört adım, kendi tablon) ve son slayt (tablo okuma) · McClave & Sincich 13e Ch.13 (kitap s.799–838, PDF s.801–840), Figure 13.2/13.3/13.5/SIA13.1 görüntüden okundu, cevap anahtarı kitap s.875–876 · Walpole 9e §10.11 Goodness-of-Fit, §10.12 Test for Independence, §10.13 Test for Homogeneity (kitap s.370–379) · exams/practice/ME_A_2023.pdf S1, S7, S10, S19, S23 (aynı kâğıt exams/2024-2025-probability/ fotoğraflarında da var; S19'un tablosu 13.48.29.jpeg'den okundu). Bütün sayılar python3 -I (scipy 1.13) ile kontrol edildi. Question Bank 2 kullanılmadı. -->
         </header>
 
 <article class="lesson">
@@ -82,13 +82,25 @@
 </section>
 
 <!-- 2 -->
-<section class="lsec" id="chi2-stat" data-min="5">
+<section class="lsec" id="chi2-stat" data-min="6">
   <h2>Expected count ve χ² statistic</h2>
   <div class="quiz" id="q-stat-1">
     <p class="quiz__q">150 seçmen, üç aday. $H_0$: adaylar eşit tercih ediliyor ($p_1 = p_2 = p_3 = 1/3$). $H_0$ doğruysa aday 1'i tercih eden sayının beklenen değeri (expected count) kaç?</p>
     <button class="quiz__opt" data-correct>50<span class="why">Doğru: $E_1 = n p_{1,0} = 150 \cdot \tfrac13 = 50$.</span></button>
     <button class="quiz__opt">61<span class="why">61 gözlenen sayı ($n_1$). Expected count veriden değil, $H_0$'dan gelir.</span></button>
     <button class="quiz__opt">1/3<span class="why">Bu olasılık. Expected count bir sayımdır: olasılığı $n$ ile çarp.</span></button>
+  </div>
+  <div class="box box--example">
+    <span class="box__label">Örnek · Week 7, slayt 5–8: ağırlıklı load balancer</span>
+    <p>Load balancer trafiği dört sunucuya %40, %30, %20, %10 oranında dağıtacak şekilde ayarlı. 500 istekte sayılar aşağıda. Ayar çalışıyor mu?</p>
+    <div class="table-wrap"><table>
+      <tr><th>Sunucu</th><th>1</th><th>2</th><th>3</th><th>4</th><th>Toplam</th></tr>
+      <tr><td>Observed $O$</td><td>176</td><td>152</td><td>98</td><td>74</td><td>500</td></tr>
+      <tr><td>Expected $E = 500 \times p$</td><td>200</td><td>150</td><td>100</td><td>50</td><td>500</td></tr>
+      <tr><td>$O - E$</td><td>−24</td><td>2</td><td>−2</td><td>24</td><td>0</td></tr>
+      <tr><td>$(O - E)^2/E$</td><td>2.88</td><td>0.03</td><td>0.04</td><td>11.52</td><td><strong>14.47</strong></td></tr>
+    </table></div>
+    <p>Sunucu 1 ve 4'ün sapması aynı büyüklükte (24), ama 4'ün katkısı dört kat: 24 istek, beklenen 50 iken çok, 200 iken daha azdır. $E$'ye bölmenin nedeni bu. $\chi^2 = 14.47$'nin büyük olup olmadığına Bölüm 4'te karar vereceksin.</p>
   </div>
   <div class="box box--example">
     <span class="box__label">Örnek · McClave Table 13.1, voter preference survey</span>
@@ -109,7 +121,7 @@
     <p>$H_0$: $p_1 = p_{1,0},\ p_2 = p_{2,0},\ \dots,\ p_k = p_{k,0}$ ($p_{i,0}$: hipotezdeki değerler)<br />
     $H_a$: en az bir olasılık hipotezdeki değerine eşit değil (<em>at least one of the probabilities does not equal its hypothesized value</em>)</p>
     $$\chi^2_c = \sum_{i=1}^{k} \frac{(n_i - E_i)^2}{E_i}, \qquad E_i = n\,p_{i,0}$$
-    <p>$E_i$, $H_0$ doğruysa $i$. hücrede beklenen sayıdır (expected cell count). Walpole aynı şeyi $o_i$ (observed) ve $e_i$ (expected) ile yazar ve <strong>goodness-of-fit test</strong> der: gözlenen frekansların hipotezdeki dağılıma ne kadar iyi uyduğunu ölçer. İlk goodness-of-fit testini Karl Pearson kurdu.</p>
+    <p>$E_i$, $H_0$ doğruysa $i$. hücrede beklenen sayıdır (expected cell count). Slaytlar aynı formülü $\chi^2 = \sum (O - E)^2/E$, $E = n \times p$ diye yazar. Walpole $o_i$ (observed) ve $e_i$ (expected) ile yazar ve <strong>goodness-of-fit test</strong> der: gözlenen frekansların hipotezdeki dağılıma ne kadar iyi uyduğunu ölçer. İlk goodness-of-fit testini Karl Pearson kurdu.</p>
   </div>
   <!-- Kaynak: McClave §13.2 (kitap s.802–804), Table 13.1, kutu "A Test of a Hypothesis about Multinomial Probabilities: One-Way Table"; Walpole §10.11 (s.370–371). Python: 2.42 + 0.18 + 3.92 = 6.52. -->
   <div class="box box--trap">
@@ -216,13 +228,22 @@
 </section>
 
 <!-- 4 -->
-<section class="lsec" id="gof-test" data-min="6">
+<section class="lsec" id="gof-test" data-min="7">
   <h2>One-way test'i dört adımda yazmak</h2>
   <div class="quiz" id="q-gof-1">
     <p class="quiz__q">Bir TV dizisinden önce vatandaşların %7'si legalization, %18'i decriminalization, %65'i existing laws, %10'u no opinion diyordu. Diziden sonra 500 kişi soruluyor. "Legalization" hücresi için $E_1$ kaç?</p>
     <button class="quiz__opt" data-correct>35<span class="why">Doğru: $500 \times .07 = 35$.</span></button>
     <button class="quiz__opt">125<span class="why">$500 / 4$: dört kategoriyi eşit saymışsın. $H_0$ eşitlik değil, eski yüzdeleri söylüyor.</span></button>
     <button class="quiz__opt">39<span class="why">39 gözlenen sayı. Beklenen sayı $H_0$'daki olasılıktan gelir.</span></button>
+  </div>
+  <div class="box box--example">
+    <span class="box__label">Örnek · Week 7, slayt 5–11: load balancer testi, dört adım ($\alpha = .05$)</span>
+    <ol>
+      <li><strong>Hipotezler.</strong> $H_0$: $p_1 = .40,\ p_2 = .30,\ p_3 = .20,\ p_4 = .10$. $H_a$: en az bir pay farklı.</li>
+      <li><strong>Koşul ve test statistic.</strong> $E$'ler 200, 150, 100, 50; hepsi $\ge 5$. $\chi^2 = 2.88 + 0.03 + 0.04 + 11.52 = 14.47$ (tablo Bölüm 2'de).</li>
+      <li><strong>Rejection region / p-value.</strong> df $= 4 - 1 = 3$, $\chi^2_{.05} = 7.815$. $14.47 &gt; 7.815$ ⇒ reject. Tabloda 3 df satırının son değeri $\chi^2_{.005} = 12.838$; $14.47$ onu da aşıyor ⇒ $p &lt; .005$ (yazılım: .002).</li>
+      <li><strong>Sonuç.</strong> Trafik ayarlanan paylara göre dağılmıyor. Katkının büyük kısmı (11.52) sunucu 4'ten: 50 istek beklenirken 74 almış.</li>
+    </ol>
   </div>
   <div class="box box--example">
     <span class="box__label">Örnek · McClave Example 13.2, marijuana görüşleri ($\alpha = .01$)</span>
@@ -403,6 +424,12 @@
       <li>$n$ yeterince büyük olmalı: <strong>her</strong> hücrede beklenen sayı $E_i \ge 5$.</li>
     </ol>
     <p>Neden: $\chi^2$ statistic'in dağılımı sadece <em>yaklaşık</em> olarak chi-square. Beklenen sayılar küçükse yaklaşım bozulur ve gerçek $\alpha$ tablodaki değerden çok farklı olabilir. McClave'e göre küçük beklenen sayılar için exact yöntemler var ama kitabın kapsamı dışında.</p>
+    <p><strong>Koşul tutmazsa hocanın sırası</strong> (Week 7, slayt 28):</p>
+    <ol>
+      <li>Eğriyi kullanmadan önce her expected count'u kontrol et.</li>
+      <li>5'in altında kalan varsa ve anlamlıysa kategorileri <strong>birleştir</strong> (nadir hata türlerini "other" altında toplamak gibi).</li>
+      <li>Olmuyorsa p-value'yu eğri olmadan bul: <strong>Fisher's exact test</strong> ya da etiketleri karıştırma (Bölüm 10).</li>
+    </ol>
     <p>Walpole'ün çaresi: <strong>komşu hücreleri birleştir</strong> (combining adjacent cells). Hücre sayısı azalır, df $=$ (yeni hücre sayısı) $- 1$ olur.</p>
   </div>
   <div class="box box--example">
@@ -456,7 +483,7 @@
 </section>
 
 <!-- 7 -->
-<section class="lsec" id="contingency" data-min="5">
+<section class="lsec" id="contingency" data-min="6">
   <h2>Two-way (contingency) table ve expected count</h2>
   <div class="quiz" id="q-cont-1">
     <p class="quiz__q">300 TV izleyicisi: 136'sı ürünü tanıyabildi, 145'i erkek. Cinsiyet ile ürünü tanıma bağımsızsa "erkek ve tanıyabildi" hücresinde beklenen sayı ne?</p>
@@ -468,6 +495,18 @@
     <span class="box__label">Sezgi · bağımsızlık = koşullu oran marjinal orana eşit</span>
     <p>Olasılıktan hatırla: A ve B olayları bağımsızsa $P(A \cap B) = P(A)P(B)$, yani $P(A \mid B) = P(A)$. Contingency table'da bu, "bir satırdaki oran her sütunda aynı" demek.</p>
     <p>ME_A 2023 vizesinin 1. sorusundaki kargo tablosunda $P(\text{Low} \mid 2\text{–}5 \text{ per month}) = 5/200 = .025$, $P(\text{Low}) = 20/700 = .029$. İki oran birbirine yakın: tablo bu açıdan bağımsızlığa benziyor. $\chi^2$ testi bu tür karşılaştırmaları bütün tablo için tek bir sayıda topluyor.</p>
+  </div>
+  <div class="box box--example">
+    <span class="box__label">Örnek · Week 7, slayt 14–16: cihaz ve ödeme</span>
+    <p>600 oturum, cihaza ve ödemenin tamamlanıp tamamlanmadığına göre. Parantez içinde expected count:</p>
+    <div class="table-wrap"><table>
+      <tr><th>Cihaz</th><th>Tamamladı</th><th>Terk etti</th><th>Toplam</th><th>Tamamlama oranı</th></tr>
+      <tr><td>Desktop</td><td>210 (195)</td><td>90 (105)</td><td>300</td><td>%70</td></tr>
+      <tr><td>Mobile</td><td>150 (162.5)</td><td>100 (87.5)</td><td>250</td><td>%60</td></tr>
+      <tr><td>Tablet</td><td>30 (32.5)</td><td>20 (17.5)</td><td>50</td><td>%60</td></tr>
+      <tr><td>Toplam</td><td>390</td><td>210</td><td>600</td><td>%65</td></tr>
+    </table></div>
+    <p>Cihaz önemli olmasaydı her cihazda oturumların %65'i tamamlanırdı. Desktop için $300 \times 0.65 = 195$; formülle aynı sayı: $E = \dfrac{300 \times 390}{600} = 195$. Satır toplamı 300 olduğu için terk eden hücre $300 - 195 = 105$.</p>
   </div>
   <div class="box box--example">
     <span class="box__label">Örnek · McClave Table 13.3, ünlü reklamı ve marka farkındalığı</span>
@@ -552,7 +591,7 @@
 </section>
 
 <!-- 8 -->
-<section class="lsec" id="independence" data-min="6">
+<section class="lsec" id="independence" data-min="7">
   <h2>Test of independence ve software çıktısı</h2>
   <div class="quiz" id="q-ind-1">
     <p class="quiz__q">Reklam tablosunda $\chi^2 = 46.14$, df $= 1$, $\alpha = .05$. Karar?</p>
@@ -566,6 +605,16 @@
     $$\chi^2_c = \sum_{i}\sum_{j} \frac{(n_{ij} - \hat E_{ij})^2}{\hat E_{ij}}, \qquad \hat E_{ij} = \frac{R_i C_j}{n}$$
     <p>Rejection region: $\chi^2_c &gt; \chi^2_\alpha$, df $= (r - 1)(c - 1)$. p-value: $P(\chi^2 &gt; \chi^2_c)$.</p>
     <p><strong>Conditions:</strong> (1) $n$ gözlem ilgilenilen population'dan random sample ⇒ $r \times c$ sonuçlu multinomial experiment. (2) Her hücrede $\hat E_{ij} \ge 5$.</p>
+  </div>
+  <div class="box box--example">
+    <span class="box__label">Örnek · Week 7, slayt 17–20: cihaz ve ödeme testi ($\alpha = .05$)</span>
+    <ol>
+      <li><strong>Hipotezler.</strong> $H_0$: cihaz ile ödemenin tamamlanması bağımsız. $H_a$: ilişkili.</li>
+      <li><strong>Koşul ve test statistic.</strong> En küçük $E = 17.5 \ge 5$.
+      $$\chi^2 = \frac{(210 - 195)^2}{195} + \frac{(90 - 105)^2}{105} + \cdots = 1.15 + 2.14 + 0.96 + 1.79 + 0.19 + 0.36 = 6.59$$</li>
+      <li><strong>Rejection region / p-value.</strong> df $= (3 - 1)(2 - 1) = 2$, $\chi^2_{.05} = 5.991$. $6.59 &gt; 5.991$ ⇒ reject. Tablo: $5.991 &lt; 6.59 &lt; 7.378$ ⇒ $.025 &lt; p &lt; .05$ (yazılım: .037).</li>
+      <li><strong>Sonuç.</strong> Cihaz ile ödemenin tamamlanması ilişkili. En büyük katkılar Desktop satırında: beklenenden 15 fazla tamamlanan ödeme var.</li>
+    </ol>
   </div>
   <div class="box box--example">
     <span class="box__label">Örnek · McClave §13.3, reklam tablosu dört adımda ($\alpha = .05$)</span>
@@ -585,7 +634,7 @@
       <tr><td>Married, never divorced</td><td>172</td><td>61</td><td>44</td><td>70</td><td>37</td><td>384</td></tr>
       <tr><td>Totals</td><td>211</td><td>80</td><td>56</td><td>98</td><td>55</td><td>500</td></tr>
     </table></div>
-    <p>SAS her hücrede iki sayı basıyor: üstte gözlenen, altta beklenen ($\hat E_{11} = 48.952$, $\hat E_{12} = 18.56$, …). En küçük beklenen 12.76 ⇒ koşul tamam. "Statistics for Table" kısmında birçok satır var; senin aradığın <strong>Chi-Square</strong> satırı: DF 4, Value 7.1355, Prob 0.1289. Altındaki Likelihood Ratio, Mantel-Haenszel, Phi, Cramer's V bu dersin konusu değil.</p>
+    <p>SAS her hücrede iki sayı basıyor: üstte gözlenen, altta beklenen ($\hat E_{11} = 48.952$, $\hat E_{12} = 18.56$, …). En küçük beklenen 12.76 ⇒ koşul tamam. "Statistics for Table" kısmında birçok satır var; senin aradığın <strong>Chi-Square</strong> satırı: DF 4, Value 7.1355, Prob 0.1289. Altındaki Likelihood Ratio, Mantel-Haenszel ve Phi bu dersin konusu değil; Cramer's V ilişkinin gücünü ölçer (Bölüm 10).</p>
     <p>Karar: $p = .129 &gt; \alpha = .01$ ⇒ fail to reject. Erkeklerin medeni durumunun dine bağlı olduğu sonucuna varamayız; $\alpha = .10$'da bile reddedilmez ($7.135 &lt; 7.779$).</p>
   </div>
   <div class="box box--rule">
@@ -601,7 +650,14 @@ stats.chi2_contingency([[95, 41], [50, 114]])
 #   expected_freq=array([[65.73, 70.27], [79.27, 84.73]]))
 
 stats.chi2_contingency([[95, 41], [50, 114]], correction=False).statistic
-# 46.13</div>
+# 46.13
+
+# Week 7, slayt 38
+stats.chisquare([176, 152, 98, 74], f_exp=[200, 150, 100, 50])  # 14.47, p 0.002
+table = [[210, 90], [150, 100], [30, 20]]
+chi2, p, dof, expected = stats.chi2_contingency(table)          # 6.59, p 0.037, 2
+stats.contingency.association(table, method="cramer")           # 0.105
+stats.fisher_exact([[4, 2], [0, 6]])                            # p 0.061</div>
     <p><code>chisquare</code> one-way test'i yapar: <code>f_exp</code> beklenen sayılar, verilmezse eşit olasılık varsayılır. <code>chi2_contingency</code> independence testini yapar ve beklenen sayıları da döndürür. Dikkat: df $= 1$ olduğunda (2×2 tablo) SciPy kendiliğinden <strong>Yates' correction for continuity</strong> uygular, $\sum(|o - e| - 0.5)^2/e$ (Walpole §10.12). McClave'in formülünde bu düzeltme yok; kitapla aynı sayıyı (46.13) görmek için <code>correction=False</code> gerekir. Büyük tablolarda (df &gt; 1) iki yol aynı sonucu verir.</p>
   </div>
   <!-- Kaynak: McClave §13.3 (kitap s.812–816), Figure 13.3 (MINITAB: "Pearson Chi-Square = 46.135, DF = 1, P-Value = 0.000"), Example 13.3 ve Figure 13.5 (SAS, görüntüden okundu); Walpole §10.12 (s.376) Yates' correction. SciPy 1.13 çıktıları python ile alındı: chisquare 13.24945, 0.0041271; chi2_contingency 44.5718, 2.452e-11, dof 1; correction=False 46.1347. -->
@@ -646,7 +702,7 @@ stats.chi2_contingency([[95, 41], [50, 114]], correction=False).statistic
 </section>
 
 <!-- 9 -->
-<section class="lsec" id="pattern" data-min="6">
+<section class="lsec" id="pattern" data-min="7">
   <h2>Bağımlılığın deseni: yüzdeler, katkılar ve sabit marjinaller</h2>
   <div class="quiz" id="q-pat-1">
     <p class="quiz__q">Reklam tablosunda erkeklerin %65.5'i, kadınların %26.5'i ürünü tanıdı; bütün izleyicilerde oran %45.3. Değişkenler bağımsız olsaydı ne beklerdin?</p>
@@ -679,10 +735,16 @@ stats.chi2_contingency([[95, 41], [50, 114]], correction=False).statistic
     <span class="box__label">Kural · sabit marjinaller, homogeneity ve $k$ proportion</span>
     <ul>
       <li><strong>Contingency table with fixed marginals.</strong> Bazen bir değişkenin her seviyesinden, veri toplanmadan belirlenmiş sayıda gözlem alınır: 150 erkek ve 150 kadın gibi. McClave bu veriye <em>product binomial data</em> da diyor. Test aynen aynı, $\chi^2$ yine yaklaşık $(r-1)(c-1)$ df'li. Bunu yapmanın bir nedeni her hücrede yeterli gözlem (beklenen ≥ 5) sağlamak.</li>
-      <li><strong>Test for homogeneity</strong> (Walpole §10.13). Sütun toplamları sabitse soru "her grubun içindeki oranlar aynı mı?" olur. Hesap aynı: $\hat E = R_iC_j/n$, aynı $\chi^2$, aynı df. Walpole Example 10.14: 200 Democrat, 150 Republican, 150 Independent; $\chi^2 = 1.53$, df 4, $\chi^2_{.05} = 9.488$ ⇒ fail to reject.</li>
+      <li><strong>Test for homogeneity</strong> (Walpole §10.13). Sütun toplamları sabitse soru "her grubun içindeki oranlar aynı mı?" olur. <strong>Cümleyi tasarım belirler</strong> (Week 7, slayt 21). 600 oturumluk tek sample sonradan cihaza göre ayrıldıysa: independence, sonuç "iki değişken ilişkili". Baştan 300, 250 ve 50 oturum seçildiyse: homogeneity, sonuç "oranlar cihazlar arasında farklı". Hesap aynı: $\hat E = R_iC_j/n$, aynı $\chi^2$, aynı df. Walpole Example 10.14: 200 Democrat, 150 Republican, 150 Independent; $\chi^2 = 1.53$, df 4, $\chi^2_{.05} = 9.488$ ⇒ fail to reject.</li>
       <li><strong>$k$ proportion.</strong> $H_0$: $p_1 = p_2 = \dots = p_k$ testi bir $2 \times k$ tablodur, df $= k - 1$. Walpole Example 10.15 (üç vardiyada defective oranı): $\chi^2 = 6.23$, df 2, $p \approx .04$. $\alpha = .025$'te kritik değer 7.378 ⇒ fail to reject. Walpole'ün uyarısı: bu p-value ile "üç vardiya aynı" demek tehlikeli. (Walpole beklenen sayıları bir ondalığa yuvarlayıp 6.29 buluyor; karar değişmiyor.)</li>
       <li><strong>$2 \times 2$ tablo = iki proportion karşılaştırması.</strong> McClave: "a $2 \times 2$ contingency table analysis is equivalent to a comparison of two population proportions." Reklam tablosunda pooled iki-proportion z testi $z = 6.79$ verir ve $z^2 = 46.13 = \chi^2$. Two-tailed z testi ile $\chi^2$ testi aynı kararı verir; yönlü bir $H_a$ (örneğin $p_1 &lt; p_2$) için z testini kullan.</li>
     </ul>
+  </div>
+  <div class="box box--example">
+    <span class="box__label">Örnek · Week 7, slayt 22–23: Week 6'nın A/B testi 2 × 2 tablo olarak</span>
+    <p>A: 100 kayıt, 900 kayıtsız. B: 123 kayıt, 877 kayıtsız. $E = 1000 \times 223/2000 = 111.5$ ve $1000 \times 1777/2000 = 888.5$. Her hücre beklenenden 11.5 uzakta:</p>
+    $$\chi^2 = 2 \cdot \frac{11.5^2}{111.5} + 2 \cdot \frac{11.5^2}{888.5} = 2.67 = 1.634^2 = z^2$$
+    <p>df 1, $p = .102$: two-tailed z testinin p-value'su ile aynı. $\chi^2$ farkın karesini aldığı için yönü yoktur, sadece "farklı mı?" diye sorar. "B daha mı iyi?" sorusu için Week 6'nın one-tailed z testini kullan ($p = .051$).</p>
   </div>
   <!-- Kaynak: McClave §13.3 Table 13.5, Figure 13.4 ve 13.6 açıklaması, "Contingency Tables with Fixed Marginals" (s.816–817, dipnot "product binomial data"), Statistics in Action Revisited ve Figure SIA13.1 (MINITAB, görüntüden okundu: 100.485; 1.989, 20.244, 7.001, 71.252), "Alternative analysis" paragrafı (s.818); Walpole §10.13 Example 10.14 ve 10.15 (s.376–379). Python: homogeneity 1.5274; vardiya 6.2339, p 0.0443; reklam z 6.7923, z² 46.1347. -->
   <div class="box box--trap">
@@ -757,7 +819,7 @@ stats.chi2_contingency([[95, 41], [50, 114]], correction=False).statistic
 </section>
 
 <!-- 10 -->
-<section class="lsec" id="cautions" data-min="6">
+<section class="lsec" id="cautions" data-min="9">
   <h2>Dikkat: küçük beklenen sayı, "accept" yok, causation yok</h2>
   <div class="quiz" id="q-caut-1">
     <p class="quiz__q">Tissue davasında $\chi^2$ testi dava açma ile bildirimi gönderen arasındaki bağımsızlığı reddetti. Hangi sonuç doğru?</p>
@@ -771,9 +833,53 @@ stats.chi2_contingency([[95, 41], [50, 114]], correction=False).statistic
       <li><strong>Doğru population ve varsayımlar.</strong> $\chi^2$ en çok kullanılan, bu yüzden en çok kötüye kullanılan araçlardan biri. Sample, hakkında çıkarım yaptığın population'dan gelmeli.</li>
       <li><strong>Küçük beklenen sayılar.</strong> Beklenen sayılar çok küçükse $\chi^2$ yaklaşımı kötüleşir ve gerçek $\alpha$ tablodaki değerden çok farklı olabilir. Kural: her beklenen sayı en az 5.</li>
       <li><strong>Reddedemezsen bağımsızlığı kabul etme.</strong> Type II error riski var ve $\beta$ bilinmiyor. İki sınıflamanın bağımlı olmasının neredeyse sonsuz yolu olduğu için $\beta$'yı hesaplamak bile zor.</li>
-      <li><strong>Dependence ≠ causation.</strong> $H_a$ istatistiksel bağımlılık der. Nedensel bir ilişki contingency table analysis ile kurulamaz.</li>
+      <li><strong>Dependence ≠ causation.</strong> $H_a$ istatistiksel bağımlılık der. Nedensel bir ilişki contingency table analysis ile kurulamaz. Slayt 36'nın örneği: mobil oturumlar daha az tamamlanıyor, ama nedeni yavaş ağ, daha rastgele gezinme ya da farklı ürünler olabilir. Log kayıtları observational'dır; nedensel iddia için A/B testi gibi randomized bir deney gerekir.</li>
     </ol>
     <p>Küçük tablolar için seçenekler: daha büyük sample (Walpole), Walpole'e göre beklenen sayılar 5–10 arasındaysa Yates düzeltmesi, 5'in altındaysa exact test. $2 \times 2$ tabloda exact test <strong>Fisher's exact test</strong>'tir (McClave 13.45): marjinaller sabitken tablonun olasılığı hypergeometric distribution'dan hesaplanır. Bilgisayarla aynı fikrin genel hâli <strong>permutation test</strong>: etiketleri karıştırarak $H_0$ altındaki dağılımı üretmek.</p>
+  </div>
+  <div class="box box--example">
+    <span class="box__label">Örnek · Week 7, slayt 25–30: feature flag ve Fisher's exact test</span>
+    <p>12 makine. Flag açık olan 6 makinenin 4'ü çöktü, kapalı olan 6'nın hiçbiri çökmedi.</p>
+    <div class="table-wrap"><table>
+      <tr><th></th><th>Çöktü</th><th>Çökmedi</th><th>Toplam</th></tr>
+      <tr><td>Flag açık</td><td>4 ($E = 2$)</td><td>2 ($E = 4$)</td><td>6</td></tr>
+      <tr><td>Flag kapalı</td><td>0 ($E = 2$)</td><td>6 ($E = 4$)</td><td>6</td></tr>
+      <tr><td>Toplam</td><td>4</td><td>8</td><td>12</td></tr>
+    </table></div>
+    <p><strong>Eğriyle:</strong> $\chi^2 = 2 + 1 + 2 + 1 = 6.0$, df 1, $p = .014$. Ama bütün $E$'ler 5'in altında. Bu toplamlarla $\chi^2$ sadece üç değer alabilir: 0, 1.5 ve 6.0 (olasılıkları .455, .485, .061). Sürekli eğri buna uymaz.</p>
+    <p><strong>Fisher ile, sayarak:</strong></p>
+    <ol>
+      <li>Toplamları sabit tut: 12 makine, 4 çökme. Flag'in etkisi yoksa çöken 4 makine 12'nin herhangi 4'ü olabilirdi: $\binom{12}{4} = 495$ yol.</li>
+      <li>4 çökmenin de flag açık makinelerde olduğu yol sayısı: $\binom{6}{4}\binom{6}{0} = 15$. Olasılık $15/495 = .030$.</li>
+      <li>Two-sided: 4 çökmenin de flag kapalı tarafta olması aynı derecede uç. $p = 2 \times 15/495 = .061$.</li>
+    </ol>
+    <p>$.061 &gt; .05$ ⇒ fail to reject $H_0$: flag ile çökmenin ilişkili olduğuna dair yeterli kanıt yok. Eğrinin .014'ü ters karar verdirirdi.</p>
+  </div>
+  <div class="box box--rule">
+    <span class="box__label">Kural · eğri mi, karıştırma mı, Fisher mı? (Week 7, slayt 31–32)</span>
+    <p>Her tabloda çalışan yol: satırları sabit tut, sonuç etiketlerini rastgele dağıt, yeni tablonun $\chi^2$'sini hesapla, 20,000 kez tekrarla. $p$ = $\chi^2$'si gözlenen kadar ya da daha büyük olan tabloların payı.</p>
+    <div class="table-wrap"><table>
+      <tr><th>Tablo</th><th>$\chi^2$ eğrisi</th><th>Karıştırma</th><th>Fisher</th></tr>
+      <tr><td>Cihaz ve ödeme (en küçük $E$ 17.5)</td><td>.037</td><td>.035</td><td>–</td></tr>
+      <tr><td>Feature flag ($E$'ler 2 ve 4)</td><td>.014</td><td>.060</td><td>.061</td></tr>
+    </table></div>
+    <p>Sayılar büyükse eğri yeterli. Küçükse exact ya da karıştırılmış p-value'ya güven.</p>
+  </div>
+  <div class="box box--rule">
+    <span class="box__label">Kural · effect size: Cramér's V (Week 7, slayt 34–35)</span>
+    $$V = \sqrt{\frac{\chi^2}{n(q - 1)}}, \qquad q = \min(r, c)$$
+    <p>$V$, 0 (ilişki yok) ile 1 arasındadır. $q = 2$ için kaba rehber: 0.1 küçük, 0.3 orta, 0.5 büyük. Küçük p güçlü ilişki demek değildir: $\chi^2$ $n$ ile büyür, $V$ büyümez.</p>
+  </div>
+  <div class="box box--example">
+    <span class="box__label">Örnek · Week 7, slayt 34–35: aynı yüzdeler, on kat veri</span>
+    <p>Cihaz tablosunun her hücresini 10 ile çarp (6,000 oturum, yüzdeler aynı):</p>
+    <div class="table-wrap"><table>
+      <tr><th></th><th>600 oturum</th><th>6,000 oturum</th></tr>
+      <tr><td>$\chi^2$ (2 df)</td><td>6.59</td><td>65.9</td></tr>
+      <tr><td>p-value</td><td>.037</td><td>&lt; .0001</td></tr>
+      <tr><td>$V$ ($q = 2$)</td><td>$\sqrt{6.59/600} = 0.105$</td><td>$\sqrt{65.9/6000} = 0.105$</td></tr>
+    </table></div>
+    <p>Kanıt çok güçlendi, ilişki aynı kaldı: anlamlı ama küçük.</p>
   </div>
   <!-- Kaynak: McClave §13.4 (kitap s.825–826) ve SIA Revisited son paragraf (s.818); McClave 13.45 (Fisher's exact test, s.824–825); Walpole §10.12 (s.376) Yates ve Fisher-Irwin; 00-course-info.pdf "Monte Carlo simulation, bootstrap intervals, permutation tests". -->
   <p class="w-categorical-data-guess"><b>Önce tahmin et:</b> Aşı tablosunda (McClave 13.45) iki hücrenin beklenen sayısı 5'in altında ve $\chi^2$ tablosu $p = 0.036$ veriyor. Etiketleri binlerce kez karıştırarak bulunan p bundan büyük mü çıkar, küçük mü?</p>
@@ -879,7 +985,7 @@ stats.chi2_contingency([[95, 41], [50, 114]], correction=False).statistic
 </section>
 
 <!-- 11 -->
-<section class="lsec" id="which-test" data-min="4">
+<section class="lsec" id="which-test" data-min="5">
   <h2>Hangi test? Categorical data analysis guide</h2>
   <div class="quiz" id="q-which-1">
     <p class="quiz__q">Bir tarayıcı şirketi geçen yılın pazar paylarını (5 tarayıcı) biliyor ve bu yıl 800 kullanıcıyla payların değişip değişmediğini test etmek istiyor. Hangi test?</p>
@@ -888,12 +994,15 @@ stats.chi2_contingency([[95, 41], [50, 114]], correction=False).statistic
     <button class="quiz__opt">Proportion için z testi<span class="why">z testi tek bir proportion içindir (iki kategori). Beş kategoriyi birlikte test etmek için $\chi^2$ gerekir.</span></button>
   </div>
   <div class="box box--rule">
-    <span class="box__label">Kural · Categorical Data Analysis Guide (McClave) ve öncekilerle karşılaştırma</span>
+    <span class="box__label">Kural · hangi test? (Week 7, slayt 37 ve McClave'in rehberi)</span>
     <div class="table-wrap w-categorical-data-rel"><table>
       <tr><th>Durum</th><th>Hedef</th><th>Statistic</th><th>Referans</th><th>Condition</th></tr>
       <tr><td>1 QL, 2 seviye (S/F)</td><td>$p$</td><td>$z = \dfrac{\hat p - p_0}{\sqrt{p_0(1-p_0)/n}}$</td><td>Normal</td><td>$np_0 \ge 15$, $n(1-p_0) \ge 15$; değilse exact binomial</td></tr>
       <tr><td>1 QL, $k \ge 3$ seviye</td><td>$p_1, \dots, p_k$</td><td>$\sum (n_i - E_i)^2/E_i$, $E_i = np_{i,0}$</td><td>$\chi^2$, $k - 1$ df</td><td>Random sample, her $E_i \ge 5$</td></tr>
-      <tr><td>2 QL</td><td>Bağımsızlık</td><td>$\sum (n_{ij} - \hat E_{ij})^2/\hat E_{ij}$, $\hat E_{ij} = R_iC_j/n$</td><td>$\chi^2$, $(r-1)(c-1)$ df</td><td>Random sample, her $\hat E_{ij} \ge 5$</td></tr>
+      <tr><td>2 QL, tek sample</td><td>Independence: ilişkili mi?</td><td>$\sum (n_{ij} - \hat E_{ij})^2/\hat E_{ij}$, $\hat E_{ij} = R_iC_j/n$</td><td>$\chi^2$, $(r-1)(c-1)$ df</td><td>Random sample, her $\hat E_{ij} \ge 5$</td></tr>
+      <tr><td>1 QL, grup başına ayrı sample</td><td>Homogeneity: paylar her grupta aynı mı?</td><td>Independence ile aynı</td><td>$\chi^2$, $(r-1)(c-1)$ df</td><td>Her $\hat E_{ij} \ge 5$</td></tr>
+      <tr><td>2 × 2 tablo, yönlü soru</td><td>Bir oran diğerinden büyük mü?</td><td>Two-proportion z (Week 6)</td><td>Normal</td><td>Dört sayının hepsi $\ge 15$</td></tr>
+      <tr><td>Expected count'lar 5'in altında</td><td>Herhangi bir tablo</td><td>Fisher (2 × 2) ya da karıştırma</td><td>Exact / simulated</td><td>Eğri gerekmez</td></tr>
       <tr><td>Quantitative, spread</td><td>$\sigma^2$</td><td>$(n-1)s^2/\sigma_0^2$</td><td>$\chi^2$, $n - 1$ df</td><td>Normal veri, sıkı şart</td></tr>
     </table></div>
     <p>İlk soru: veri qualitative mi (kategoriler, sayımlar), quantitative mi (ölçümler)? Qualitative ise kaç değişken ve kaç seviye var? Son satır W4'ün variance testi: adı aynı (chi-square) ama bambaşka bir test.</p>
@@ -921,7 +1030,7 @@ stats.chi2_contingency([[95, 41], [50, 114]], correction=False).statistic
 </section>
 
 <!-- 12 -->
-<section class="lsec" id="final-check" data-min="4">
+<section class="lsec" id="final-check" data-min="7">
   <h2>Son kontrol</h2>
   <p>Kâğıt kalemle çöz, sonra cevaba bak.</p>
   <div class="quiz" id="q-final-1">
@@ -954,6 +1063,42 @@ stats.chi2_contingency([[95, 41], [50, 114]], correction=False).statistic
     <button class="quiz__opt" data-correct>Bu hücreleri komşularıyla birleştirir, df'i yeni hücre sayısına göre yeniden hesaplarım<span class="why">Doğru. Walpole'ün yolu: komşu hücreleri birleştir, df $=$ yeni $k - 1$. Mümkün değilse exact ya da simulation yöntemine geç.</span></button>
     <button class="quiz__opt">O hücreleri tablodan atarım<span class="why">Gözlemleri atmak $n$'yi ve hipotezi değiştirir; olasılıklar artık 1'e toplanmaz. Birleştirmek doğru yol.</span></button>
     <button class="quiz__opt">Bir şey yapmam; $n$ zaten 30'dan büyük<span class="why">$n \ge 30$ bu testin kuralı değil. Koşul her hücrenin beklenen sayısıyla ilgili.</span></button>
+  </div>
+  <h3>Slayttaki "Your Turn" soruları (Week 7, slayt 39)</h3>
+  <div class="box box--exam" data-exam="w7-your-turn-1" id="w7-turn-1"><span class="box__label">Week 7, slayt 39 · Your Turn 1</span>
+    <p>"Last year's errors: 50% timeouts, 30% authentication, 20% other. This month: 84, 72, 44 of 200. Has the mix changed?"</p>
+    <details class="hint"><summary>İpucu</summary><div><p>Tek değişken, geçen yılın payları $H_0$'da: goodness of fit. $E = 200 \times p$.</p></div></details>
+    <details class="reveal"><summary>Çözümü göster</summary><div>
+      <ol>
+        <li>$H_0$: $p = (.50,\ .30,\ .20)$; $H_a$: en az biri farklı. $\alpha = .05$.</li>
+        <li>$E = 100, 60, 40$; hepsi $\ge 5$. $\chi^2 = \dfrac{(-16)^2}{100} + \dfrac{12^2}{60} + \dfrac{4^2}{40} = 2.56 + 2.40 + 0.40 = 5.36$.</li>
+        <li>df $= 2$, $\chi^2_{.05} = 5.991$. $5.36 &lt; 5.991$ ($p = .069$) ⇒ fail to reject $H_0$.</li>
+        <li>Hata dağılımının değiştiğine dair yeterli kanıt yok. "Aynı kaldı" diyemezsin; 5.36 sınıra yakın.</li>
+      </ol>
+    </div></details>
+  </div>
+  <div class="box box--exam" data-exam="w7-your-turn-2" id="w7-turn-2"><span class="box__label">Week 7, slayt 39 · Your Turn 2</span>
+    <p>"Spam filter mistakes: English 30 of 600, Turkish 24 of 300, German 6 of 100. Does the error rate depend on the language? Which test, which df?"</p>
+    <details class="hint"><summary>İpucu</summary><div><p>Hatasız mailleri de tabloya yaz: $3 \times 2$. Her dilden ayrı sayıda mail alınmış.</p></div></details>
+    <details class="reveal"><summary>Çözümü göster</summary><div>
+      <ol>
+        <li>Test: dil başına ayrı sample ⇒ homogeneity (hesap independence ile aynı), df $= (3 - 1)(2 - 1) = 2$. $H_0$: hata oranı üç dilde aynı.</li>
+        <li>Toplam 60 hata / 1000 mail = %6. $E$: hata 36, 18, 6; doğru 564, 282, 94. En küçüğü 6 $\ge 5$.</li>
+        <li>$\chi^2 = \dfrac{36}{36} + \dfrac{36}{18} + 0 + \dfrac{36}{564} + \dfrac{36}{282} + 0 = 1 + 2 + 0.064 + 0.128 = 3.19$.</li>
+        <li>$3.19 &lt; 5.991$ ($p = .20$) ⇒ fail to reject $H_0$. %5, %8 ve %6 arasındaki fark şansla açıklanabilir; hata oranının dile bağlı olduğuna dair yeterli kanıt yok.</li>
+      </ol>
+    </div></details>
+  </div>
+  <div class="box box--exam" data-exam="w7-your-turn-3" id="w7-turn-3"><span class="box__label">Week 7, slayt 39 · Your Turn 3</span>
+    <p>"Beta test: 3 of 5 users on the new build reported a bug, 0 of 5 on the old one. Can you use the chi-square test? What would you do?"</p>
+    <details class="hint"><summary>İpucu</summary><div><p>Expected count'ları yaz. Sonra feature flag örneğindeki gibi say: 3 bug raporu 10 kullanıcının hangi 3'üne düşebilir?</p></div></details>
+    <details class="reveal"><summary>Çözümü göster</summary><div>
+      <ol>
+        <li>$E$: her satırda $5 \times 3/10 = 1.5$ ve $5 \times 7/10 = 3.5$. Hepsi 5'in altında ⇒ $\chi^2$ eğrisi kullanılmaz ($p = .038$ derdi).</li>
+        <li>Fisher: $\binom{10}{3} = 120$ yol; üç raporun da yeni build'de olduğu yol $\binom{5}{3} = 10$. Two-sided $p = 2 \times 10/120 = .167$.</li>
+        <li>$.167 &gt; .05$ ⇒ fail to reject $H_0$. Yeni build'in farklı oranda bug verdiğine dair yeterli kanıt yok. Bu kadar az kullanıcıyla en uç sonuç bile yetmiyor; daha çok kullanıcı gerekir.</li>
+      </ol>
+    </div></details>
   </div>
   <!-- Sıradaki konu: Experimental design ve ANOVA (k mean'i karşılaştırmak; F distribution). -->
 </section>

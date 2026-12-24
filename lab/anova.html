@@ -37,17 +37,17 @@
     .w-anova-cells .w-anova-sl { grid-template-columns: 46px minmax(0, 1fr) 50px; }
   </style>
 <header class="lesson-head">
-          <div class="lesson-head__meta"><span class="chip">W9–W10 · McClave §10.1–10.5</span><span class="chip chip--exam">McClave 10.1–10.109 alıştırmaları</span><span class="src">~60 dk · 11 bölüm</span></div>
+          <div class="lesson-head__meta"><span class="chip">W9 · McClave §10.1–10.5</span><span class="chip chip--exam">McClave 10.1–10.109 alıştırmaları</span><span class="src">~75 dk · 11 bölüm</span></div>
           <h1>Experimental design ve ANOVA</h1>
           <p class="lead">İki mean'i t ile karşılaştırmayı biliyorsun. Bu derste üç, dört ya da daha fazla mean'i tek bir test ile karşılaştırıyorsun: analysis of variance (ANOVA). Önce bir deneyin parçalarını adlandırıyorsun (response, factor, level, treatment, experimental unit). Sonra üç tasarımı görüyorsun: completely randomized design, randomized block design ve iki factor'lü factorial experiment. Her birinde toplam değişkenliği parçalara ayırıp bir F oranı kuruyorsun. F-test "fark var" derse hangi mean'lerin farklı olduğunu multiple comparisons ile buluyorsun.</p>
-          <p class="src">Not: Week 9 ve Week 10'un slaytları ve notebook'ları repoda yok; konu McClave &amp; Sincich Ch.10 (§10.1–10.5, ders programında okunacak bölüm bu) ve Walpole Ch.13–14 üzerinden anlatıldı. Hocanın örnekleri ve gösterimi farklı olabilir. Bu konuda repoda çıkmış soru da yok: sınav kutularındaki sorular McClave'in bölüm içi alıştırmaları (10.1–10.109). Bölüm sonundaki Supplementary Exercises (10.110–10.141) deneme sınavı için ayrıldı, onlara bakma. <a href="https://github.com/AkdenizOS/CSE-321-Statistical-Inference-and-Computation/blob/main/resources/books/mcclave-sincich-statistics-13e.pdf" target="_blank" rel="noopener">McClave 13e (PDF) ↗</a></p>
-          <!-- Kaynak: resources/2026-2027-fall/00-course-info.pdf (Course Schedule: W9 "Experimental design and ANOVA I: completely randomised design §10.1–10.3", W10 "ANOVA II: randomised block and two-factor factorial designs §10.4–10.5"; learning outcome 2 "Apply one-sample, two-sample, ANOVA…", outcome 6 "Use randomisation, blocking and factorial structure…"; Computation Component "Regression and ANOVA diagnostics") · 01-from-description-to-inference.pdf slayt 12 (designed experiment) · 04-hypothesis-testing-ii.pdf slayt 25 (Twenty Tests, One False Alarm; görüntüden okundu) · McClave & Sincich 13e Ch.10 (kitap s.532–599, PDF s.534–601) ve Appendix C (kitap s.861–865) ve cevap anahtarı · Walpole 9e §13.1–13.3, §13.9 (residual'lar), Ch.14. Bütün sayılar python3 -I (scipy 1.13) ile kontrol edildi. Question Bank 2 kullanılmadı. -->
+          <p class="src">Kaynak: <a href="https://github.com/AkdenizOS/CSE-321-Statistical-Inference-and-Computation/blob/main/resources/2026-2027-fall/08-experimental-design-and-anova.pdf" target="_blank" rel="noopener">Week 9 slaytları (PDF) ↗</a>; ders programında Week 10'a yazılan blok ve factorial konuları da bu slaytlarda. Gösterim, kurallar ve baştaki örnekler slaytlardan; McClave §10.1–10.5 ve Walpole Ch.13–14 ek açıklama ve alıştırma için kullanıldı. Bu haftanın notebook'u repoda yok. Hocanın bu haftadan final soruları menüde "Finale hazırlık" altında; buradaki sınav kutuları McClave'in bölüm içi alıştırmaları (10.1–10.109) ve slaydın "Your Turn" soruları. McClave'in bölüm sonundaki Supplementary Exercises (10.110–10.141) deneme sınavı için ayrıldı, onlara bakma. <a href="https://github.com/AkdenizOS/CSE-321-Statistical-Inference-and-Computation/blob/main/resources/books/mcclave-sincich-statistics-13e.pdf" target="_blank" rel="noopener">McClave 13e (PDF) ↗</a></p>
+          <!-- Kaynak: resources/2026-2027-fall/08-experimental-design-and-anova.pdf (46 sayfa, hepsi) · 00-course-info.pdf (Course Schedule: W9 "Experimental design and ANOVA I: completely randomised design §10.1–10.3", W10 "ANOVA II: randomised block and two-factor factorial designs §10.4–10.5"; learning outcome 2 "Apply one-sample, two-sample, ANOVA…", outcome 6 "Use randomisation, blocking and factorial structure…"; Computation Component "Regression and ANOVA diagnostics") · 01-from-description-to-inference.pdf slayt 12 (designed experiment) · 04-hypothesis-testing-ii.pdf slayt 25 (Twenty Tests, One False Alarm; görüntüden okundu) · McClave & Sincich 13e Ch.10 (kitap s.532–599, PDF s.534–601) ve Appendix C (kitap s.861–865) ve cevap anahtarı · Walpole 9e §13.1–13.3, §13.9 (residual'lar), Ch.14. Bütün sayılar python3 -I (scipy 1.13) ile kontrol edildi. Question Bank 2 kullanılmadı. -->
         </header>
 
 <article class="lesson">
 
 <!-- 1 -->
-<section class="lsec" id="design" data-min="5">
+<section class="lsec" id="design" data-min="6">
   <h2>Bir deneyin parçaları: response, factor, treatment</h2>
   <div class="quiz" id="q-design-1">
     <p class="quiz__q">USGA dört marka golf topunu (A, B, C, D) iki sopayla (driver ve five-iron) deniyor. Her marka–sopa ikilisi için 5 top vuruluyor ve gidilen mesafe ölçülüyor. Bu deneyde kaç <strong>treatment</strong> var?</p>
@@ -69,9 +69,20 @@
       <li><strong>Factor level</strong>: deneyde kullanılan factor değerleri. Gender'ın level'ları Male ve Female; "eğitim yılı" factor'ünün level'ları 8, 12, 16, 20 olabilir.</li>
       <li><strong>Treatment</strong>: deneyde kullanılan factor–level kombinasyonu. Tek factor varsa treatment'lar o factor'ün level'larıdır. İki ya da daha fazla factor varsa her factor'dan bir level alınarak birleştirilir.</li>
       <li><strong>Experimental unit</strong>: response'un ve factor'lerin üzerinde ölçüldüğü nesne (öğrenci, firma–yıl, hane–zaman, vuruş sırasındaki top).</li>
+      <li><strong>Replication</strong>: her treatment'a düşen birim sayısı. Grup içi gürültüyü ölçebilmek için gerekir.</li>
       <li><strong>Designed study</strong>: treatment'ları ve experimental unit'lerin treatment'lara nasıl atanacağını analist belirler. <strong>Observational study</strong>: analist treatment'ları ve response'u sadece gözlemler.</li>
     </ul>
     <p>Deneyin akışı (McClave Figure 10.1): experimental unit population'ı → sampling design → experimental unit sample'ı → her birime bir factor–level kombinasyonu (treatment 1, 2, …, k) → her treatment için response'lar. Experimental unit sürecin merkezindedir: treatment da response da onun üzerinde ölçülür.</p>
+  </div>
+  <div class="box box--example">
+    <span class="box__label">Örnek · Week 9, slayt 5–6: üç cache ayarı</span>
+    <p>Üç cache ayarının (A, B, C) sayfa yüklenme süresi karşılaştırılıyor. 15 test makinesinin (M1–M15) sırası karıştırılıp her ayara 5 makine veriliyor.</p>
+    <ul>
+      <li>Experimental unit: bir test makinesi. Response: yüklenme süresi (ms).</li>
+      <li>Factor: cache ayarı. Level'lar (tek factor olduğu için aynı zamanda treatment'lar): A, B, C.</li>
+      <li>Replication: ayar başına 5 makine.</li>
+    </ul>
+    <p>Her makinenin her ayara düşme olasılığı eşit. Gruplar arasındaki tek sistematik fark treatment olur; tasarım bu yüzden completely randomized.</p>
   </div>
   <div class="box box--example">
     <span class="box__label">Örnek · golf topu (McClave Example 10.1 ve 10.2)</span>
@@ -206,7 +217,7 @@
 </section>
 
 <!-- 3 -->
-<section class="lsec" id="ss" data-min="6">
+<section class="lsec" id="ss" data-min="7">
   <h2>Sum of squares, mean square ve F oranı</h2>
   <div class="quiz" id="q-ss-1">
     <p class="quiz__q">İki treatment, her birinde 5 gözlem. Treatment mean'leri 590 ve 550, overall mean 570. SST kaçtır?</p>
@@ -217,7 +228,7 @@
   </div>
   <div class="box box--rule">
     <span class="box__label">Kural · CRD'de değişkenliği ikiye ayırmak (McClave §10.2)</span>
-    <p>$k$ treatment, $i$. treatment'ta $n_i$ gözlem, toplam $n = n_1 + \cdots + n_k$. $\bar x_i$: $i$. treatment'ın mean'i, $\bar x$: bütün gözlemlerin overall mean'i.</p>
+    <p>$k$ treatment, $i$. treatment'ta $n_i$ gözlem, toplam $N = n_1 + \cdots + n_k$ (slaytların gösterimi: $n$ grup başına, $N$ toplam; McClave toplam için $n$ yazar). $\bar x_i$: $i$. treatment'ın mean'i, $\bar x$: bütün gözlemlerin overall mean'i.</p>
     <ul>
       <li><strong>Sum of squares for treatments</strong> (mean'ler arası):
       $$SST = \sum_{i=1}^{k} n_i(\bar x_i - \bar x)^2$$</li>
@@ -227,7 +238,24 @@
       <li>Karşılaştırılabilir olsunlar diye degrees of freedom'a bölünür (<strong>mean square</strong>):
       $$MST = \frac{SST}{k - 1} \qquad MSE = \frac{SSE}{n - k} \qquad F = \frac{MST}{MSE}$$</li>
     </ul>
-    <p>Elle hesapta Appendix C'nin kısayolu: $CM = (\sum y)^2/n$, $SS(\text{Total}) = \sum y^2 - CM$, $SST = T_1^2/n_1 + \cdots + T_k^2/n_k - CM$ ($T_i$: $i$. treatment'ın toplamı), $SSE = SS(\text{Total}) - SST$.</p>
+    <p>Elle hesapta Appendix C'nin kısayolu: $CM = (\sum y)^2/N$, $SS(\text{Total}) = \sum y^2 - CM$, $SST = T_1^2/n_1 + \cdots + T_k^2/n_k - CM$ ($T_i$: $i$. treatment'ın toplamı), $SSE = SS(\text{Total}) - SST$.</p>
+  </div>
+  <div class="box box--example">
+    <span class="box__label">Örnek · Week 9, slayt 10–15: cache verisinde değişkenliği ayırmak</span>
+    <div class="table-wrap"><table>
+      <tr><th>Ayar</th><th>Yüklenme süreleri (ms)</th><th>Mean</th><th>$s$</th></tr>
+      <tr><td>A</td><td>52, 55, 49, 51, 53</td><td>52</td><td>2.24</td></tr>
+      <tr><td>B</td><td>58, 61, 57, 60, 59</td><td>59</td><td>1.58</td></tr>
+      <tr><td>C</td><td>54, 50, 56, 53, 57</td><td>54</td><td>2.74</td></tr>
+      <tr><td>Hepsi</td><td>$k = 3$, $n = 5$, $N = 15$</td><td>55 (grand mean)</td><td></td></tr>
+    </table></div>
+    <ol>
+      <li><strong>Gruplar arası:</strong> $SST = 5(52 - 55)^2 + 5(59 - 55)^2 + 5(54 - 55)^2 = 5(9 + 16 + 1) = 130$.</li>
+      <li><strong>Grup içi:</strong> $SSE = 20 + 10 + 30 = 60$. Örneğin A: $0^2 + 3^2 + (-3)^2 + (-1)^2 + 1^2 = 20$.</li>
+      <li><strong>Toplam:</strong> $SS(\text{Total}) = 130 + 60 = 190$. Tek değerde de aynı ayrışım var: B'deki 61, 55'in 6 üstünde; 4'ü B'de olduğu için ($59 - 55$), 2'si B'nin mean'inin üstünde olduğu için ($61 - 59$).</li>
+      <li><strong>Mean square ve F:</strong> $MST = 130/2 = 65$, $MSE = 60/12 = 5$, $F = 65/5 = 13.0$.</li>
+    </ol>
+    <p>MSE üç grubun pooled variance'ı (Week 5). Grup içi sapmalar 4 katına çıksaydı mean'ler aynı kalır, F 0.81'e düşerdi: aynı fark gürültünün içinde kaybolurdu.</p>
   </div>
   <div class="box box--example">
     <span class="box__label">Örnek · SAT puanları (McClave Table 10.1 ve 10.2)</span>
@@ -272,7 +300,7 @@
     <ul>
       <li><strong>SSE'de SD'yi variance yerine kullanmak:</strong> $SSE = \sum (n_i - 1)s_i^2$. Soru $s_i$ (standard deviation) verirse önce karesini al. SD'ler toplanmaz, variance'lar toplanır; bu, Week 2'deki kuralın aynısı.</li>
       <li><strong>SST'de $n_i$'yi unutmak:</strong> Her treatment mean'inin overall mean'den sapmasının karesi $n_i$ ile çarpılır.</li>
-      <li><strong>Yanlış df'e bölmek:</strong> MST için $k - 1$, MSE için $n - k$. MSE'yi $n$'ye ya da $n - 1$'e bölme.</li>
+      <li><strong>Yanlış df'e bölmek:</strong> MST için $k - 1$, MSE için $N - k$. MSE'yi $N$'ye ya da $N - 1$'e bölme.</li>
       <li><strong>Notasyon kitaptan kitaba değişir:</strong> McClave'de SST treatment'ların sum of squares'i, toplam ise SS(Total). Walpole'da SST toplam, treatment'lar SSA. Python'da (statsmodels) error satırının adı "Residual". Sınavda hangi harfin ne olduğunu tablodaki df'ten kontrol et.</li>
     </ul>
   </div>
@@ -282,7 +310,7 @@
     <p>a. In which dot plot is the difference between the sample means small relative to the variability within the sample observations? Justify your answer. b. Calculate the treatment means (i.e., the means of samples 1 and 2) for both dot plots. c. Use the means to calculate the sum of squares for treatments (SST) for each dot plot. d. Calculate the sample variance for each sample and use these values to obtain the sum of squares for error (SSE) for each dot plot. e. Calculate the total sum of squares [SS(Total)] for the two dot plots by adding the sums of squares for treatment and error. What percentage of SS(Total) is accounted for by the treatments—that is, what percentage of the total sum of squares is the sum of squares for treatment—in each case? f. Convert the sums of squares for treatment and error to mean squares by dividing each by the appropriate number of degrees of freedom. Calculate the F-ratio of the mean square for treatment (MST) to the mean square for error (MSE) for each dot plot. g. Use the F-ratios to test the null hypothesis that the two samples are drawn from populations with equal means. Take $\alpha = .05$. h. What assumptions must be made about the probability distributions corresponding to the responses for each treatment in order to ensure the validity of the F-tests conducted in part g?"</p>
     <p class="src">Grafikteki değerler: Plot A, sample 1: 7, 8, 9, 9, 10, 11; sample 2: 12, 13, 14, 14, 15, 16. Plot B, sample 1: 5, 5, 7, 11, 13, 13; sample 2: 10, 10, 12, 16, 18, 18.</p>
     <details class="hint"><summary>İpucu 1</summary><div><p>Her iki plot'ta mean'ler aynı çıkacak (9 ve 14). O zaman SST de aynıdır. Farkı yaratan sadece SSE.</p></div></details>
-    <details class="hint"><summary>İpucu 2</summary><div><p>df: $k - 1 = 1$ ve $n - k = 12 - 2 = 10$. Tablodan $F_{.05}$, 1 ve 10 df: 4.96.</p></div></details>
+    <details class="hint"><summary>İpucu 2</summary><div><p>df: $k - 1 = 1$ ve $N - k = 12 - 2 = 10$. Tablodan $F_{.05}$, 1 ve 10 df: 4.96.</p></div></details>
     <details class="reveal"><summary>Çözümü göster</summary><div>
       <ol>
         <li><strong>(a)</strong> Plot B. Mean'ler arasındaki uzaklık iki plot'ta aynı, ama B'deki noktalar kendi mean'lerinin etrafına çok daha geniş yayılmış.</li>
@@ -324,7 +352,7 @@
 </section>
 
 <!-- 4 -->
-<section class="lsec" id="ftest" data-min="6">
+<section class="lsec" id="ftest" data-min="7">
   <h2>ANOVA F-test ve ANOVA tablosu</h2>
   <div class="quiz" id="q-ftest-1">
     <p class="quiz__q">$H_a$ "en az iki mean farklı" diyor, yani yön belirtmiyor. ANOVA F-test'inin rejection region'ı nerededir?</p>
@@ -337,20 +365,36 @@
     <ul>
       <li>$H_0: \mu_1 = \mu_2 = \cdots = \mu_k$; $H_a$: en az iki treatment mean'i farklı.</li>
       <li>Test statistic: $F_c = \dfrac{MST}{MSE}$</li>
-      <li>Rejection region: $F_c &gt; F_\alpha$; p-value: $P(F &gt; F_c)$. $F_\alpha$'nın numerator df'i $\nu_1 = k - 1$ (MST'den), denominator df'i $\nu_2 = n - k$ (MSE'den).</li>
+      <li>Rejection region: $F_c &gt; F_\alpha$; p-value: $P(F &gt; F_c)$. $F_\alpha$'nın numerator df'i $\nu_1 = k - 1$ (MST'den), denominator df'i $\nu_2 = N - k$ (MSE'den).</li>
       <li>Karar: $\alpha &gt;$ p-value ise ya da $F_c$ rejection region'a düşerse $H_0$ reddedilir.</li>
     </ul>
     <div class="table-wrap"><table>
       <tr><th>Source</th><th>df</th><th>SS</th><th>MS</th><th>F</th></tr>
       <tr><td>Treatments</td><td>$k - 1$</td><td>SST</td><td>$MST = SST/(k - 1)$</td><td>$MST/MSE$</td></tr>
-      <tr><td>Error</td><td>$n - k$</td><td>SSE</td><td>$MSE = SSE/(n - k)$</td><td></td></tr>
-      <tr><td>Total</td><td>$n - 1$</td><td>SS(Total)</td><td></td><td></td></tr>
+      <tr><td>Error</td><td>$N - k$</td><td>SSE</td><td>$MSE = SSE/(N - k)$</td><td></td></tr>
+      <tr><td>Total</td><td>$N - 1$</td><td>SS(Total)</td><td></td><td></td></tr>
     </table></div>
-    <p>Hem SS'ler hem df'ler toplanır: $SST + SSE = SS(\text{Total})$ ve $(k - 1) + (n - k) = n - 1$. Eksik bir tabloyu tamamlarken bu iki toplam en çok işine yarayan araç.</p>
+    <p>Hem SS'ler hem df'ler toplanır: $SST + SSE = SS(\text{Total})$ ve $(k - 1) + (N - k) = N - 1$. Eksik bir tabloyu tamamlarken bu iki toplam en çok işine yarayan araç.</p>
   </div>
   <div class="box box--intuition">
     <span class="box__label">Sezgi · F distribution ve tablo</span>
     <p>$H_0$ doğruyken $MST/MSE$, $\nu_1$ ve $\nu_2$ df'li <strong>F distribution</strong>'a uyar: sıfırdan başlar, sağa çarpıktır, iki df'i vardır ve sırası önemlidir (önce numerator). McClave'in Table V–VIII'i $\alpha = .10, .05, .025, .01$ için üst kuyruk kritik değerlerini verir. Tabloda olmayan bir $\nu_2$ için bir alttaki satırı kullanırsın; kritik değer biraz büyük çıkar, test temkinli olur. p-value'yu tablodan sınırlarsın: $F_c$, $F_{.05}$ ile $F_{.025}$ arasındaysa $0.025 &lt; p &lt; 0.05$.</p>
+  </div>
+  <div class="box box--example">
+    <span class="box__label">Örnek · Week 9, slayt 15–17: cache ayarları farklı mı? ($\alpha = .05$)</span>
+    <ol>
+      <li><strong>Hipotezler.</strong> $H_0: \mu_A = \mu_B = \mu_C$; $H_a$: en az ikisi farklı.</li>
+      <li><strong>Test statistic.</strong> (SS'lerin hesabı Bölüm 3'te.)
+        <div class="table-wrap"><table>
+          <tr><th>Source</th><th>df</th><th>SS</th><th>MS</th><th>F</th></tr>
+          <tr><td>Treatments</td><td>$k - 1 = 2$</td><td>130</td><td>65</td><td>13.0</td></tr>
+          <tr><td>Error</td><td>$N - k = 12$</td><td>60</td><td>5</td><td></td></tr>
+          <tr><td>Total</td><td>$N - 1 = 14$</td><td>190</td><td></td><td></td></tr>
+        </table></div></li>
+      <li><strong>Rejection region.</strong> $F_{.05}(2, 12) = 3.885$. $13.0 &gt; 3.885$, $p = .001$ ⇒ reject $H_0$.</li>
+      <li><strong>Sonuç.</strong> En az iki ayarın ortalama yüklenme süresi farklı. Hangileri olduğunu Bölüm 6'da Tukey söyler.</li>
+    </ol>
+    <p><strong>Etki büyüklüğü:</strong> $\eta^2 = \dfrac{SST}{SS(\text{Total})} = \dfrac{130}{190} = 0.68$. Yüklenme sürelerindeki değişkenliğin %68'i cache ayarından geliyor.</p>
   </div>
   <div class="box box--example">
     <span class="box__label">Örnek · golf topu CRD (McClave Example 10.4), dört adımda</span>
@@ -380,7 +424,7 @@
           <tr><td>Total</td><td>39</td><td>3,556.69</td><td></td><td></td><td></td></tr>
         </table></div>
         $F = 931.46/21.18 = 43.99$.</li>
-      <li><strong>Rejection region.</strong> $\nu_1 = k - 1 = 3$, $\nu_2 = n - k = 36$. Tabloda $F_{.10} \approx 2.25$ (scipy: 2.243). $F &gt; 2.25$ ise reddet. p-value $\approx 4 \times 10^{-12}$; printout'ta ".000" görünür.</li>
+      <li><strong>Rejection region.</strong> $\nu_1 = k - 1 = 3$, $\nu_2 = N - k = 36$. Tabloda $F_{.10} \approx 2.25$ (scipy: 2.243). $F &gt; 2.25$ ise reddet. p-value $\approx 4 \times 10^{-12}$; printout'ta ".000" görünür.</li>
       <li><strong>Sonuç.</strong> $43.99 &gt; 2.25$ ve $p &lt; \alpha = .10$: reject $H_0$. 0.10 düzeyinde en az iki marka driver ile vurulduğunda farklı mean mesafeye gidiyor. Hangi markaların farklı olduğunu bu test söylemez; onu multiple comparisons'ta bulacaksın.</li>
     </ol>
   </div>
@@ -422,7 +466,7 @@ stats.f_oneway(A, B, C, D)
       <li><strong>p-value'yu ikiyle çarpmak:</strong> F-test zaten tek kuyruklu ve yönsüz $H_a$'yı bu şekilde test ediyor. Printout'taki p doğrudan kullanılır.</li>
       <li><strong>p ile $\alpha$'yı ters okumak:</strong> $p &lt; \alpha$ ⇒ reject $H_0$. $p = 0.03$ ve $\alpha = 0.01$ ise reddedilmez.</li>
       <li><strong>".000" sıfır değildir:</strong> printout'ta $p &lt; 0.0005$ demek. "p = 0" yazma; "$p &lt; .001$" yaz.</li>
-      <li><strong>df sırası:</strong> $F_{\alpha}(\nu_1, \nu_2)$'de önce numerator ($k - 1$), sonra denominator ($n - k$). Sırayı değiştirirsen bambaşka bir kritik değer okursun.</li>
+      <li><strong>df sırası:</strong> $F_{\alpha}(\nu_1, \nu_2)$'de önce numerator ($k - 1$), sonra denominator ($N - k$). Sırayı değiştirirsen bambaşka bir kritik değer okursun.</li>
     </ul>
   </div>
   <div class="box box--exam" data-exam="mcclave-10.26"><span class="box__label">McClave 10.26 · kitap alıştırması</span>
@@ -435,7 +479,7 @@ stats.f_oneway(A, B, C, D)
     </table></div>
     <p>a. Complete the ANOVA table. b. How many treatments are involved in the experiment? c. Do the data provide sufficient evidence to indicate a difference among the population means? Test, using $\alpha = .10$. d. Find the approximate observed significance level for the test in part c, and interpret it."</p>
     <details class="hint"><summary>İpucu 1</summary><div><p>df'ler toplanır: Error df $= 41 - 6$. SS'ler toplanır: SSE $= 45.2 - 18.4$.</p></div></details>
-    <details class="hint"><summary>İpucu 2</summary><div><p>Treatment df $= k - 1 = 6$. Total df $= n - 1 = 41$. Tabloda 35 denominator df yok: 30 satırına bak.</p></div></details>
+    <details class="hint"><summary>İpucu 2</summary><div><p>Treatment df $= k - 1 = 6$. Total df $= N - 1 = 41$. Tabloda 35 denominator df yok: 30 satırına bak.</p></div></details>
     <details class="reveal"><summary>Çözümü göster</summary><div>
       <ol>
         <li><strong>(a)</strong> Error df $= 41 - 6 = 35$, $SSE = 45.2 - 18.4 = 26.8$. $MST = 18.4/6 = 3.067$, $MSE = 26.8/35 = 0.766$, $F = 3.067/0.766 = 4.00$.
@@ -445,7 +489,7 @@ stats.f_oneway(A, B, C, D)
             <tr><td>Error</td><td>35</td><td>26.8</td><td>0.766</td><td></td></tr>
             <tr><td>Total</td><td>41</td><td>45.2</td><td></td><td></td></tr>
           </table></div></li>
-        <li><strong>(b)</strong> $k - 1 = 6$ ⇒ $k = 7$ treatment. (Toplam gözlem $n = 42$.)</li>
+        <li><strong>(b)</strong> $k - 1 = 6$ ⇒ $k = 7$ treatment. (Toplam gözlem $N = 42$.)</li>
         <li><strong>(c)</strong> $H_0: \mu_1 = \cdots = \mu_7$; $H_a$: en az iki mean farklı. $F = 4.00$; $\nu_1 = 6$, $\nu_2 = 35$. $F_{.10}(6, 30) = 1.98$ (35 df için 1.95). $4.00 &gt; 1.98$ ⇒ reject $H_0$. 0.10 düzeyinde population mean'leri arasında fark var.</li>
         <li><strong>(d)</strong> Tablodan: $F_{.01}(6, 30) = 3.47$ ve $4.00 &gt; 3.47$, yani $p &lt; 0.01$. (Kesin değer $p = 0.0037$.) Yorum: bütün mean'ler eşit olsaydı 4.00 ya da daha büyük bir F görme olasılığı 0.01'den küçük olurdu.</li>
       </ol>
@@ -468,7 +512,7 @@ stats.f_oneway(A, B, C, D)
       <ol>
         <li><strong>(a)</strong> $\bar x = (273 + 97.5 + 35)/76 = 405.5/76 = 5.336$. $SST = 26(10.5 - 5.336)^2 + 25(3.9 - 5.336)^2 + 25(1.4 - 5.336)^2 = 693.5 + 51.5 + 387.2 = 1132.2$.</li>
         <li><strong>(b)</strong> $SSE = 25(57.76) + 24(56.25) + 24(56.25) = 1444 + 1350 + 1350 = 4144$. (SD'leri kare almadan kullansaydın $25(7.6) + 24(7.5) + 24(7.5) = 550$ bulurdun; bu yanlış.)</li>
-        <li><strong>(c)</strong> df: $k - 1 = 2$, $n - k = 73$, toplam 75.
+        <li><strong>(c)</strong> df: $k - 1 = 2$, $N - k = 73$, toplam 75.
           <div class="table-wrap"><table>
             <tr><th>Source</th><th>df</th><th>SS</th><th>MS</th><th>F</th></tr>
             <tr><td>Treatment</td><td>2</td><td>1,132.2</td><td>566.10</td><td>9.97</td></tr>
@@ -492,7 +536,7 @@ stats.f_oneway(A, B, C, D)
 </section>
 
 <!-- 5 -->
-<section class="lsec" id="conditions" data-min="5">
+<section class="lsec" id="conditions" data-min="6">
   <h2>Condition'lar, F = t² ve H₀ reddedilmezse</h2>
   <div class="quiz" id="q-cond-1">
     <p class="quiz__q">İki treatment'lı bir CRD'de ANOVA $F = 64$ verdi. Aynı veriyle pooled two-sample t statistic'i kaçtır (mutlak değer)?</p>
@@ -509,7 +553,14 @@ stats.f_oneway(A, B, C, D)
       <li>$k$ population variance'ı eşittir: $\sigma_1^2 = \sigma_2^2 = \cdots = \sigma_k^2$.</li>
     </ol>
     <p><strong>Robustness.</strong> ANOVA normallikten orta düzeydeki sapmalara karşı robust'tır: significance level ve confidence coefficient'lar pek değişmez. Eşit variance varsayımına karşı robust <em>değildir</em>; variance'lar farklıysa p-value ve confidence level'lar bozulur. Sample size'lar eşitse bu etki küçüktür.</p>
-    <p><strong>Kontrol.</strong> Her treatment için histogram ve box plot çiz (McClave Example 10.5). Box'ların yayılımı benzer mi, aykırı değer var mı? Walpole bir de residual'lara bakar: CRD'de residual $e_{ij} = y_{ij} - \bar y_i$, yani her gözlemin kendi treatment mean'inden sapması. Residual'lar her treatment'ta benzer genişlikte yayılmalı. Varsayımlar ciddi şekilde bozuksa nonparametric bir yöntem kullanılır: CRD için <strong>Kruskal–Wallis H-test</strong> (nonparametric dersinde).</p>
+    <p><strong>Kontrol, hocanın listesi</strong> (Week 9, slayt 18):</p>
+    <ul>
+      <li>Independence: tasarıma bak (ayrı birimler, rastgele atama).</li>
+      <li>Normallik: residual'ların (değer − grup mean'i) Q-Q plot'u. Grup başına 5 gözlemle karar vermek zor.</li>
+      <li>Eşit variance: en büyük $s$ / en küçük $s$ yaklaşık <strong>2'nin altında</strong> olmalı. Cache verisinde $2.74/1.58 = 1.73$: tamam.</li>
+      <li>Güçlü çarpıklık ya da çok farklı yayılım varsa: <strong>Welch's ANOVA</strong>, log dönüşümü ya da <strong>Kruskal–Wallis</strong>.</li>
+    </ul>
+    <p><strong>Kitapların kontrolü.</strong> Her treatment için histogram ve box plot çiz (McClave Example 10.5). Box'ların yayılımı benzer mi, aykırı değer var mı? Walpole bir de residual'lara bakar: CRD'de residual $e_{ij} = y_{ij} - \bar y_i$, yani her gözlemin kendi treatment mean'inden sapması. Residual'lar her treatment'ta benzer genişlikte yayılmalı. Varsayımlar ciddi şekilde bozuksa nonparametric bir yöntem kullanılır: CRD için <strong>Kruskal–Wallis H-test</strong> (nonparametric dersinde).</p>
   </div>
   <div class="box box--example">
     <span class="box__label">Örnek · golf verisinin varsayımları (McClave Example 10.5)</span>
@@ -550,7 +601,7 @@ stats.f_oneway(A, B, C, D)
 </section>
 
 <!-- 6 -->
-<section class="lsec" id="multiple" data-min="6">
+<section class="lsec" id="multiple" data-min="8">
   <h2>Multiple comparisons: Tukey, Bonferroni, Scheffé</h2>
   <div class="quiz" id="q-mc-1">
     <p class="quiz__q">ANOVA beş treatment mean'inin farklı olduğunu söyledi. Bütün çiftleri karşılaştırmak için kaç pairwise comparison gerekir?</p>
@@ -562,6 +613,7 @@ stats.f_oneway(A, B, C, D)
   <div class="box box--intuition">
     <span class="box__label">Sezgi · yirmi test, bir yanlış alarm (Week 4, slayt 25)</span>
     <p>Week 4'te gördün: bir dashboard 20 metriği geçen haftayla karşılaştırıyor, her biri $\alpha = 0.05$'te. Aslında hiçbir şey değişmemiş. Yine de $P(\text{en az bir yanlış alarm}) = 1 - 0.95^{20} = 0.64$. Bonferroni ile her test $0.05/m$'de yapılınca bu olasılık 0.049'a iner.</p>
+    <p>Week 9, slayt 8 bunu simülasyonla gösteriyor: bütün mean'ler eşitken her çifte %5'lik t testi yaparsan en az bir yanlış alarm olasılığı $k = 3$ grupta .12, $k = 5$'te .29, $k = 8$'de .52. Tek bir ANOVA F testi hep %5'te kalıyor. Bu yüzden önce F, sonra düzeltilmiş karşılaştırmalar.</p>
     <p>ANOVA'dan sonra aynı sorun çıkar. Dört marka için 6 çift var. Her çifte ayrı ayrı 95% interval kurarsan, bütün mean'ler eşit olsa bile en az bir interval'ın yanılma olasılığı $1 - 0.95^6 \approx 0.26$'ya çıkar. Çözüm: her interval'ı daha yüksek güvenle kurmak, böylece interval'ların <em>hepsi birlikte</em> 95% güvende kalır.</p>
   </div>
   <div class="box box--rule">
@@ -574,10 +626,11 @@ stats.f_oneway(A, B, C, D)
     </ul>
   </div>
   <div class="box box--rule">
-    <span class="box__label">Kural · üç yöntem (Appendix C.4–C.6)</span>
+    <span class="box__label">Kural · hangi yöntem? (Week 9, slayt 20–23; McClave Appendix C.4–C.6)</span>
+    <p><strong>Hocanın kuralı:</strong> bütün çiftler için <strong>Tukey</strong>; önceden planlanmış birkaç karşılaştırma için <strong>Bonferroni</strong>. Yöntemi veriye bakmadan önce seç. Slaytlarda Scheffé yok; McClave'de var.</p>
     <p>$s = \sqrt{MSE}$, $\nu$ = MSE'nin df'i, $\alpha$ = experimentwise error rate. Bir çiftin sample mean'leri aradaki kritik farktan fazla ayrılıyorsa population mean'leri farklıdır; bu, o çiftin interval'ının 0'ı içermemesiyle aynı şey.</p>
     <ul>
-      <li><strong>Tukey</strong> (eşit sample size, pairwise): $\omega = q_\alpha(k, \nu)\dfrac{s}{\sqrt{n_t}}$. $q_\alpha(k, \nu)$: Studentized range'in kritik değeri (Table XII–XIII), $n_t$: treatment başına gözlem.</li>
+      <li><strong>Tukey</strong> (eşit sample size, pairwise): $\omega = q_\alpha(k, \nu)\dfrac{s}{\sqrt{n_t}}$. $q_\alpha(k, \nu)$: Studentized range'in kritik değeri (Table XII–XIII), $n_t$: treatment başına gözlem. Slaytlar aynı sayıyı <strong>honest significant difference</strong> diye yazar: $HSD = q_\alpha\sqrt{MSE/n}$.</li>
       <li><strong>Bonferroni</strong> (eşit ya da farklı sample size): $B_{ij} = t_{\alpha/(2c)}\, s\sqrt{\dfrac{1}{n_i} + \dfrac{1}{n_j}}$. t'nin kuyruk alanı $\alpha/(2c)$: $\alpha$ $c$ çifte bölünür, sonra two-sided olduğu için ikiye.</li>
       <li><strong>Scheffé</strong> (genel contrast'lar): $S_{ij} = \sqrt{(k - 1)\,F_\alpha\,(MSE)\left(\dfrac{1}{n_i} + \dfrac{1}{n_j}\right)}$, $F_\alpha$'nın df'i $k - 1$ ve $\nu$.</li>
     </ul>
@@ -588,6 +641,21 @@ stats.f_oneway(A, B, C, D)
       <tr><td>Scheffé</td><td>Eşit ya da farklı</td><td>Genel contrast'lar</td></tr>
     </table></div>
     <p>Eşit sample size ve pairwise karşılaştırmada en dar interval'ları Tukey verir; Bonferroni interval'ları Scheffé'ninkinden dardır.</p>
+  </div>
+  <div class="box box--example">
+    <span class="box__label">Örnek · Week 9, slayt 21–23: hangi cache ayarı farklı?</span>
+    <p>$MSE = 5$, error df 12, $k = 3$, $n = 5$. Mean'ler: A 52, C 54, B 59.</p>
+    <ol>
+      <li><strong>Tukey:</strong> $q_{.05}(3, 12) = 3.773$, $\sqrt{MSE/n} = \sqrt{5/5} = 1$, $HSD = 3.773 \times 1 = 3.77$ ms.</li>
+      <li><strong>Bonferroni:</strong> üç çift, her kuyrukta $.05/6 = .0083$; $t_{.0083, 12} = 2.779$. $B = 2.779\sqrt{5\left(\tfrac15 + \tfrac15\right)} = 2.779 \times 1.414 = 3.93$ ms.</li>
+    </ol>
+    <div class="table-wrap"><table>
+      <tr><th>Çift</th><th>Fark</th><th>Tukey (3.77)</th><th>Bonferroni (3.93)</th><th>Tukey p (yazılım)</th></tr>
+      <tr><td>B − A</td><td>7</td><td>Farklı</td><td>Farklı</td><td>.001</td></tr>
+      <tr><td>B − C</td><td>5</td><td>Farklı</td><td>Farklı</td><td>.011</td></tr>
+      <tr><td>C − A</td><td>2</td><td>Gösterilemedi</td><td>Gösterilemedi</td><td>.365</td></tr>
+    </table></div>
+    <p>B, A'dan da C'den de yavaş. A ile C ayırt edilemiyor. Bütün çiftlerde Tukey daha dar, yani daha duyarlı.</p>
   </div>
   <div class="box box--example">
     <span class="box__label">Örnek · golf markalarını sıralamak (McClave Example 10.6)</span>
@@ -728,7 +796,7 @@ print(res)
 </section>
 
 <!-- 7 -->
-<section class="lsec" id="rbd" data-min="6">
+<section class="lsec" id="rbd" data-min="8">
   <h2>Randomized block design: gürültüyü bloklarla ayırmak</h2>
   <div class="quiz" id="q-rbd-1">
     <p class="quiz__q">USGA dört markayı robot yerine insan golfçülerle denemek istiyor. 10 golfçünün her biri dört markadan birer topa rastgele sırayla vuruyor. Bu hangi tasarım?</p>
@@ -746,19 +814,44 @@ print(res)
     <span class="box__label">Kural · randomized block design (McClave §10.4)</span>
     <ol>
       <li>Birbirine olabildiğince benzeyen experimental unit'lerden $b$ blok kurulur; her blokta $k$ birim vardır ($k$ = treatment sayısı).</li>
-      <li>Her bloğun içinde birimler $k$ treatment'a rastgele atanır. Toplam $n = bk$ gözlem.</li>
+      <li>Her bloğun içinde birimler $k$ treatment'a rastgele atanır. Toplam $N = bk$ gözlem.</li>
     </ol>
     <p>$\bar x_{T_i}$: $i$. treatment'ın mean'i (her biri $b$ gözlem), $\bar x_{B_i}$: $i$. bloğun mean'i (her biri $k$ gözlem), $\bar x$: overall mean.</p>
     $$SST = \sum_{i=1}^{k} b(\bar x_{T_i} - \bar x)^2 \qquad SSB = \sum_{i=1}^{b} k(\bar x_{B_i} - \bar x)^2 \qquad SSE = SS(\text{Total}) - SST - SSB$$
     $$MST = \frac{SST}{k - 1} \qquad MSB = \frac{SSB}{b - 1} \qquad MSE = \frac{SSE}{n - k - b + 1} \qquad F = \frac{MST}{MSE}$$
-    <p>Error df: $n - k - b + 1 = (b - 1)(k - 1)$. CRD'deki SSE burada iki parçaya bölünür: bloklardan gelen SSB ve geriye kalan SSE.</p>
+    <p>Error df: $N - k - b + 1 = (b - 1)(k - 1)$. CRD'deki SSE burada iki parçaya bölünür: bloklardan gelen SSB ve geriye kalan SSE.</p>
     <div class="table-wrap"><table>
       <tr><th>Source</th><th>df</th><th>SS</th><th>MS</th><th>F</th></tr>
       <tr><td>Treatments</td><td>$k - 1$</td><td>SST</td><td>MST</td><td>MST/MSE</td></tr>
       <tr><td>Blocks</td><td>$b - 1$</td><td>SSB</td><td>MSB</td><td>(MSB/MSE)</td></tr>
-      <tr><td>Error</td><td>$n - k - b + 1$</td><td>SSE</td><td>MSE</td><td></td></tr>
-      <tr><td>Total</td><td>$n - 1$</td><td>SS(Total)</td><td></td><td></td></tr>
+      <tr><td>Error</td><td>$N - k - b + 1$</td><td>SSE</td><td>MSE</td><td></td></tr>
+      <tr><td>Total</td><td>$N - 1$</td><td>SS(Total)</td><td></td><td></td></tr>
     </table></div>
+  </div>
+  <div class="box box--example">
+    <span class="box__label">Örnek · Week 9, slayt 25–33: bazı sayfalar zaten yavaş</span>
+    <p>Beş web sayfasının her biri üç cache ayarıyla birer kez, rastgele sırayla yükleniyor. Blok: sayfa. Süreler ms:</p>
+    <div class="table-wrap"><table>
+      <tr><th>Sayfa (blok)</th><th>A</th><th>B</th><th>C</th><th>Blok mean</th></tr>
+      <tr><td>P1</td><td>38</td><td>43</td><td>39</td><td>40</td></tr>
+      <tr><td>P2</td><td>44</td><td>52</td><td>48</td><td>48</td></tr>
+      <tr><td>P3</td><td>52</td><td>60</td><td>53</td><td>55</td></tr>
+      <tr><td>P4</td><td>60</td><td>66</td><td>60</td><td>62</td></tr>
+      <tr><td>P5</td><td>66</td><td>74</td><td>70</td><td>70</td></tr>
+      <tr><td>Ayar mean'i</td><td>52</td><td>59</td><td>54</td><td>grand 55</td></tr>
+    </table></div>
+    $$SST = 5(9 + 16 + 1) = 130 \qquad SSB = 3\left[(-15)^2 + (-7)^2 + 0^2 + 7^2 + 15^2\right] = 1644$$
+    $$SS(\text{Total}) = \sum (x - 55)^2 = 1784 \qquad SSE = 1784 - 130 - 1644 = 10$$
+    <div class="table-wrap"><table>
+      <tr><th>Source</th><th>df</th><th>SS</th><th>MS</th><th>F</th><th>p</th></tr>
+      <tr><td>Ayarlar</td><td>2</td><td>130</td><td>65</td><td>52.0</td><td>&lt; .001</td></tr>
+      <tr><td>Sayfalar (blok)</td><td>4</td><td>1644</td><td>411</td><td>328.8</td><td>&lt; .001</td></tr>
+      <tr><td>Error</td><td>$(3 - 1)(5 - 1) = 8$</td><td>10</td><td>1.25</td><td></td><td></td></tr>
+      <tr><td>Total</td><td>14</td><td>1784</td><td></td><td></td><td></td></tr>
+    </table></div>
+    <p>$F_{.05}(2, 8) = 4.459$. $52.0 &gt; 4.459$ ⇒ reject $H_0$: ayarların ortalama süreleri farklı.</p>
+    <p><strong>Sayfaları yok sayarsan</strong> (one-way, bu veri için yanlış): blok değişkenliği hataya karışır. $SSE = 1644 + 10 = 1654$, df 12, $MSE = 137.8$, $F = 65/137.8 = 0.47$, $p = .64$. Aynı veri, aynı mean'ler; fark kaybolur. Bloklama MSE'yi 137.8'den 1.25'e indirdi, bedeli 4 error df'i.</p>
+    <p><strong>Sadece A ve B</strong> (slayt 34): farklar $B - A$: 5, 8, 8, 6, 8. $\bar d = 7$, $s_d = 1.414$, paired $t = 7/(1.414/\sqrt 5) = 11.07$, df 4. Blok ANOVA'sı aynı iki sütunda $F = 122.5 = 11.07^2$ verir. İki treatment'lı blok, Week 6'nın çiftidir.</p>
   </div>
   <div class="box box--example">
     <span class="box__label">Örnek · eşleştirilmiş SAT puanları (McClave Table 10.7)</span>
@@ -800,7 +893,7 @@ print(res)
     <span class="box__label">Tuzaklar</span>
     <ul>
       <li><strong>Bloklu veriyi CRD gibi analiz etmek:</strong> Blok değişkenliği SSE'ye karışır, F çöker. Aynı birimden (ya da eşleştirilmiş birimlerden) gelen ölçümler bağımsız değildir.</li>
-      <li><strong>Error df'i yanlış yazmak:</strong> RBD'de $n - k - b + 1 = (b - 1)(k - 1)$, CRD'deki $n - k$ değil.</li>
+      <li><strong>Error df'i yanlış yazmak:</strong> RBD'de $N - k - b + 1 = (b - 1)(k - 1)$, CRD'deki $N - k$ değil.</li>
       <li><strong>Blok bir factor değildir:</strong> Blokların etkisini merak etmezsin; onları gürültüyü ayırmak için kurarsın.</li>
     </ul>
   </div>
@@ -833,7 +926,7 @@ C          -3.196   -2.450  -1.704</code></pre>
     <details class="hint"><summary>İpucu 2</summary><div><p>Blok testi MSB/MSE'dir; payda yine MSE. Tukey kısmında her interval'ın iki ucunun işaretine bak.</p></div></details>
     <details class="reveal"><summary>Çözümü göster</summary><div>
       <ol>
-        <li><strong>(a)</strong> $k = 3$, $b = 4$, $n = 12$.
+        <li><strong>(a)</strong> $k = 3$, $b = 4$, $N = 12$.
           <div class="table-wrap"><table>
             <tr><th>Source</th><th>df</th><th>SS</th><th>MS</th><th>F</th></tr>
             <tr><td>Treatments</td><td>2</td><td>12.03</td><td>6.02</td><td>50.96</td></tr>
@@ -852,10 +945,10 @@ C          -3.196   -2.450  -1.704</code></pre>
   </div>
   <div class="quiz" id="q-rbd-2">
     <p class="quiz__q">RBD: $b = 8$ blok, $k = 4$ treatment. Error df kaçtır?</p>
-    <button class="quiz__opt" data-correct>21<span class="why">Doğru. $(b - 1)(k - 1) = 7 \cdot 3 = 21$; ya da $n - k - b + 1 = 32 - 4 - 8 + 1$.</span></button>
-    <button class="quiz__opt">28<span class="why">Bu CRD'nin error df'i ($n - k = 32 - 4$). RBD'de bloklar 7 df daha alır.</span></button>
-    <button class="quiz__opt">31<span class="why">Bu total df ($n - 1$).</span></button>
-    <button class="quiz__opt">24<span class="why">$n - b = 32 - 8$; treatment df'ini düşmeyi unuttun.</span></button>
+    <button class="quiz__opt" data-correct>21<span class="why">Doğru. $(b - 1)(k - 1) = 7 \cdot 3 = 21$; ya da $N - k - b + 1 = 32 - 4 - 8 + 1$.</span></button>
+    <button class="quiz__opt">28<span class="why">Bu CRD'nin error df'i ($N - k = 32 - 4$). RBD'de bloklar 7 df daha alır.</span></button>
+    <button class="quiz__opt">31<span class="why">Bu total df ($N - 1$).</span></button>
+    <button class="quiz__opt">24<span class="why">$N - b = 32 - 8$; treatment df'ini düşmeyi unuttun.</span></button>
   </div>
 </section>
 
@@ -900,7 +993,7 @@ C          -3.196   -2.450  -1.704</code></pre>
           <tr><td>Error</td><td>27</td><td>546.62</td><td>20.25</td><td></td><td></td></tr>
           <tr><td>Total</td><td>39</td><td>15,919.16</td><td></td><td></td><td></td></tr>
         </table></div></li>
-      <li><strong>Rejection region.</strong> $\nu_1 = k - 1 = 3$, $\nu_2 = n - k - b + 1 = 27$; $F_{.05} = 2.96$. $F = 54.31 &gt; 2.96$, $p \approx 0$.</li>
+      <li><strong>Rejection region.</strong> $\nu_1 = k - 1 = 3$, $\nu_2 = N - k - b + 1 = 27$; $F_{.05} = 2.96$. $F = 54.31 &gt; 2.96$, $p \approx 0$.</li>
       <li><strong>Sonuç.</strong> Reject $H_0$: en az iki marka farklı mean mesafeye gidiyor. Blok testi $F = 1341.54/20.25 = 66.27$ ($p = .000$): golfçüler gerçekten çok farklı, blok tasarımı iyi bir seçim olmuş.</li>
     </ol>
     <p><strong>Sıralama (Example 10.9).</strong> Bonferroni, EER $= .05$: $t_{.05/12, 27} = 2.847$, $B = 2.847\sqrt{20.245}\sqrt{2/10} = 5.73$. Interval'lar: A − B (−11.9, −0.4); A − C (−24.0, −12.6); A − D (0.6, 12.0); B − C (−17.9, −6.4); B − D (6.7, 18.2); C − D (18.9, 30.3). Hiçbiri 0'ı içermiyor; dört markanın hepsi birbirinden farklı:</p>
@@ -909,7 +1002,7 @@ C          -3.196   -2.450  -1.704</code></pre>
   <div class="box box--rule">
     <span class="box__label">Kural · RBD F-test'i, condition'lar ve adımlar</span>
     <ul>
-      <li>Treatment testi: $F_c = MST/MSE$, rejection region $F_c &gt; F_\alpha$, df $k - 1$ ve $n - b - k + 1$. Blok testi (isteğe bağlı): $F = MSB/MSE$, df $b - 1$ ve $n - k - b + 1$.</li>
+      <li>Treatment testi: $F_c = MST/MSE$, rejection region $F_c &gt; F_\alpha$, df $k - 1$ ve $N - b - k + 1$. Blok testi (isteğe bağlı): $F = MSB/MSE$, df $b - 1$ ve $N - k - b + 1$.</li>
       <li>Condition'lar: (1) $b$ blok rastgele seçilir ve $k$ treatment'ın hepsi her bloğa rastgele sırayla uygulanır; (2) $bk$ blok–treatment kombinasyonunun her birinde gözlemler yaklaşık normaldir; (3) bu $bk$ dağılımın variance'ları eşittir. Her kombinasyonda genelde tek gözlem olduğu için bunları kontrol etmek zordur. Varsayımlar bozuksa nonparametric <strong>Friedman $F_r$ test</strong>'i kullanılır.</li>
       <li>F-test mean'lerin farklı olduğunu söylerse Bonferroni ya da Tukey ile çiftleri karşılaştır.</li>
       <li>RBD'de genel olarak tek bir treatment mean'i için confidence interval kurulmaz: bloklar rastgele seçilmemiş olabilir, her treatment kendi random sample'ı değildir.</li>
@@ -1023,7 +1116,7 @@ C          -3.196   -2.450  -1.704</code></pre>
 </section>
 
 <!-- 9 -->
-<section class="lsec" id="factorial" data-min="6">
+<section class="lsec" id="factorial" data-min="7">
   <h2>Factorial experiment: main effect ve interaction</h2>
   <div class="quiz" id="q-fac-1">
     <p class="quiz__q">Bir interaction plot'ta factor A'nın üç level'ı x ekseninde, factor B'nin iki level'ı iki çizgi. Çizgiler birbirine paralel ama aralarında sabit bir boşluk var, ve çizgiler yatay değil, yükseliyor. Hangisi doğru?</p>
@@ -1036,7 +1129,7 @@ C          -3.196   -2.450  -1.704</code></pre>
     <ul>
       <li>Factor A $a$ level'da, factor B $b$ level'da incelenirse $ab$ olası treatment vardır. <strong>Complete factorial experiment</strong>: her factor–level kombinasyonu kullanılır, treatment sayısı $ab$. Örnek: 4 marka × 2 sopa = complete $4 \times 2$ factorial. Satır–sütun düzenine konabildiği için <strong>two-way classification</strong> da denir.</li>
       <li>$ab$ treatment birimlere rastgele ve bağımsız atanırsa tasarım completely randomized'dır (Iron Byron 80 topa rastgele sırayla vurur). Homojen blokların içinde atanırsa randomized block design olur (10 golfçünün her biri 8 kombinasyonun hepsine vurur). Bu ders CRD factorial'i işler.</li>
-      <li><strong>Balanced</strong>: her treatment'ta aynı sayıda gözlem, $r$. $r$'ye <strong>replicate</strong> sayısı denir; $n = abr$. $r = 1$ olursa error df'i $n - ab = 0$ olur ve sampling variability ölçülemez. Bu yüzden $r &gt; 1$ şart.</li>
+      <li><strong>Balanced</strong>: her treatment'ta aynı sayıda gözlem, $r$. $r$'ye <strong>replicate</strong> sayısı denir; $N = abr$. $r = 1$ olursa error df'i $N - ab = 0$ olur ve sampling variability ölçülemez. Bu yüzden $r &gt; 1$ şart.</li>
       <li><strong>Main effect</strong>: bir factor'ün response'u tek başına etkilemesi. <strong>Interaction</strong>: bir factor'ün etkisinin diğer factor'ün level'ına göre değişmesi.</li>
     </ul>
   </div>
@@ -1050,6 +1143,21 @@ C          -3.196   -2.450  -1.704</code></pre>
       <li>İki main effect var, interaction yok: B'nin iki level'ı arasındaki fark her A level'ında aynı, çizgiler paralel.</li>
       <li>A ve B interact ediyor: B level'ları arasındaki fark A'ya göre değişiyor, çizgiler paralel değil (hatta kesişiyor). Burada "A'nın etkisi" B'yi söylemeden tanımlanamaz.</li>
     </ol>
+  </div>
+  <div class="box box--example">
+    <span class="box__label">Örnek · Week 9, slayt 36–39: ağ × sıkıştırma</span>
+    <p>İki factor: Network (fast, slow) ve Compression (off, on). $2 \times 2 = 4$ treatment, her birinde 3 sayfa yükleme, rastgele sırayla ($N = 12$). Süreler ms, parantezde hücre mean'i:</p>
+    <div class="table-wrap"><table>
+      <tr><th></th><th>Off</th><th>On</th><th>Satır mean'i</th></tr>
+      <tr><td>Fast</td><td>38, 40, 42 (40)</td><td>43, 42, 47 (44)</td><td>42</td></tr>
+      <tr><td>Slow</td><td>77, 81, 82 (80)</td><td>60, 58, 62 (60)</td><td>70</td></tr>
+      <tr><td>Sütun mean'i</td><td>60</td><td>52</td><td>grand 56</td></tr>
+    </table></div>
+    <ul>
+      <li>Network'ün main effect'i: $70 - 42 = +28$ ms (fast'ten slow'a).</li>
+      <li>Compression'ın main effect'i: $52 - 60 = -8$ ms (off'tan on'a).</li>
+      <li>Interaction: sıkıştırma fast ağda $44 - 40 = +4$ ms, slow ağda $60 - 80 = -20$ ms. Etki ağa bağlı; çizgiler paralel değil.</li>
+    </ul>
   </div>
   <!-- Kaynak: McClave §10.5 (kitap s.582–584): complete factorial tanımı, Table 10.12, CRD/RBD ataması, Figure 10.25 (şematik; buradaki panel değerleri aynı desenleri gösteren örnek sayılar), r replicate paragrafı (s.585). -->
   <h3>Kendin dene: interaction plot</h3>
@@ -1085,14 +1193,14 @@ C          -3.196   -2.450  -1.704</code></pre>
   <div class="box box--exam" data-exam="mcclave-10.89"><span class="box__label">McClave 10.89 · kitap alıştırması</span>
     <p>"Suppose you conduct a 4 × 3 factorial experiment. a. How many factors are used in this experiment? b. Can you determine the type(s) of factors—qualitative or quantitative—from the information given? Explain. c. Can you determine the number of levels used for each factor? Explain. d. Describe a treatment for the experiment, and determine the number of treatments used. e. What problem is caused by using a single replicate of this experiment? How is the problem solved?"</p>
     <details class="hint"><summary>İpucu 1</summary><div><p>"$4 \times 3$" ifadesindeki her sayı bir factor'ün level sayısıdır.</p></div></details>
-    <details class="hint"><summary>İpucu 2</summary><div><p>(e) Error df $= n - ab$. $r = 1$ ise $n$ kaç olur?</p></div></details>
+    <details class="hint"><summary>İpucu 2</summary><div><p>(e) Error df $= N - ab$. $r = 1$ ise $N$ kaç olur?</p></div></details>
     <details class="reveal"><summary>Çözümü göster</summary><div>
       <ol>
         <li><strong>(a)</strong> İki factor.</li>
         <li><strong>(b)</strong> Hayır. "$4 \times 3$" sadece level sayılarını söyler; level'ların sayısal mı (sıcaklık) yoksa kategorik mi (marka) olduğu belli değil.</li>
         <li><strong>(c)</strong> Evet: bir factor 4, diğeri 3 level'da.</li>
         <li><strong>(d)</strong> Bir treatment, birinci factor'ün bir level'ı ile ikinci factor'ün bir level'ının birleşimidir (ör. A'nın 2. level'ı ve B'nin 3. level'ı). Treatment sayısı $4 \times 3 = 12$.</li>
-        <li><strong>(e)</strong> Tek replicate ile $n = 12 = ab$, error df $= n - ab = 0$: sampling variability (MSE) hesaplanamaz, F-test yapılamaz. Çözüm replication: her treatment'ı birden fazla kez ($r \ge 2$) uygulamak.</li>
+        <li><strong>(e)</strong> Tek replicate ile $N = 12 = ab$, error df $= N - ab = 0$: sampling variability (MSE) hesaplanamaz, F-test yapılamaz. Çözüm replication: her treatment'ı birden fazla kez ($r \ge 2$) uygulamak.</li>
       </ol>
       <p>Kitabın cevabı: a. 2 b. no c. yes; 4 and 3 d. 12 e. df(Error) = 0; replication.</p>
     </div></details>
@@ -1130,25 +1238,25 @@ Total     135  168.335</code></pre>
 </section>
 
 <!-- 10 -->
-<section class="lsec" id="factorial-test" data-min="6">
+<section class="lsec" id="factorial-test" data-min="8">
   <h2>Factorial ANOVA: önce interaction, sonra main effect</h2>
   <div class="quiz" id="q-fac2-1">
     <p class="quiz__q">$3 \times 4$ factorial, her treatment'ta $r = 2$ gözlem. Interaction ve error'ın df'leri nedir?</p>
     <button class="quiz__opt" data-correct>AB: 6, Error: 12<span class="why">Doğru. AB df $= (a - 1)(b - 1) = 2 \cdot 3 = 6$; error df $= ab(r - 1) = 12 \cdot 1 = 12$.</span></button>
     <button class="quiz__opt">AB: 5, Error: 18<span class="why">AB df'ini $(a - 1) + (b - 1)$ diye toplamışsın; interaction df'i çarpımdır.</span></button>
     <button class="quiz__opt">AB: 11, Error: 12<span class="why">11, treatment df'i ($ab - 1$): A + B + AB'nin toplamı. Interaction tek başına 6.</span></button>
-    <button class="quiz__opt">AB: 6, Error: 23<span class="why">23 total df ($n - 1$). Error df $= n - ab = 24 - 12$.</span></button>
+    <button class="quiz__opt">AB: 6, Error: 23<span class="why">23 total df ($N - 1$). Error df $= N - ab = 24 - 12$.</span></button>
   </div>
   <div class="box box--rule">
     <span class="box__label">Kural · iki aşamalı ayrışım (McClave Figure 10.26 ve Table 10.14)</span>
-    <p>1. aşama CRD'nin aynısı: $SS(\text{Total}) = SST + SSE$, df'ler $ab - 1$ ve $n - ab$. 2. aşamada SST üçe bölünür: $SST = SS(A) + SS(B) + SS(AB)$.</p>
+    <p>1. aşama CRD'nin aynısı: $SS(\text{Total}) = SST + SSE$, df'ler $ab - 1$ ve $N - ab$. 2. aşamada SST üçe bölünür: $SST = SS(A) + SS(B) + SS(AB)$.</p>
     <div class="table-wrap"><table>
       <tr><th>Source</th><th>df</th><th>SS</th><th>MS</th><th>F</th></tr>
       <tr><td>A</td><td>$a - 1$</td><td>SS(A)</td><td>MS(A)</td><td>MS(A)/MSE</td></tr>
       <tr><td>B</td><td>$b - 1$</td><td>SS(B)</td><td>MS(B)</td><td>MS(B)/MSE</td></tr>
       <tr><td>AB</td><td>$(a - 1)(b - 1)$</td><td>SS(AB)</td><td>MS(AB)</td><td>MS(AB)/MSE</td></tr>
       <tr><td>Error</td><td>$ab(r - 1)$</td><td>SSE</td><td>MSE</td><td></td></tr>
-      <tr><td>Total</td><td>$n - 1$</td><td>SS(Total)</td><td></td><td></td></tr>
+      <tr><td>Total</td><td>$N - 1$</td><td>SS(Total)</td><td></td><td></td></tr>
     </table></div>
     <p>Mean'lerle yazılınca ($\bar A_i$: A'nın $i$. level'ının mean'i, $br$ gözlem; $\bar B_j$: B'nin $j$. level'ı, $ar$ gözlem; $\bar y_{ij}$: hücre mean'i, $r$ gözlem):</p>
     $$SS(A) = br\sum_i (\bar A_i - \bar y)^2 \qquad SS(B) = ar\sum_j (\bar B_j - \bar y)^2 \qquad SS(AB) = r\sum_i\sum_j (\bar y_{ij} - \bar y)^2 - SS(A) - SS(B)$$
@@ -1158,17 +1266,35 @@ Total     135  168.335</code></pre>
     <span class="box__label">Kural · analiz sırası (McClave'in prosedürü)</span>
     <ol>
       <li>SS(Total)'ı treatment ve error'a ayır.</li>
-      <li>$F = MST/MSE$ ile "$ab$ treatment mean'i eşit" hipotezini test et (df $ab - 1$, $n - ab$). Reddedilmezse: replicate sayısını artırmayı, başka factor eklemeyi ya da response'un iki factor'le ilgisiz olabileceğini düşün. Reddedilirse 3. adıma geç.</li>
+      <li>$F = MST/MSE$ ile "$ab$ treatment mean'i eşit" hipotezini test et (df $ab - 1$, $N - ab$). Reddedilmezse: replicate sayısını artırmayı, başka factor eklemeyi ya da response'un iki factor'le ilgisiz olabileceğini düşün. Reddedilirse 3. adıma geç.</li>
       <li>SST'yi SS(A), SS(B) ve SS(AB)'ye ayır.</li>
-      <li><strong>Interaction testi:</strong> $F = MS(AB)/MSE$, df $(a - 1)(b - 1)$ ve $n - ab$. Reddedilirse: factor'ler interact ediyor, 6a'ya geç. Reddedilmezse 5'e geç.</li>
-      <li><strong>Main effect testleri:</strong> $F = MS(A)/MSE$ (df $a - 1$, $n - ab$) ve $F = MS(B)/MSE$ (df $b - 1$, $n - ab$). Biri ya da ikisi reddedilirse o factor mean response'u etkiliyor, 6b'ye geç. İkisi de reddedilmezse çelişki var: treatment'lar farklı görünüyor ama ne interaction ne main effect bunu destekliyor; daha fazla deney gerekir.</li>
+      <li><strong>Interaction testi:</strong> $F = MS(AB)/MSE$, df $(a - 1)(b - 1)$ ve $N - ab$. Reddedilirse: factor'ler interact ediyor, 6a'ya geç. Reddedilmezse 5'e geç.</li>
+      <li><strong>Main effect testleri:</strong> $F = MS(A)/MSE$ (df $a - 1$, $N - ab$) ve $F = MS(B)/MSE$ (df $b - 1$, $N - ab$). Biri ya da ikisi reddedilirse o factor mean response'u etkiliyor, 6b'ye geç. İkisi de reddedilmezse çelişki var: treatment'lar farklı görünüyor ama ne interaction ne main effect bunu destekliyor; daha fazla deney gerekir.</li>
       <li>Mean'leri karşılaştır: (a) interaction anlamlıysa treatment (hücre) mean'lerini multiple comparisons ile karşılaştır; (b) sadece main effect'ler anlamlıysa anlamlı factor'ün level mean'lerini karşılaştır.</li>
     </ol>
     <p>Condition'lar: her treatment'ta response normal; variance bütün treatment'larda sabit; her treatment için bağımsız random sample. (Bazı analistler 2. adımı atlayıp doğrudan interaction ve main effect testlerine geçer.)</p>
   </div>
   <div class="box box--example">
+    <span class="box__label">Örnek · Week 9, slayt 40–41: ağ × sıkıştırma, ANOVA tablosu</span>
+    <p>Hücre mean'leri 40, 44, 80, 60; grand mean 56; $a = b = 2$, $r = 3$.</p>
+    <ol>
+      <li>$SS(\text{Network}) = 6(42 - 56)^2 + 6(70 - 56)^2 = 2352$. $SS(\text{Compression}) = 6(60 - 56)^2 + 6(52 - 56)^2 = 192$.</li>
+      <li>Interaction: iki main effect "fast, off" için $56 - 14 + 4 = 46$ öngörür; gözlenen 40. Her hücre öngörüden 6 ms uzakta: $SS(\text{Interaction}) = 12 \times 6^2 = 432$.</li>
+      <li>$SSE = 8 + 14 + 14 + 8 = 44$ (hücre içi sapmaların kareleri), df $= 12 - 4 = 8$, $MSE = 5.5$.</li>
+    </ol>
+    <div class="table-wrap"><table>
+      <tr><th>Source</th><th>df</th><th>SS</th><th>MS</th><th>F</th><th>p</th></tr>
+      <tr><td>Network</td><td>1</td><td>2352</td><td>2352</td><td>427.6</td><td>&lt; .001</td></tr>
+      <tr><td>Compression</td><td>1</td><td>192</td><td>192</td><td>34.9</td><td>&lt; .001</td></tr>
+      <tr><td>Interaction</td><td>1</td><td>432</td><td>432</td><td>78.5</td><td>&lt; .001</td></tr>
+      <tr><td>Error</td><td>8</td><td>44</td><td>5.5</td><td></td><td></td></tr>
+      <tr><td>Total</td><td>11</td><td>3020</td><td></td><td></td><td></td></tr>
+    </table></div>
+    <p>Kritik değer $F_{.05}(1, 8) = 5.318$. <strong>Önce interaction satırını oku:</strong> $78.5 &gt; 5.318$, anlamlı. O zaman main effect'i tek başına raporlama: "sıkıştırma 8 ms kazandırır" cümlesi iki ağda da doğru değil. Bir factor'ün etkisini diğerinin her level'ında yaz: slow ağda sıkıştır (−20 ms), fast ağda kapalı bırak (+4 ms).</p>
+  </div>
+  <div class="box box--example">
     <span class="box__label">Örnek · interaction anlamlı (McClave Example 10.10)</span>
-    <p>4 marka × 2 sopa, her treatment'ta Iron Byron'ın 4 vuruşu ($r = 4$, $n = 32$), $\alpha = .10$. Hücre mean'leri:</p>
+    <p>4 marka × 2 sopa, her treatment'ta Iron Byron'ın 4 vuruşu ($r = 4$, $N = 32$), $\alpha = .10$. Hücre mean'leri:</p>
     <div class="table-wrap"><table>
       <tr><th>Club</th><th>A</th><th>B</th><th>C</th><th>D</th></tr>
       <tr><td>Driver</td><td>228.4</td><td>233.7</td><td>243.1</td><td>229.8</td></tr>
@@ -1203,13 +1329,25 @@ Total     135  168.335</code></pre>
         F ve G, E ve H'den uzağa gidiyor; F ile G, E ile H birbirinden ayrılamıyor. Interaction olmadığı için bu sıralama iki sopa için de geçerli.</li>
     </ol>
   </div>
+  <div class="box box--example">
+    <span class="box__label">Örnek · Week 9, slayt 42: blok ve factorial ANOVA Python'da</span>
+    <pre><code>import statsmodels.formula.api as smf
+from statsmodels.stats.anova import anova_lm
+
+block = smf.ols("time ~ C(config) + C(page)", data=pages).fit()
+anova_lm(block)          # config F = 52.0
+
+fact = smf.ols("time ~ C(network) * C(compression)", data=runs).fit()
+anova_lm(fact)           # interaction F = 78.5</code></pre>
+    <p>Tabloda her satır bir ölçüm. <code>C(...)</code> değişkeni kategori sayar. Blok modelinde <code>+</code> var, interaction yok. Formülde <code>a * b</code>, <code>a + b + a:b</code> demektir; <code>a:b</code> interaction satırıdır.</p>
+  </div>
   <!-- Kaynak: McClave §10.5 (kitap s.583–592): Figure 10.26, prosedür kutusu ve dipnot, test kutuları, condition'lar, Example 10.10 (Table 10.13, Figure 10.27–10.29, Table 10.15 etiket hatası), Example 10.11 (Table 10.16, Figure 10.30–10.32) · Appendix C.3 (kitap s.862–863, görüntüden okundu). Python: Table 10.13 SS Club 32093.11, Brand 800.74, AB 765.96, SSE 822.24, F 936.75/7.79/7.45, treatment F 140.35; Tukey q.10(4,24) 3.4233, ω 10.02 (driver: C−A 14.7, C−D 13.4 anlamlı; five-iron: B her markadan, A−D anlamlı). Table 10.16: treatment F 290.12, AB F 1.4249 p 0.260, Brand F 46.21, Club F 1887.94; marka mean'leri 202.44, 218.44, 223.59, 199.20; ω 6.00. F.10(7,24) 1.9826, F.10(3,24) 2.3274, F.10(1,24) 2.9271. -->
   <div class="box box--trap">
     <span class="box__label">Tuzaklar</span>
     <ul>
       <li><strong>Sırayı ters çevirmek:</strong> Önce interaction. Interaction anlamlıysa main effect p-value'larını, değerleri ne olursa olsun, yorumlama.</li>
       <li><strong>Yanlış payda:</strong> Bütün F'lerin paydası MSE. MS(AB)'yi MS(A)'ya ya da MST'ye bölme.</li>
-      <li><strong>df'leri karıştırmak:</strong> Interaction df'i çarpım: $(a - 1)(b - 1)$. Error df'i $ab(r - 1) = n - ab$.</li>
+      <li><strong>df'leri karıştırmak:</strong> Interaction df'i çarpım: $(a - 1)(b - 1)$. Error df'i $ab(r - 1) = N - ab$.</li>
       <li><strong>"Main effect anlamsız = factor etkisiz":</strong> Interaction varsa factor'ün etkisi level'dan level'a yön değiştirip ortalamada sıfıra yakın çıkabilir (McClave 10.99).</li>
     </ul>
   </div>
@@ -1224,7 +1362,7 @@ Total     135  168.335</code></pre>
       <tr><td>Total</td><td></td><td>18.1</td><td></td><td></td></tr>
     </table></div>
     <p>a. Complete the ANOVA table. b. Which sums of squares are combined to find the sum of squares for treatment? Do the data provide sufficient evidence to indicate that the treatment means differ? Use $\alpha = .05$. c. Does the result of the test in part b warrant further testing? Explain. d. What is meant by factor interaction, and what is the practical implication if it exists? e. Test to determine whether these factors interact to affect the response mean. Use $\alpha = .05$, and interpret the result. f. Does the result of the interaction test warrant further testing? Explain."</p>
-    <details class="hint"><summary>İpucu 1</summary><div><p>$a = 3$, $b = 4$, $r = 2$, $n = 24$. df'ler: A 2, B 3, AB 6, Error $ab(r - 1) = 12$, Total 23.</p></div></details>
+    <details class="hint"><summary>İpucu 1</summary><div><p>$a = 3$, $b = 4$, $r = 2$, $N = 24$. df'ler: A 2, B 3, AB 6, Error $ab(r - 1) = 12$, Total 23.</p></div></details>
     <details class="hint"><summary>İpucu 2</summary><div><p>$SSE = 18.1 - 0.8 - 5.3 - 9.6$. Treatment SS = SS(A) + SS(B) + SS(AB), df 11.</p></div></details>
     <details class="reveal"><summary>Çözümü göster</summary><div>
       <ol>
@@ -1249,7 +1387,7 @@ Total     135  168.335</code></pre>
   </div>
   <div class="box box--exam" data-exam="mcclave-10.93"><span class="box__label">McClave 10.93 · kitap alıştırması</span>
     <p>"Suppose a 3 × 3 factorial experiment is conducted with three replications. Assume that SS(Total) = 1,000. For each of the following scenarios, form an ANOVA table, conduct the appropriate tests, and interpret the results: a. The sum of squares of factor A main effect [SS(A)] is 20% of SS(Total), the sum of squares for factor B main effect [SS(B)] is 10% of SS(Total), and the sum of squares of interaction [SS(AB)] is 10% of SS(Total). b. SS(A) is 10%, SS(B) is 10%, and SS(AB) is 50% of SS(Total). c. SS(A) is 40%, SS(B) is 10%, and SS(AB) is 20% of SS(Total). d. SS(A) is 40%, SS(B) is 40%, and SS(AB) is 10% of SS(Total)."</p>
-    <details class="hint"><summary>İpucu 1</summary><div><p>$n = 27$. df: A 2, B 2, AB 4, Error $9 \cdot 2 = 18$. $SSE = 1000 - SS(A) - SS(B) - SS(AB)$.</p></div></details>
+    <details class="hint"><summary>İpucu 1</summary><div><p>$N = 27$. df: A 2, B 2, AB 4, Error $9 \cdot 2 = 18$. $SSE = 1000 - SS(A) - SS(B) - SS(AB)$.</p></div></details>
     <details class="hint"><summary>İpucu 2</summary><div><p>Kritik değerler ($\alpha = .05$): $F(8, 18) = 2.51$, $F(4, 18) = 2.93$, $F(2, 18) = 3.55$. Sırayı unutma: treatment, interaction, sonra (gerekirse) main effect'ler.</p></div></details>
     <details class="reveal"><summary>Çözümü göster</summary><div>
       <div class="table-wrap"><table>
@@ -1334,14 +1472,14 @@ Total     135  168.335</code></pre>
 </section>
 
 <!-- 11 -->
-<section class="lsec" id="final-check" data-min="4">
+<section class="lsec" id="final-check" data-min="7">
   <h2>Son kontrol</h2>
   <p>Kâğıt kalemle çöz, sonra cevaba bak.</p>
   <div class="quiz" id="q-final-1">
-    <p class="quiz__q">CRD, $k = 5$ treatment, toplam $n = 30$. $SST = 40$, $SSE = 75$. F ve kararı ($F_{.05}(4, 25) = 2.76$)?</p>
+    <p class="quiz__q">CRD, $k = 5$ treatment, toplam $N = 30$. $SST = 40$, $SSE = 75$. F ve kararı ($F_{.05}(4, 25) = 2.76$)?</p>
     <button class="quiz__opt" data-correct>$F = 10/3 = 3.33$; reject $H_0$<span class="why">Doğru. $MST = 40/4 = 10$, $MSE = 75/25 = 3$, $F = 3.33 &gt; 2.76$.</span></button>
     <button class="quiz__opt">$F = 40/75 = 0.53$; fail to reject<span class="why">SS'leri df'e bölmeden oranladın. F, mean square'lerin oranıdır.</span></button>
-    <button class="quiz__opt">$F = 8/2.5 = 3.2$; reject<span class="why">df'leri yanlış: MST için $k - 1 = 4$ (5 değil), MSE için $n - k = 25$ (30 değil).</span></button>
+    <button class="quiz__opt">$F = 8/2.5 = 3.2$; reject<span class="why">df'leri yanlış: MST için $k - 1 = 4$ (5 değil), MSE için $N - k = 25$ (30 değil).</span></button>
     <button class="quiz__opt">$F = 3.33$; fail to reject, çünkü F küçük<span class="why">F'i kritik değerle karşılaştır: $3.33 &gt; 2.76$ ⇒ reject.</span></button>
   </div>
   <div class="quiz" id="q-final-2">
@@ -1366,8 +1504,39 @@ Total     135  168.335</code></pre>
     <p class="quiz__q">Üç grup: $n_i = 10$, mean'ler 12, 15, 18, SD'ler 4, 4, 4. MSE kaçtır?</p>
     <button class="quiz__opt" data-correct>16<span class="why">Doğru. $SSE = 9(16) \cdot 3 = 432$, $MSE = 432/27 = 16$. Variance'lar eşit olduğu için MSE ortak variance'a eşit.</span></button>
     <button class="quiz__opt">4<span class="why">Bu ortak SD, yani $s = \sqrt{MSE}$. MSE bir variance; SD'nin karesi.</span></button>
-    <button class="quiz__opt">14.4<span class="why">SSE'yi $n = 30$'a böldün. MSE'nin df'i $n - k = 27$.</span></button>
+    <button class="quiz__opt">14.4<span class="why">SSE'yi $N = 30$'a böldün. MSE'nin df'i $N - k = 27$.</span></button>
     <button class="quiz__opt">48<span class="why">Variance'ları topladın (16 + 16 + 16). MSE, $(n_i - 1)$ ağırlıklı ortalamadır, toplam değil.</span></button>
+  </div>
+  <h3>Slayttaki "Your Turn" soruları (Week 9, slayt 43)</h3>
+  <div class="box box--exam" data-exam="w9-your-turn-1" id="w9-turn-1"><span class="box__label">Week 9, slayt 43 · Your Turn 1</span>
+    <p>"4 compression settings, 6 files each (N = 24): SST = 120, SSE = 200. Complete the ANOVA table. Do the settings differ at α = 0.05?"</p>
+    <details class="hint"><summary>İpucu</summary><div><p>df'ler: $k - 1$, $N - k$, $N - 1$. Her SS'yi kendi df'ine böl.</p></div></details>
+    <details class="reveal"><summary>Çözümü göster</summary><div>
+      <div class="table-wrap"><table>
+        <tr><th>Source</th><th>df</th><th>SS</th><th>MS</th><th>F</th></tr>
+        <tr><td>Treatments</td><td>$4 - 1 = 3$</td><td>120</td><td>40</td><td>4.0</td></tr>
+        <tr><td>Error</td><td>$24 - 4 = 20$</td><td>200</td><td>10</td><td></td></tr>
+        <tr><td>Total</td><td>23</td><td>320</td><td></td><td></td></tr>
+      </table></div>
+      <p>$F_{.05}(3, 20) = 3.098$. $4.0 &gt; 3.098$ ($p = .022$) ⇒ reject $H_0$: en az iki ayarın mean'i farklı. Hangileri olduğu için Tukey gerekir.</p>
+    </div></details>
+  </div>
+  <div class="box box--exam" data-exam="w9-your-turn-2" id="w9-turn-2"><span class="box__label">Week 9, slayt 43 · Your Turn 2</span>
+    <p>"Mean times: 1 thread, 100 and 98 ms; 8 threads, 60 and 30 ms (2 GB and 8 GB). Sketch the interaction plot. What does “8 GB saves 16 ms on average” hide?"</p>
+    <details class="hint"><summary>İpucu</summary><div><p>8 GB'ın kazancını 1 thread'de ve 8 thread'de ayrı ayrı hesapla.</p></div></details>
+    <details class="reveal"><summary>Çözümü göster</summary><div>
+      <ol>
+        <li>x ekseninde thread sayısı (1, 8), iki çizgi. 2 GB: 100'den 60'a. 8 GB: 98'den 30'a. Çizgiler solda neredeyse bitişik, sağda 30 ms açık: paralel değil, interaction görünüyor.</li>
+        <li>8 GB'ın kazancı 1 thread'de $100 - 98 = 2$ ms, 8 thread'de $60 - 30 = 30$ ms. Ortalaması $(2 + 30)/2 = 16$.</li>
+        <li>"Ortalama 16 ms" iki durumda da görülmeyen bir sayı. Doğru rapor: ek bellek 1 thread'de neredeyse işe yaramıyor, 8 thread'de 30 ms kazandırıyor. Interaction'ın anlamlı olup olmadığını söylemek için hücre içi değişkenlik (MSE) de gerekir.</li>
+      </ol>
+    </div></details>
+  </div>
+  <div class="quiz" id="q-w9-turn-3">
+    <p class="quiz__q">"10 phones, each tested at 3 screen brightness levels. Block or not? What is the block?"</p>
+    <button class="quiz__opt" data-correct>Evet, randomized block design; blok telefon, error df $= (3 - 1)(10 - 1) = 18$<span class="why">Doğru. Her telefon üç parlaklığın üçünde de ölçülüyor. Telefondan telefona fark SSB'ye gider, hataya karışmaz.</span></button>
+    <button class="quiz__opt">Evet; blok parlaklık düzeyi<span class="why">Parlaklık etkisini merak ettiğin treatment. Blok, benzer ölçümleri bir araya getiren birimdir: telefon.</span></button>
+    <button class="quiz__opt">Hayır; completely randomized, error df 27<span class="why">CRD için 30 ayrı telefon gerekirdi. Aynı telefonun üç ölçümü bağımsız değil.</span></button>
   </div>
   <!-- Sıradaki konu: Simple linear regression ve correlation (regression'da da ANOVA tablosu ve F-test var). -->
 </section>
@@ -1717,7 +1886,7 @@ document.querySelectorAll("[data-dots]").forEach(el => {
       if (groups.length < 2) errs.push("En az iki treatment gerekir: her treatment'ı ayrı satıra yaz.");
       if (groups.length > 12) errs.push("En fazla 12 treatment.");
       const n = groups.reduce((s, g) => s + g.length, 0);
-      if (groups.length >= 2 && n - groups.length < 1) errs.push("Error df'i $n - k$ en az 1 olmalı: en az bir treatment'ta iki ya da daha fazla gözlem olsun.");
+      if (groups.length >= 2 && n - groups.length < 1) errs.push("Error df'i $N - k$ en az 1 olmalı: en az bir treatment'ta iki ya da daha fazla gözlem olsun.");
     }
     const a = W.num(alIn.value, "$\\alpha$", W.alphaRule);
     if (a.e) errs.push(a.e);
@@ -1743,7 +1912,7 @@ document.querySelectorAll("[data-dots]").forEach(el => {
       { k: 1, caption: `2. adım: $SST = \\sum n_i(\\bar x_i - \\bar x)^2 = ${W.g(r.sst)}$. Mean'ler overall mean'den ne kadar uzaksa SST o kadar büyük.` },
       { k: 2, caption: `3. adım: $SSE = \\sum (n_i - 1)s_i^2 = ${W.g(r.sse)}$. Her grubun kendi mean'i etrafındaki dağılımı; variance kullanılır, SD değil.` },
       { k: 3, caption: `4. adım: kontrol. $SS(\\text{Total}) = \\sum(x - \\bar x)^2 = ${W.g(r.tot)}$ ve $SST + SSE = ${W.g(r.sst + r.sse)}$. Treatment'lar toplamın ${W.f(100 * r.sst / r.tot, 1)}%'ini açıklıyor.` },
-      { k: 4, caption: `5. adım: $MST = ${W.g(r.sst)}/${r.df1} = ${W.g(r.mst)}$ ve $MSE = ${W.g(r.sse)}/${r.df2} = ${W.g(r.mse)}$ (df: $k - 1 = ${r.df1}$, $n - k = ${r.df2}$).` },
+      { k: 4, caption: `5. adım: $MST = ${W.g(r.sst)}/${r.df1} = ${W.g(r.mst)}$ ve $MSE = ${W.g(r.sse)}/${r.df2} = ${W.g(r.mse)}$ (df: $k - 1 = ${r.df1}$, $N - k = ${r.df2}$).` },
       { k: 5, caption: `6. adım: $F = ${W.g(r.mst)}/${W.g(r.mse)} = ${W.f(r.F, 3)}$. $F_{${al}}(${r.df1}, ${r.df2}) = ${W.f(crit, 3)}$, p-value $= ${r.p < 0.0001 ? "&lt; 0.0001" : r.p.toFixed(4)}$ ⇒ ${rej ? "<strong>reject $H_0$</strong>: en az iki treatment mean'i farklı." : "fail to reject $H_0$: mean'lerin farklı olduğuna dair yeterli kanıt yok."}` }
     ];
   }

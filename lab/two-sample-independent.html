@@ -31,11 +31,11 @@
     .w-two-sample-independent-nums b { display: block; font-family: 'JetBrains Mono', monospace; font-size: 1rem; }
   </style>
 <header class="lesson-head">
-          <div class="lesson-head__meta"><span class="chip">W5 · McClave §9.1–9.2</span><span class="chip chip--exam">McClave 9.3–9.29 alıştırmaları</span><span class="src">~57 dk · 11 bölüm</span></div>
+          <div class="lesson-head__meta"><span class="chip">W5 · McClave §9.1–9.2</span><span class="chip chip--exam">McClave 9.3–9.29 alıştırmaları</span><span class="src">~66 dk · 11 bölüm</span></div>
           <h1>İki bağımsız sample: pooled ve Welch t</h1>
           <p class="lead">Şimdiye kadar tek bir population'ın mean'ini verilen bir sayıyla karşılaştırdın. Bu derste iki population'ı birbiriyle karşılaştırıyorsun: iki gruptan birbirinden bağımsız iki sample alıyor, $\mu_1 - \mu_2$ için confidence interval kuruyor ve test yapıyorsun. Sample'lar büyükse z, küçükse pooled t ya da Welch t kullanılır. Hangisini seçeceğini condition'lar belirler.</p>
-          <p class="src">Not: Bu haftanın (Week 5) slaytları ve notebook'u repoda yok; konu McClave &amp; Sincich §9.1–9.2 ve Walpole §9.8, §10.5 üzerinden anlatıldı. Hocanın örnekleri ve gösterimi biraz farklı olabilir. Bu konuda repoda henüz çıkmış soru da yok: sınav kutularındaki sorular McClave'in bölüm içi alıştırmaları (9.1–9.30). Bölüm sonundaki Supplementary Exercises deneme sınavı için ayrıldı, onlara bakma. <a href="https://github.com/AkdenizOS/CSE-321-Statistical-Inference-and-Computation/blob/main/resources/books/mcclave-sincich-statistics-13e.pdf" target="_blank" rel="noopener">McClave 13e (PDF) ↗</a></p>
-          <!-- Kaynak: resources/2026-2027-fall/00-course-info.pdf (W5 satırı "Two-sample inference I: independent means, pooled vs. Welch §9.1–9.2", learning outcome 2–4, "permutation tests") · 04-hypothesis-testing-ii.pdf slayt 29 (Next week: Comparing Two Means) ve slayt 27 (Which One-Sample Test?, görüntüden okundu) · 02-probability-toolkit-and-sampling-distributions.pdf slayt 10 (Var(X − Y), görüntüden okundu) · McClave & Sincich 13e §9.1–9.2 (kitap s.461–480, PDF s.463–482) ve cevap anahtarı · Walpole 9e §9.8 (s.285–291) ve §10.5 (s.342–345). Bütün sayılar python3 -I (scipy 1.17) ile kontrol edildi. Question Bank 2 kullanılmadı. -->
+          <p class="src">Kaynak: <a href="https://github.com/AkdenizOS/CSE-321-Statistical-Inference-and-Computation/blob/main/resources/2026-2027-fall/05-comparing-two-means.pdf" target="_blank" rel="noopener">Week 5 slaytları (PDF) ↗</a> ve <a href="https://github.com/AkdenizOS/CSE-321-Statistical-Inference-and-Computation/blob/main/resources/2026-2027-fall/notebooks/week05_06_two_samples.ipynb" target="_blank" rel="noopener">Week 5–6 notebook'u ↗</a>. Gösterim, kurallar ve baştaki örnekler slaytlardan; McClave §9.1–9.2 ve Walpole §9.8, §10.5 ek açıklama ve alıştırma için kullanıldı. Hocanın bu haftadan final soruları menüde "Finale hazırlık" altında; buradaki sınav kutuları McClave'in bölüm içi alıştırmaları (9.1–9.30) ve slaydın "Your Turn" soruları. McClave'in bölüm sonundaki Supplementary Exercises deneme sınavı için ayrıldı, onlara bakma. <a href="https://github.com/AkdenizOS/CSE-321-Statistical-Inference-and-Computation/blob/main/resources/books/mcclave-sincich-statistics-13e.pdf" target="_blank" rel="noopener">McClave 13e (PDF) ↗</a></p>
+          <!-- Kaynak: resources/2026-2027-fall/05-comparing-two-means.pdf (42 sayfa, hepsi) · notebooks/week05_06_two_samples.ipynb · 00-course-info.pdf (W5 satırı "Two-sample inference I: independent means, pooled vs. Welch §9.1–9.2", learning outcome 2–4, "permutation tests") · 04-hypothesis-testing-ii.pdf slayt 29 (Next week: Comparing Two Means) ve slayt 27 (Which One-Sample Test?, görüntüden okundu) · 02-probability-toolkit-and-sampling-distributions.pdf slayt 10 (Var(X − Y), görüntüden okundu) · McClave & Sincich 13e §9.1–9.2 (kitap s.461–480, PDF s.463–482) ve cevap anahtarı · Walpole 9e §9.8 (s.285–291) ve §10.5 (s.342–345). Bütün sayılar python3 -I (scipy 1.17) ile kontrol edildi. Question Bank 2 kullanılmadı. -->
         </header>
 
 <article class="lesson">
@@ -68,6 +68,7 @@
   <div class="box box--rule">
     <span class="box__label">Kural · independent sampling</span>
     <p>İki sample <strong>independent</strong>'tır: birinci sample'a kimin girdiği, ikinci sample'a kimin girdiği hakkında hiçbir şey söylemez. Örnek: 100 obez kişi düşük yağlı diyete, başka 100 kişi normal diyete konuyor (McClave Example 9.1). Aynı kişiler iki kez ölçülürse ya da benzer kişiler çift çift eşlenirse sample'lar bağımlıdır. Bu <strong>paired design</strong>'dır ve sonraki derste paired t ile analiz edilir.</p>
+    <p>Karar vermek için şunu sor (Week 5, slayt 6): 1. gruptaki her değer, 2. gruptaki <em>belirli bir</em> değerle eşleştirilebilir mi? Evet ise paired, hayır ise independent.</p>
   </div>
   <!-- Kaynak: McClave §9.1 (kitap s.462–463, PDF s.464–465), "Determining the Target Parameter" kutusu; §9.2 Example 9.1; §9.3 girişi (paired örneğinde independent t'nin yanlış kullanımı). -->
   <div class="box box--trap">
@@ -103,7 +104,7 @@
 </section>
 
 <!-- 2 -->
-<section class="lsec" id="se-diff" data-min="5">
+<section class="lsec" id="se-diff" data-min="6">
   <h2>$\bar x_1 - \bar x_2$'nin sampling distribution'ı</h2>
   <div class="quiz" id="q-se-1">
     <p class="quiz__q">Independent iki sample: $\sigma_1 = 6$, $n_1 = 36$ ve $\sigma_2 = 8$, $n_2 = 64$. $\bar x_1 - \bar x_2$'nin standard error'ı kaçtır?</p>
@@ -127,6 +128,16 @@
       <li>Sample'lar büyükse Central Limit Theorem ile yaklaşık normal'dir. İki population normal ise her $n$'de tam normal'dir.</li>
     </ol>
     <p>$\sigma_1^2$ ve $\sigma_2^2$ bilinmiyorsa (neredeyse her zaman) yerlerine $s_1^2$ ve $s_2^2$ konur: $\hat\sigma_{(\bar x_1 - \bar x_2)} \approx \sqrt{s_1^2/n_1 + s_2^2/n_2}$. Sample'lar büyükse bu iyi bir tahmindir.</p>
+  </div>
+  <div class="box box--example">
+    <span class="box__label">Örnek · Week 5, slayt 7–10: iki build'in response time'ı</span>
+    <p>Eski build: 120 istek, $\bar x_1 = 62.4$ ms, $s_1 = 10.9$. Yeni build: 100 istek, $\bar x_2 = 59.0$ ms, $s_2 = 12.5$. Fark $62.4 - 59.0 = 3.4$ ms. Bu farkın standard error'ı?</p>
+    <ol>
+      <li>Her mean'in variance'ı: $\dfrac{10.9^2}{120} = 0.990$ ve $\dfrac{12.5^2}{100} = 1.563$.</li>
+      <li>Variance'ları topla: $0.990 + 1.563 = 2.553$.</li>
+      <li>Karekök al: $SE = \sqrt{2.553} = 1.60$ ms.</li>
+    </ol>
+    <p>İki SE ayrı ayrı $0.995$ ve $1.25$. Bunları toplarsan $2.25$ çıkar, bu yanlış. Slaydın cümlesi: <em>"Variances add, standard errors do not."</em></p>
   </div>
   <div class="box box--example">
     <span class="box__label">Örnek · McClave diyet verisi (Example 9.1)</span>
@@ -163,7 +174,7 @@
 </section>
 
 <!-- 3 -->
-<section class="lsec" id="large-z" data-min="6">
+<section class="lsec" id="large-z" data-min="7">
   <h2>Large sample: z ile CI ve test</h2>
   <div class="quiz" id="q-z-1">
     <p class="quiz__q">Diyetisyen düşük yağlı diyetin ($\mu_1$) normal diyetten ($\mu_2$) daha fazla kilo verdirdiğini göstermek istiyor. Hipotezler hangisi?</p>
@@ -189,6 +200,16 @@
     </table></div>
     <p>$D_0$, $H_0$'ın farka verdiği değer. "Eşit mi?" sorusunda $D_0 = 0$. "1. malzeme 2.'yi 2 birimden fazla aşıyor mu?" gibi sorularda $D_0 = 2$ (Walpole Example 10.6).</p>
     <p><strong>Conditions:</strong> (1) iki sample, iki population'dan independent ve random seçilmiş; (2) $n_1 \ge 30$ ve $n_2 \ge 30$. İkinci condition CLT'yi çalıştırır ve $s_1, s_2$'yi $\sigma_1, \sigma_2$ için güvenilir yapar. Population'ların şekli önemli değil.</p>
+  </div>
+  <div class="box box--example">
+    <span class="box__label">Örnek · Week 5, slayt 13–15: yeni build daha mı hızlı?</span>
+    <p>Aynı veri: $\bar x_1 - \bar x_2 = 3.4$ ms, $SE = 1.60$. $\alpha = 0.05$.</p>
+    <ol>
+      <li><strong>Hipotezler:</strong> $\mu_1$ = eski, $\mu_2$ = yeni build'in ortalama response time'ı. $H_0: \mu_1 - \mu_2 = 0$, $H_a: \mu_1 - \mu_2 &gt; 0$ (eskisi daha yavaş).</li>
+      <li><strong>Test statistic:</strong> $n_1 = 120$, $n_2 = 100$, ikisi de $\ge 30$; istekler independent ⇒ z. $z = \dfrac{3.4 - 0}{1.60} = 2.13$.</li>
+      <li><strong>p-value:</strong> $P(Z &gt; 2.13) = 1 - 0.9834 = 0.017$. Rejection region ile: $2.13 &gt; 1.645$.</li>
+      <li><strong>Sonuç:</strong> $0.017 \le 0.05$, reject $H_0$. Yeni build'in ortalama response time'ının daha kısa olduğuna dair yeterli kanıt var.</li>
+    </ol>
   </div>
   <div class="box box--example">
     <span class="box__label">Örnek · diyet verisi, CI ve dört adımda test (McClave Example 9.1–9.3)</span>
@@ -257,7 +278,7 @@
 </section>
 
 <!-- 4 -->
-<section class="lsec" id="ci-link" data-min="4">
+<section class="lsec" id="ci-link" data-min="5">
   <h2>CI ile test aynı kararı verir mi?</h2>
   <div class="quiz" id="q-link-1">
     <p class="quiz__q">$\mu_1 - \mu_2$ için 95% CI $(2.1,\ 7.4)$. Aynı veriyle $\alpha = 0.05$'te two-tailed test yapılsa ne olur?</p>
@@ -273,6 +294,11 @@
       <li>One-tailed bir test ile (two-tailed) CI her zaman aynı kararı vermeyebilir (McClave Example 9.2, Look Back).</li>
       <li>CI daha çok bilgi verir: farkın var olup olmadığını <em>ve</em> ne kadar olduğunu.</li>
     </ul>
+  </div>
+  <div class="box box--example">
+    <span class="box__label">Örnek · Week 5, slayt 34–35: kazanç kaç ms?</span>
+    $$3.4 \pm 1.96 \times 1.60 = 3.4 \pm 3.13 \ \Rightarrow\ (0.27,\ 6.53)\ \text{ms}$$
+    <p>95% güvenle yeni build ortalamada 0.27 ile 6.53 ms arasında daha hızlı. 0 dışarıda: two-tailed test $\alpha = 0.05$'te reddeder. Ama interval geniş; gerçek kazanç yarım ms'den az da olabilir, 6 ms'den fazla da. Sample'lar küçükse 1.96 yerine Welch'in $\nu$ df'li $t_{\alpha/2}$ değeri kullanılır.</p>
   </div>
   <div class="box box--example">
     <span class="box__label">Örnek · McClave reading verisi (Example 9.4)</span>
@@ -333,7 +359,7 @@
 </section>
 
 <!-- 5 -->
-<section class="lsec" id="pooled" data-min="6">
+<section class="lsec" id="pooled" data-min="7">
   <h2>Small sample, eşit variance: pooled t</h2>
   <div class="quiz" id="q-pool-1">
     <p class="quiz__q">$n_1 = 6$, $s_1 = 2$ ve $n_2 = 16$, $s_2 = 4$. Population variance'ları eşit kabul ediliyor. Pooled variance $s_p^2$ kaçtır?</p>
@@ -356,6 +382,16 @@
     <p><strong>Conditions:</strong> (1) sample'lar independent ve random; (2) iki population yaklaşık normal; (3) $\sigma_1^2 = \sigma_2^2$.</p>
   </div>
   <div class="box box--example">
+    <span class="box__label">Örnek · Week 5, slayt 19–22: cache A ve cache B</span>
+    <p>Cache A: $n_1 = 10$ çalıştırma, $\bar x_1 = 124$, $s_1 = 9$. Cache B: $n_2 = 12$, $\bar x_2 = 115$, $s_2 = 10$. Ortalamalar farklı mı? $\alpha = 0.05$.</p>
+    <ol>
+      <li><strong>Hipotezler:</strong> $H_0: \mu_1 - \mu_2 = 0$, $H_a: \mu_1 - \mu_2 \ne 0$.</li>
+      <li><strong>Pooled variance:</strong> $s_p^2 = \dfrac{9(9^2) + 11(10^2)}{20} = \dfrac{729 + 1100}{20} = 91.45$, $s_p = 9.56$. $s_p$ iki $s$'nin (9 ve 10) arasında kalmalı; kalmıyorsa hesapta hata var.</li>
+      <li><strong>Test statistic:</strong> $SE = 9.56\sqrt{\dfrac{1}{10} + \dfrac{1}{12}} = 9.56 \times 0.428 = 4.09$, $t = \dfrac{124 - 115}{4.09} = 2.20$, df $= 20$.</li>
+      <li><strong>Karar:</strong> $|t| = 2.20 &gt; t_{.025,20} = 2.086$ ($p = 0.040$) ⇒ reject $H_0$. İki cache'in ortalaması farklı; A'nınki daha yüksek.</li>
+    </ol>
+  </div>
+  <div class="box box--example">
     <span class="box__label">Örnek · McClave Example 9.4: iki okuma yöntemi</span>
     <p>22 "slow learner": 10'u yeni yöntemle, 12'si standart yöntemle altı ay öğreniyor. Sonra okuma testi.</p>
     <div class="table-wrap"><table>
@@ -365,7 +401,7 @@
     <p>$\bar x_1 = 76.4$, $s_1 = 5.8348$; $\bar x_2 = 72.333$, $s_2 = 6.3437$.</p>
     $$s_p^2 = \frac{9(5.8348)^2 + 11(6.3437)^2}{20} = 37.45, \qquad SE = \sqrt{37.45\left(\tfrac{1}{10} + \tfrac{1}{12}\right)} = 2.62$$
     <p>df $= 20$, $t_{.025} = 2.086$. 95% CI: $4.07 \pm 2.086 \times 2.62 = 4.07 \pm 5.47$, yani $(-1.40,\ 9.53)$. Kitap $(-1.4,\ 9.54)$ yazıyor; fark yuvarlamadan. 0 içeride: anlamlı fark gösterilemedi.</p>
-    <p><strong>Condition kontrolü (kitabın (c) şıkkı):</strong> (1) çocuklar random ve independent seçilmiş, problem bunu söylüyor. (2) Her grubun normal probability plot'u yaklaşık düz bir çizgi: normal varsayımı makul. (3) Yan yana box plot'larda iki kutunun yayılımı benzer: eşit variance makul. Eşit variance'ı test etmenin bir yolu $H_0: \sigma_1^2 = \sigma_2^2$ testidir (§9.6, sonraki ders).</p>
+    <p><strong>Condition kontrolü (kitabın (c) şıkkı):</strong> (1) çocuklar random ve independent seçilmiş, problem bunu söylüyor. (2) Her grubun normal probability plot'u yaklaşık düz bir çizgi: normal varsayımı makul. (3) Yan yana box plot'larda iki kutunun yayılımı benzer: eşit variance makul. Kitap eşit variance için ayrıca §9.6'daki F testini (sonraki ders) gösteriyor; bu derste ön test yapılmaz, $s$'ler karşılaştırılır (Bölüm 6).</p>
   </div>
   <div class="box box--example">
     <span class="box__label">Örnek · Walpole Example 10.6: $D_0 \ne 0$ ile pooled test</span>
@@ -429,7 +465,7 @@
 </section>
 
 <!-- 6 -->
-<section class="lsec" id="conditions" data-min="6">
+<section class="lsec" id="conditions" data-min="7">
   <h2>Condition'ları kontrol etmek</h2>
   <div class="quiz" id="q-cond-1">
     <p class="quiz__q">$n_1 = n_2 = 12$, iki population normal ama $\sigma_1^2 \ne \sigma_2^2$. McClave pooled t için ne söylüyor?</p>
@@ -443,10 +479,11 @@
       <tr><th>Condition</th><th>Nasıl bakılır</th></tr>
       <tr><td>Independent random samples</td><td>Verinin nasıl toplandığından: iki grup ayrı mı seçilmiş, aynı birimler iki kez mi ölçülmüş?</td></tr>
       <tr><td>İki population yaklaşık normal</td><td>Her sample için normal probability plot (Q-Q plot): noktalar yaklaşık düz bir çizgide mi?</td></tr>
-      <tr><td>$\sigma_1^2 = \sigma_2^2$</td><td>Yan yana box plot'lar: yayılımlar benzer mi? $s_1$ ile $s_2$'yi karşılaştır. Resmi yol: $H_0: \sigma_1^2 = \sigma_2^2$ için F test (§9.6).</td></tr>
+      <tr><td>$\sigma_1^2 = \sigma_2^2$</td><td>Yan yana box plot'lar: yayılımlar benzer mi? $s_1$ ile $s_2$'yi karşılaştır: büyük $s$ / küçük $s$ oranı <strong>2'nin üstündeyse</strong> uyarı say, Welch kullan.</td></tr>
     </table></div>
+    <p><strong>Eşit variance'ı test edip sonra seçme.</strong> Week 5, slayt 31: <em>"In practice, use Welch by default. Testing the variances first and then choosing adds errors of its own."</em> McClave §9.6'da bu iş için F test veriyor; hocanın kuralı ön test yapmadan Welch.</p>
     <p><strong>Ne kadar sağlam?</strong> Two-sample t, population'lar sadece yaklaşık normal olduğunda da işe yarar. Sample size'lar eşitse equal variance varsayımı gevşetilebilir. $\sigma_1^2 \ne \sigma_2^2$ <em>ve</em> $n_1 \ne n_2$ ise df düzeltilmelidir: Welch t (sonraki bölüm).</p>
-    <p><strong>Condition'lar açıkça tutmuyorsa:</strong> daha büyük sample al, ya da varsayımı daha az olan bir yöntemi kullan. McClave'in cevabı: "use the Wilcoxon rank sum test for independent samples" (nonparametric dersi). Dersin learning outcome 3'ü de bunu söylüyor: varsayım tutmayınca "switch to a suitable alternative such as Welch, bootstrap or a nonparametric test".</p>
+    <p><strong>Condition'lar açıkça tutmuyorsa:</strong> daha büyük sample al, ya da varsayımı daha az olan bir yöntemi kullan. Slaytların cevabı permutation test (Bölüm 9 ve sonraki ders). McClave'inki: "use the Wilcoxon rank sum test for independent samples" (nonparametric dersi). Dersin learning outcome 3'ü de bunu söylüyor: varsayım tutmayınca "switch to a suitable alternative such as Welch, bootstrap or a nonparametric test".</p>
   </div>
   <!-- Kaynak: McClave §9.2 Example 9.4 (c) ve sonrasındaki paragraf (kitap s.471–473), "What Should You Do If the Assumptions Are Not Satisfied?" kutusu · Walpole §9.8 "Equal Sample Sizes" (s.289) · 00-course-info.pdf Learning Outcomes 3. -->
   <h3>Kendin dene: equal variance bozulunca pooled t ne yapar?</h3>
@@ -471,6 +508,18 @@
   <div class="box box--rule">
     <span class="box__label">Neden böyle? · $s_p^2$ büyük sample'a yaslanır</span>
     <p>$s_p^2$, büyük sample'ın variance'ına yakın düşer. Küçük sample'ın variance'ı büyükse $s_p^2$ onu hafife alır. SE olması gerekenden küçük çıkar, $|t|$ şişer ve test $H_0$ doğruyken bile sık reddeder: Type I error oranı $\alpha$'nın çok üstüne çıkar (simulation'da %5 yerine yaklaşık %30). Tersinde (büyük sample'ın variance'ı büyük) SE fazla büyük çıkar: test neredeyse hiç reddetmez, gerçek bir farkı da kaçırır (power düşer). Welch t her iki durumda da %5 civarında kalır, çünkü her grubun variance'ını kendi $n$'ine böler.</p>
+  </div>
+  <div class="box box--example">
+    <span class="box__label">Örnek · Week 5, slayt 30: 20,000 simülasyonda yanlış alarm oranı</span>
+    <p>İki mean eşit, $\alpha = 0.05$. Doğru çalışan bir test her satırda 0.05 civarı vermeli.</p>
+    <div class="table-wrap"><table>
+      <tr><th>Durum</th><th>$n$'ler</th><th>Pooled</th><th>Welch</th></tr>
+      <tr><td>SD'ler eşit</td><td>10 ve 10</td><td>.050</td><td>.048</td></tr>
+      <tr><td>SD'ler 1 ve 3</td><td>10 ve 10</td><td>.061</td><td>.054</td></tr>
+      <tr><td>Büyük SD küçük grupta</td><td>25 ve 8</td><td><strong>.216</strong></td><td>.052</td></tr>
+      <tr><td>Büyük SD büyük grupta</td><td>25 ve 8</td><td><strong>.003</strong></td><td>.050</td></tr>
+    </table></div>
+    <p>Welch her yerde %5'te kalıyor. Bunun bedeli çok küçük: variance'lar eşitken power 0.557 yerine 0.552 (grup başına 10, fark 1 SD).</p>
   </div>
   <div class="box box--trap">
     <span class="box__label">Tuzaklar</span>
@@ -521,7 +570,7 @@
 </section>
 
 <!-- 7 -->
-<section class="lsec" id="welch" data-min="6">
+<section class="lsec" id="welch" data-min="7">
   <h2>Variance'lar farklıysa: Welch t</h2>
   <div class="quiz" id="q-welch-1">
     <p class="quiz__q">$n_1 = 15$, $n_2 = 12$. Welch t'nin Satterthwaite df'i $\nu$ hangi aralıkta olmak zorunda?</p>
@@ -541,6 +590,20 @@
       <li>Statistic, large-sample z'nin formülüyle aynı. Farkı reference distribution: z yerine $\nu$ df'li t.</li>
     </ul>
     <p><strong>Conditions:</strong> sample'lar independent ve random, iki population yaklaşık normal. Eşit variance gerekmez.</p>
+  </div>
+  <div class="box box--example">
+    <span class="box__label">Örnek · Week 5, slayt 26–29: pooled ve Welch ters karar veriyor</span>
+    <p>Routine A: $n_1 = 25$, $\bar x_1 = 30$ ms, $s_1 = 4$. Routine B: $n_2 = 8$, $\bar x_2 = 21$ ms, $s_2 = 15$. $s$'lerin oranı $15/4 = 3.75$ ve büyük yayılım küçük grupta. $H_a: \mu_1 - \mu_2 \ne 0$, $\alpha = 0.05$.</p>
+    <div class="table-wrap"><table>
+      <tr><th></th><th>Pooled t</th><th>Welch t</th></tr>
+      <tr><td>SE</td><td>$s_p^2 = \dfrac{24(16) + 7(225)}{31} = 63.2$; $\sqrt{63.2\left(\tfrac{1}{25} + \tfrac{1}{8}\right)} = 3.23$</td><td>$\sqrt{\dfrac{16}{25} + \dfrac{225}{8}} = \sqrt{0.64 + 28.1} = 5.36$</td></tr>
+      <tr><td>$t$</td><td>$9/3.23 = 2.79$</td><td>$9/5.36 = 1.68$</td></tr>
+      <tr><td>df</td><td>31</td><td>$\nu = \dfrac{(0.64 + 28.125)^2}{0.64^2/24 + 28.125^2/7} = 7.3$</td></tr>
+      <tr><td>p-value</td><td>0.009</td><td>0.135</td></tr>
+      <tr><td>Karar</td><td>Reject $H_0$</td><td>Fail to reject $H_0$</td></tr>
+    </table></div>
+    <p>Welch'e güven. Pooled, A'nın 25 gözlemi yüzünden $s_p = 7.95$ buluyor ve B'nin 15'lik yayılımını hafife alıyor. Farkın belirsizliği neredeyse tamamen B'den geliyor (28.1'e karşı 0.64); bu yüzden $\nu$ de B'nin df'ine, 7'ye yakın.</p>
+    <p><strong>Yayılımlar benzerse iki test anlaşır</strong> (slayt 25). Cache verisi: $SE = \sqrt{8.10 + 8.33} = 4.05$, $t = 2.22$, $\nu = 19.9$, $p = 0.038$. Pooled $t = 2.20$, $p = 0.040$ vermişti.</p>
   </div>
   <div class="box box--example">
     <span class="box__label">Örnek · Walpole Example 9.12: James River'da orthophosphorus</span>
@@ -642,22 +705,22 @@
     <button class="quiz__opt">Welch t her zaman daha büyük<span class="why">Hangi SE'nin büyük olduğu $n$'lere ve variance'lara bağlı; eşit $n$'de fark yok.</span></button>
   </div>
   <div class="box box--rule">
-    <span class="box__label">Kural · iki independent mean için test seçici</span>
+    <span class="box__label">Kural · iki independent mean için test seçici (Week 5, slayt 38)</span>
     <div class="table-wrap"><table>
       <tr><th>Durum</th><th>Yöntem</th><th>Reference</th><th>Condition</th></tr>
       <tr><td>$n_1 \ge 30$ ve $n_2 \ge 30$</td><td>Large-sample z, $s$'ler $\sigma$ yerine</td><td>Normal</td><td>Independent random samples</td></tr>
-      <tr><td>Küçük sample, $\sigma_1^2 \approx \sigma_2^2$</td><td>Pooled t</td><td>t, $n_1 + n_2 - 2$ df</td><td>İki population yaklaşık normal, eşit variance</td></tr>
-      <tr><td>Küçük sample, variance'lar farklı</td><td>Welch t</td><td>t, Satterthwaite $\nu$ (aşağı yuvarla)</td><td>İki population yaklaşık normal</td></tr>
-      <tr><td>Küçük sample, açıkça normal değil</td><td>Wilcoxon rank sum ya da permutation test</td><td>—</td><td>Nonparametric dersi, Bölüm 9</td></tr>
+      <tr><td>Küçük sample, yaklaşık normal</td><td><strong>Welch t (varsayılan)</strong></td><td>t, formülden $\nu$ (tabloda aşağı yuvarla)</td><td>Independent, iki population yaklaşık normal</td></tr>
+      <tr><td>Aynısı, variance'lar açıkça eşit</td><td>Pooled t de olur</td><td>t, $n_1 + n_2 - 2$ df</td><td>Ek olarak $\sigma_1^2 = \sigma_2^2$</td></tr>
+      <tr><td>Küçük sample, açıkça normal değil</td><td>Permutation test (ya da Wilcoxon rank sum)</td><td>Karıştırılmış etiketler</td><td>Bölüm 9, sonraki ders ve nonparametric dersi</td></tr>
       <tr><td>Aynı birimler iki kez / eşlenmiş çiftler</td><td>Paired t</td><td>t, $n - 1$ df</td><td>Sonraki ders</td></tr>
     </table></div>
     <ul>
       <li>$n_1 = n_2$ ise pooled ve Welch'in statistic'i aynıdır; sadece df farklıdır. McClave bu durumda df $= n_1 + n_2 - 2$ kullanmaya izin veriyor.</li>
-      <li>Variance'lar eşitken Welch neredeyse hiçbir şey kaybetmez (Bölüm 6'daki simulation: eşit $n$, eşit $\sigma$'da ikisi de %5). Variance'lar farklıyken pooled çok şey kaybedebilir. Bu yüzden birçok istatistikçi Welch'i varsayılan seçim olarak önerir.</li>
-      <li>SciPy'da durum tersine: <code>scipy.stats.ttest_ind(a, b)</code>'nin varsayılanı <code>equal_var=True</code>, yani <strong>pooled</strong> t. Welch için <code>equal_var=False</code> yazmalısın.</li>
+      <li>Variance'lar eşitken Welch neredeyse hiçbir şey kaybetmez (Bölüm 6'daki simulation: eşit $n$, eşit $\sigma$'da ikisi de %5). Variance'lar farklıyken pooled çok şey kaybedebilir. Slaydın kuralı: <em>"Default to Welch: it costs almost nothing when the variances are equal and protects you when they are not."</em></li>
+      <li>SciPy'da durum tersine: <code>scipy.stats.ttest_ind(a, b)</code>'nin varsayılanı <code>equal_var=True</code>, yani <strong>pooled</strong> t. Welch için <code>equal_var=False</code> yazmalısın. R'ın <code>t.test</code>'i ise varsayılan olarak Welch yapar.</li>
     </ul>
   </div>
-  <!-- Kaynak: McClave §9.2 (kitap s.465–473) · 04-hypothesis-testing-ii.pdf slayt 27 (Which One-Sample Test?, görüntüden) tablosunun iki sample'a genişletilmesi · SciPy 1.17 ttest_ind imzası (equal_var=True varsayılan) cse321 venv'de kontrol edildi · simulation değerleri python ile (40.000 tekrar): eşit n, eşit σ ⇒ pooled 0.052, Welch 0.050. -->
+  <!-- Kaynak: McClave §9.2 (kitap s.465–473) · 04-hypothesis-testing-ii.pdf slayt 27 (Which One-Sample Test?, görüntüden) ve 05-comparing-two-means.pdf slayt 38 (Which Two-Sample Test?) · SciPy 1.17 ttest_ind imzası (equal_var=True varsayılan) cse321 venv'de kontrol edildi · simulation değerleri python ile (40.000 tekrar): eşit n, eşit σ ⇒ pooled 0.052, Welch 0.050. -->
   <div class="box box--trap">
     <span class="box__label">Tuzaklar</span>
     <ul>
@@ -753,7 +816,7 @@
   </div>
   <div class="w-two-sample-independent-err" id="wc-err" aria-live="polite"></div>
   <div id="wc-stepper"></div>
-  <p class="src">Not: Notebook'lar notlandırılan ödevdir (dönem notunun %20'si). Week 5 notebook'u repoda yok. İçinde bir permutation test görevi olursa kodunu kendin yaz; bu sayfa yöntemi ve fikri veriyor, kodu vermiyor.</p>
+  <p class="src">Not: Notebook'lar notlandırılan ödevdir (dönem notunun %20'si). <a href="https://github.com/AkdenizOS/CSE-321-Statistical-Inference-and-Computation/blob/main/resources/2026-2027-fall/notebooks/week05_06_two_samples.ipynb" target="_blank" rel="noopener">Week 5–6 notebook'u ↗</a> permutation test'i kodlamanı istiyor (Task 3): kodunu kendin yaz; bu sayfa yöntemi ve fikri veriyor, kodu vermiyor. Slaytlar bu testi Week 6'da anlatıyor (slayt 35–39); o sayısal örnekler sonraki derste.</p>
   <div class="box box--trap">
     <span class="box__label">Tuzaklar</span>
     <ul>
@@ -772,7 +835,7 @@
 </section>
 
 <!-- 10 -->
-<section class="lsec" id="conclusion" data-min="6">
+<section class="lsec" id="conclusion" data-min="7">
   <h2>Sonucu yazmak ve çıktıyı okumak</h2>
   <div class="quiz" id="q-conc-1">
     <p class="quiz__q">$H_a: \mu_1 - \mu_2 &lt; 0$. SciPy varsayılan ayarla <code>statistic=-1.87, pvalue=0.068, df=40.0</code> verdi. $\alpha = 0.05$'te karar?</p>
@@ -790,6 +853,16 @@
       <li><strong>Sonuç (context'te):</strong> İngilizce kalıp: <em>"At α = 0.05 there is sufficient evidence that the mean [ölçüm] for [grup 1] is greater than that for [grup 2] (t = …, df = …, p = …)."</em> Reddedilmezse: <em>"…there is not sufficient evidence that the means differ."</em> Mümkünse farkın büyüklüğü için CI'ı ekle.</li>
     </ol>
   </div>
+  <div class="box box--rule">
+    <span class="box__label">Kural · effect size: Cohen's d (Week 5, slayt 36–37)</span>
+    $$d = \frac{\bar x_1 - \bar x_2}{s_p}$$
+    <p>Farkı tek tek gözlemlerin yayılımıyla ölçer. Kaba rehber: 0.2 küçük, 0.5 orta, 0.8 büyük. $d$'nin paydasında SE değil $s_p$ var: $n$ büyüdükçe p-value küçülür, $d$ aynı kalır. Raporda p'nin yanına CI'ı ve $d$'yi de yaz.</p>
+  </div>
+  <div class="box box--example">
+    <span class="box__label">Örnek · Week 5, slayt 37: 3.4 ms büyük bir fark mı?</span>
+    $$s_p = \sqrt{\frac{119(10.9^2) + 99(12.5^2)}{218}} = 11.65, \qquad d = \frac{3.4}{11.65} = 0.29$$
+    <p>Fark anlamlı ($p = 0.017$) ama etki küçük ile orta arasında: yeni build, isteklerin kendi yayılımının ancak %29'u kadar daha hızlı.</p>
+  </div>
   <div class="box box--example">
     <span class="box__label">Örnek · SciPy çıktısını okumak (McClave 9.4 okuma verisi)</span>
 <pre><code>stats.ttest_ind(new, standard)
@@ -802,6 +875,7 @@ TtestResult(statistic=1.5643, pvalue=0.1336, df=19.769)</code></pre>
       <li>İkincisi <strong>Welch</strong>: df kesirli (Satterthwaite). SciPy yuvarlamaz.</li>
       <li><code>pvalue</code> varsayılan olarak <strong>two-sided</strong>. One-tailed test için ya <code>alternative='greater'</code> / <code>'less'</code> ver ya da t'nin işareti $H_a$'nın yönündeyse p'yi ikiye böl.</li>
       <li>Fark ilk argümandan ikinciyi çıkarır: <code>ttest_ind(new, standard)</code>, $\bar x_{new} - \bar x_{standard}$.</li>
+      <li>Elinde ham veri değil özet varsa: <code>stats.ttest_ind_from_stats(30, 4, 25, 21, 15, 8, equal_var=False)</code>. Sıra mean, $s$, $n$; bu çağrı Bölüm 7'deki routine örneğinin Welch testi ($t = 1.68$, $p = 0.135$).</li>
       <li>Sonuç: $p = 0.136 &gt; 0.05$, fail to reject. Bölüm 4'teki CI'ın 0'ı içermesiyle tutarlı.</li>
     </ul>
   </div>
@@ -917,7 +991,7 @@ TtestResult(statistic=-2.8068, pvalue=0.0031, df=82.431)</code></pre>
 </section>
 
 <!-- 11 -->
-<section class="lsec" id="final-check" data-min="4">
+<section class="lsec" id="final-check" data-min="6">
   <h2>Son kontrol</h2>
   <p>Kâğıt kalemle çöz, sonra cevaba bak.</p>
   <div class="quiz" id="q-final-1">
@@ -951,6 +1025,32 @@ TtestResult(statistic=-2.8068, pvalue=0.0031, df=82.431)</code></pre>
     <button class="quiz__opt" data-correct>Daha çok degrees of freedom'u (büyük $n$'i) olan sample'ın variance'ına<span class="why">Doğru. Ağırlıklar $n_1 - 1$ ve $n_2 - 1$. Bu yüzden küçük sample'ın büyük variance'ı pooled'da kaybolur.</span></button>
     <button class="quiz__opt">Büyük olan variance'a<span class="why">Ağırlık variance'ın büyüklüğüne değil, df'e göre verilir.</span></button>
     <button class="quiz__opt">Her zaman tam ortaya<span class="why">Sadece $n_1 = n_2$ iken. Aksi halde büyük sample ağır basar.</span></button>
+  </div>
+  <h3>Slayttaki "Your Turn" soruları (Week 5, slayt 39)</h3>
+  <div class="quiz" id="q-w5-turn-1">
+    <p class="quiz__q">"Response times of two data centres: 200 and 150 requests. Which test, and which standard error?"</p>
+    <button class="quiz__opt" data-correct>Large-sample z, $SE = \sqrt{s_1^2/200 + s_2^2/150}$<span class="why">Doğru. İki ayrı sunucu grubu, yani independent; iki $n$ de 30'un üstünde. Variance'lar kendi $n$'ine bölünüp toplanır.</span></button>
+    <button class="quiz__opt">Paired t, $SE = s_d/\sqrt{150}$<span class="why">Bir merkezdeki isteğin öbür merkezde belirli bir eşi yok; $n$'ler de farklı. Fark alınacak çift yok.</span></button>
+    <button class="quiz__opt">Large-sample z, $SE = s_1/\sqrt{200} + s_2/\sqrt{150}$<span class="why">Test doğru, SE yanlış: standard error'lar toplanmaz, variance'lar toplanır.</span></button>
+    <button class="quiz__opt">Pooled t, çünkü iki merkez de aynı şeyi ölçüyor<span class="why">Aynı şeyi ölçmek variance'ları eşit yapmaz. Bu $n$'lerde eşit variance varsaymaya gerek de yok.</span></button>
+  </div>
+  <div class="quiz" id="q-w5-turn-2">
+    <p class="quiz__q">"Battery life of two phone models: 12 of each, similar spread, Q-Q plots look fine. Pooled or Welch? Does it matter?"</p>
+    <button class="quiz__opt" data-correct>Neredeyse fark etmez: $n$'ler eşit olduğu için $t$ aynı, df de yakın. Varsayılan Welch<span class="why">Doğru. $n_1 = n_2$ iken iki SE birebir eşit. Yayılımlar benzer olduğu için $\nu$ de 22'ye yakın çıkar.</span></button>
+    <button class="quiz__opt">Pooled şart; Welch yayılımlar benzerken geçersizdir<span class="why">Welch eşit variance'ta da geçerlidir (slayt 30: yanlış alarm .048).</span></button>
+    <button class="quiz__opt">İkisi de olmaz, $n = 12$ olduğu için permutation test gerekir<span class="why">Q-Q plot'lar düzgün: küçük sample'da t için gereken normallik makul.</span></button>
+  </div>
+  <div class="box box--exam" data-exam="w5-your-turn-3" id="w5-turn-3"><span class="box__label">Week 5, slayt 39 · Your Turn 3</span>
+    <p>"Build times: 30 runs of the old compiler (s = 2 s), 6 runs of the new one (s = 9 s). What could go wrong with the pooled test?"</p>
+    <details class="hint"><summary>İpucu</summary><div><p>$s$'lerin oranı kaç, büyük $s$ hangi grupta? $s_p$ hangi gruba yaslanır?</p></div></details>
+    <details class="reveal"><summary>Çözümü göster</summary><div>
+      <ol>
+        <li>Oran $9/2 = 4.5 &gt; 2$ ve büyük yayılım küçük grupta: slayt 30'daki en kötü durum.</li>
+        <li>Pooled: $s_p^2 = \dfrac{29(2^2) + 5(9^2)}{34} = \dfrac{521}{34} = 15.3$, $SE = \sqrt{15.3\left(\tfrac{1}{30} + \tfrac{1}{6}\right)} = 1.75$.</li>
+        <li>Welch: $SE = \sqrt{\tfrac{4}{30} + \tfrac{81}{6}} = \sqrt{0.133 + 13.5} = 3.69$, $\nu = 5.1$.</li>
+        <li>Pooled SE, Welch'inkinin yarısından az. $t$ iki kattan fazla şişer ve test, iki derleyici aynı hızda olsa bile %5'ten çok daha sık reddeder. Welch t kullan.</li>
+      </ol>
+    </div></details>
   </div>
   <!-- Sıradaki konu: Paired design, iki proportion, iki variance (paired t, p₁ − p₂, F test). -->
 </section>
