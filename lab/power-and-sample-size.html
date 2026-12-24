@@ -583,11 +583,11 @@
   </div>
   <div class="box box--exam" data-exam="2026-27-W4-notebook"><span class="box__label">Week 4 notebook · ödev sorusu</span>
     <p>Slayt 28'deki görevler: "Draw a power curve by simulation: shift the true mean, count the rejections. Show how the curve steepens as n grows. Find by simulation the n that detects a 2.5 ms excess with 80% power. Run twenty tests at once: how often is one 'significant'? Then apply Bonferroni." Dosya: <code>week04_power_and_sample_size.ipynb</code>.</p>
-    <p class="src">Not: Notebook'lar notlandırılan ödevdir (dönem notunun %20'si). Bu yüzden burada çözüm ve kod verilmiyor, sadece kavram ve ipuçları var. Week 4 notebook'u repoda yok; görevler slayt 28'den alındı.</p>
+    <p class="src">Not: Notebook'lar notlandırılan ödevdir (dönem notunun %20'si). Bu yüzden burada çözüm ve kod verilmiyor, sadece kavram ve ipuçları var. <a href="https://github.com/AkdenizOS/CSE-321-Statistical-Inference-and-Computation/blob/main/resources/2026-2027-fall/notebooks/week04_power_and_sample_size.ipynb" target="_blank" rel="noopener noreferrer">Notebook'un kendisi repoda</a>: Part A slayt örneklerini kodla çalıştırır, Part B'de dört görev ve bir yorum sorusu var.</p>
     <details class="hint"><summary>İpucu 1</summary><div><p>Power curve için bu bölümdeki dört adımı her $\mu$ değerinde tekrarla: veriyi $\mu$'den üret, testi $H_0: \mu = 60$'a karşı yap, reject oranını kaydet. Bölüm 5'teki widget aynı fikri gösteriyor.</p></div></details>
     <details class="hint"><summary>İpucu 2</summary><div><p>$n$'yi aramak için dışta $n$ üzerinde dönen, içte 4,000 sample üreten iki katlı bir yapı düşün. Sonucu Bölüm 8'deki formülle karşılaştır: iki yol yakın sonuç vermeli.</p></div></details>
     <details class="hint"><summary>İpucu 3</summary><div><p>Yirmi test kısmı için $H_0$ doğruyken (hiçbir şey değişmemişken) simüle et; en az bir "significant" çıkma oranını $1 - (1 - \alpha)^{20}$ ile karşılaştır. Bonferroni "Confidence interval'lar ve testleri doğru kullanmak" dersinde.</p></div></details>
-    <!-- Kaynak: 04-hypothesis-testing-ii.pdf slayt 28 ("Submit as .ipynb. Checked for effort, not marked for correctness."); 00-course-info.pdf Academic Integrity. Notebook repoda yok (plan gaps). -->
+    <!-- Kaynak: 04-hypothesis-testing-ii.pdf slayt 28 ("Submit as .ipynb. Checked for effort, not marked for correctness."); 00-course-info.pdf Academic Integrity; week04_power_and_sample_size.ipynb. -->
   </div>
   <div class="quiz" id="q-sim-2">
     <p class="quiz__q">$n = 120$'de 4,000 simulated sample'ın 3,190'ında $H_0$ reddedildi. Power tahmini nedir?</p>

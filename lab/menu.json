@@ -1,12 +1,83 @@
 {
- "lead": "Slaytları izleyen etkileşimli dersler, konu notları, soru bankaları ve çıkmış sınavlar.",
+ "lead": "Finale ve vizeye hazırlık soruları, haftalık etkileşimli dersler, slaytlar ve notebook'lar tek yerde.",
  "start": {
-  "title": "İlk dersten başla",
-  "page": "?konu=inference-and-data"
+  "title": "Final sorularını çöz",
+  "page": "?konu=soru-bankasi-3"
  },
  "parts": [
   {
-   "title": "Temeller",
+   "title": "Finale hazırlık",
+   "note": "Hocanın 5–9. haftalardan 52 sorusu, tekrar dersi ve karışık test",
+   "items": [
+    {
+     "slug": "soru-bankasi-3",
+     "title": "Soru bankası 3: 5–9. haftalar",
+     "lecture": "Final",
+     "min": 184,
+     "desc": "Hocanın final için hazırladığı 34 soru: iki mean, paired, proportion, variance, chi-square ve ANOVA, adım adım çözümlü.",
+     "count": 34
+    },
+    {
+     "slug": "soru-bankasi-4",
+     "title": "Soru bankası 4: derste çözülen final soruları",
+     "lecture": "Final",
+     "min": 113,
+     "desc": "Hocanın derste çözdüğü 18 final sorusu ve çözümleri, 5–9. haftalar.",
+     "count": 18
+    },
+    {
+     "slug": "final-review",
+     "title": "Final çalışma dersi",
+     "lecture": "Final",
+     "min": 64,
+     "desc": "Doğru testi seç, varsayımları denetle, güven aralığını ve çıkarımı yorumla."
+    },
+    {
+     "title": "Karışık test: 10 rastgele soru",
+     "page": "practice.html?mode=mixed"
+    },
+    {
+     "title": "Tekrar kuyruğu: yanlışların",
+     "page": "practice.html?mode=queue"
+    },
+    {
+     "title": "2025–2026 final, B grubu",
+     "file": "exams/2025-2026-final-group-b"
+    }
+   ]
+  },
+  {
+   "title": "Vize soruları",
+   "note": "Bu dönemin vizesi ve 1–4. hafta soru bankaları, 95 soru",
+   "items": [
+    {
+     "slug": "vize-2026-2027",
+     "title": "Vize 2026–2027: çözümlü sorular",
+     "lecture": "Vize",
+     "min": 75,
+     "desc": "A–D gruplarının 40 ayrı çoktan seçmeli sorusu, konuya göre sıralı ve çözümlü.",
+     "count": 40
+    },
+    {
+     "slug": "soru-bankasi-1",
+     "title": "Soru bankası 1: 1–4. haftalar",
+     "lecture": "W1–W4",
+     "min": 120,
+     "desc": "Hocanın ilk dört hafta için hazırladığı 25 açık uçlu soru, ipuçları ve çözümleriyle.",
+     "count": 25
+    },
+    {
+     "slug": "soru-bankasi-2",
+     "title": "Soru bankası 2: 1–4. haftalar",
+     "lecture": "W1–W4",
+     "min": 152,
+     "desc": "İlk dört haftanın ikinci seti: 30 soru, ipuçları ve çözümleriyle.",
+     "count": 30
+    }
+   ]
+  },
+  {
+   "title": "1–2. hafta · Temeller",
    "note": "Veri, örneklem, olasılık ve sampling distribution",
    "items": [
     {
@@ -53,7 +124,7 @@
    ]
   },
   {
-   "title": "Hypothesis testing",
+   "title": "3–4. hafta · Hypothesis testing",
    "note": "Ortalama, oran ve varyans testleri, güven aralığı, power",
    "items": [
     {
@@ -99,7 +170,7 @@
    ]
   },
   {
-   "title": "İki sample",
+   "title": "5–7. hafta · İki sample",
    "note": "Bağımsız ve eşli örneklemler, kategorik veri",
    "items": [
     {
@@ -135,7 +206,7 @@
    ]
   },
   {
-   "title": "Model kurma",
+   "title": "9–14. hafta · Model kurma",
    "note": "ANOVA, regression ve nonparametric yöntemler",
    "items": [
     {
@@ -181,15 +252,68 @@
    ]
   },
   {
-   "title": "Finale hazırlık",
-   "note": "Doğru testi seçme ve sonucu yorumlama",
+   "title": "Slaytlar ve notebook'lar",
+   "note": "2026–2027 güz döneminin dosyaları",
    "items": [
     {
-     "slug": "final-review",
-     "title": "Final çalışma dersi",
-     "lecture": "Final",
-     "min": 64,
-     "desc": "Doğru testi seç, varsayımları denetle, güven aralığını ve çıkarımı yorumla."
+     "title": "W1 · From description to inference",
+     "file": "resources/2026-2027-fall/01-from-description-to-inference.pdf"
+    },
+    {
+     "title": "W2 · Probability toolkit and sampling distributions",
+     "file": "resources/2026-2027-fall/02-probability-toolkit-and-sampling-distributions.pdf"
+    },
+    {
+     "title": "W3 · Hypothesis testing I",
+     "file": "resources/2026-2027-fall/03-hypothesis-testing-i.pdf"
+    },
+    {
+     "title": "W4 · Hypothesis testing II",
+     "file": "resources/2026-2027-fall/04-hypothesis-testing-ii.pdf"
+    },
+    {
+     "title": "W5 · Comparing two means",
+     "file": "resources/2026-2027-fall/05-comparing-two-means.pdf"
+    },
+    {
+     "title": "W6 · Two samples II",
+     "file": "resources/2026-2027-fall/06-two-samples-ii.pdf"
+    },
+    {
+     "title": "W7 · Categorical data",
+     "file": "resources/2026-2027-fall/07-categorical-data.pdf"
+    },
+    {
+     "title": "W9 · Experimental design and ANOVA",
+     "file": "resources/2026-2027-fall/08-experimental-design-and-anova.pdf"
+    },
+    {
+     "title": "Notebook W2 · Sampling distributions",
+     "file": "resources/2026-2027-fall/notebooks/week02_sampling_distributions.ipynb"
+    },
+    {
+     "title": "Notebook W3 · Hypothesis testing",
+     "file": "resources/2026-2027-fall/notebooks/week03_hypothesis_testing.ipynb"
+    },
+    {
+     "title": "Notebook W4 · Power and sample size",
+     "file": "resources/2026-2027-fall/notebooks/week04_power_and_sample_size.ipynb"
+    },
+    {
+     "title": "Notebook W5–6 · Two samples",
+     "file": "resources/2026-2027-fall/notebooks/week05_06_two_samples.ipynb"
+    },
+    {
+     "title": "Ders bilgisi ve haftalık plan",
+     "file": "resources/2026-2027-fall/00-course-info.pdf"
+    },
+    {
+     "title": "Soru bankaları (PDF)",
+     "file": "resources/2026-2027-fall/examples"
+    },
+    {
+     "title": "Vize cevap anahtarları A–D (PDF)",
+     "file": "exams/2026-2027-fall-midterm-keys.pdf"
     }
    ]
   },
@@ -232,82 +356,44 @@
    ]
   },
   {
-   "title": "Slaytlar ve soru bankaları",
-   "note": "2026–2027 güz slaytları ve hocanın soru bankaları",
+   "title": "Kitaplar ve ek alıştırmalar",
+   "note": "İki ders kitabı, formül kâğıdı ve başka derslerin sınavları",
    "items": [
     {
-     "title": "W1 · From description to inference",
-     "file": "resources/2026-2027-fall/01-from-description-to-inference.pdf"
+     "title": "McClave & Sincich, Statistics 13e",
+     "file": "resources/books/mcclave-sincich-statistics-13e.pdf"
     },
     {
-     "title": "W2 · Probability toolkit and sampling distributions",
-     "file": "resources/2026-2027-fall/02-probability-toolkit-and-sampling-distributions.pdf"
+     "title": "Walpole, Probability & Statistics 9e",
+     "file": "resources/books/walpole-probability-and-statistics-9e.pdf"
     },
     {
-     "title": "W3 · Hypothesis testing I",
-     "file": "resources/2026-2027-fall/03-hypothesis-testing-i.pdf"
+     "title": "Vize formül kâğıdı (Türkçe)",
+     "file": "exams/prep/midterm-cheat-sheet.pdf"
     },
     {
-     "title": "W4 · Hypothesis testing II",
-     "file": "resources/2026-2027-fall/04-hypothesis-testing-ii.pdf"
+     "title": "Vize formül kâğıdı (İngilizce)",
+     "file": "exams/prep/midterm-cheat-sheet-en.pdf"
     },
     {
-     "title": "W5 · Comparing two means",
-     "file": "resources/2026-2027-fall/05-comparing-two-means.pdf"
-    },
-    {
-     "title": "W6 · Two samples II",
-     "file": "resources/2026-2027-fall/06-two-samples-ii.pdf"
-    },
-    {
-     "title": "W7 · Categorical data",
-     "file": "resources/2026-2027-fall/07-categorical-data.pdf"
-    },
-    {
-     "title": "W9 · Experimental design and ANOVA",
-     "file": "resources/2026-2027-fall/08-experimental-design-and-anova.pdf"
-    },
-    {
-     "title": "Question Bank 1 (W1–4)",
-     "file": "resources/2026-2027-fall/examples/question-bank-1-weeks-01-04.pdf"
-    },
-    {
-     "title": "Question Bank 2 (W1–4)",
-     "file": "resources/2026-2027-fall/examples/question-bank-2-weeks-01-04.pdf"
-    },
-    {
-     "title": "Question Bank 3, final (W5–9)",
-     "file": "resources/2026-2027-fall/examples/question-bank-3-final-weeks-05-09.pdf"
-    },
-    {
-     "title": "Question Bank 4, final (W5–9)",
-     "file": "resources/2026-2027-fall/examples/question-bank-4-final-in-class-weeks-05-09.pdf"
-    }
-   ]
-  },
-  {
-   "title": "Çıkmış sınavlar",
-   "note": "Çıkmış sınavlar ve hocanın sınav öncesi soruları",
-   "items": [
-    {
-     "title": "Vize 2026–2027 cevap anahtarları (A–D)",
-     "file": "exams/2026-2027-fall-midterm-keys.pdf"
-    },
-    {
-     "title": "Vize öncesi sorular",
+     "title": "Vize öncesi olasılık soruları",
      "file": "exams/prep/problems-for-midterm.pdf"
     },
     {
-     "title": "Final öncesi sorular",
+     "title": "Final öncesi olasılık soruları",
      "file": "exams/prep/problems-for-final.pdf"
-    },
-    {
-     "title": "2025–2026 final, B grubu",
-     "file": "exams/2025-2026-final-group-b"
     },
     {
      "title": "Tarihsiz final",
      "file": "exams/undated-stats-final.pdf"
+    },
+    {
+     "title": "Başka derslerin alıştırma ve sınavları",
+     "file": "exams/practice"
+    },
+    {
+     "title": "Önceki dönemlerin ders notları",
+     "file": "resources/lecture-notes"
     }
    ]
   }

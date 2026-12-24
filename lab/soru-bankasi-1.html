@@ -1,0 +1,591 @@
+<header class="lesson-head">
+  <div class="lesson-head__meta"><span class="chip">W1–W4</span><span class="chip chip--exam">Soru bankası</span></div>
+  <h1>Soru bankası 1: 1–4. haftalar</h1>
+  <p class="lead">Hocanın "Question Bank 1" dosyasındaki 25 soru ve adım adım çözümleri. Önce kâğıtta dene, sonra çözümü aç.</p>
+</header>
+<article class="lesson">
+
+<section class="lsec" id="betimlemeden-cikarima" data-min="25">
+  <h2>Part 1: Betimlemeden çıkarıma (Week 1)</h2>
+
+  <div class="box box--exam" data-exam="2026-27-QB1-Q1" id="qb1-q1"><span class="box__label">Q1 · Population, Sample, Parameter · Week 1, slides 6–8</span>
+    <p>A cloud provider wants the mean boot time of all 1.2 million virtual machines launched last month. An engineer picks 200 of these launches at random and finds a mean boot time of 41.3 s.</p>
+    <ol type="a" style="list-style-type: lower-alpha">
+      <li>What is the population, and what is the sample?</li>
+      <li>Name the parameter and the statistic. Which one do we know?</li>
+      <li>What inference does the engineer make, and what is still missing to judge how reliable it is?</li>
+    </ol>
+    <details class="hint"><summary>İpucu</summary><div><p>Hakkında karar vermek istediğin bütün ile elindeki parçayı ayır. Bütünü özetleyen sayı parameter, parçayı özetleyen sayı statistic.</p></div></details>
+    <details class="reveal"><summary>Çözümü göster</summary><div>
+      <ol type="a" style="list-style-type: lower-alpha">
+        <li><strong>Population:</strong> geçen ay başlatılan 1.2 milyon sanal makinenin tamamı. <strong>Sample:</strong> rastgele seçilen 200 başlatma.</li>
+        <li><strong>Parameter:</strong> $\mu$, bütün başlatmaların ortalama açılış süresi. Bilinmiyor. <strong>Statistic:</strong> $\bar x = 41.3$ s. Örneklemden hesaplandı, biliniyor.</li>
+        <li>Mühendis $\mu$ değerini $\bar x = 41.3$ s ile tahmin ediyor. Eksik olan güvenilirlik ölçüsü: $\bar x$ büyük olasılıkla $\mu$'den ne kadar uzakta? Bunu standard error verir (Week 2).</li>
+      </ol>
+      <p>Parameter population'a aittir: sabit ama bilinmez. Statistic sample'a aittir: bilinir ama örneklemden örnekleme değişir.</p>
+    </div></details>
+  </div>
+
+  <div class="box box--exam" data-exam="2026-27-QB1-Q2" id="qb1-q2"><span class="box__label">Q2 · Types of Data and Sampling Designs · Week 1, slides 11 and 13</span>
+    <p>Part 1: classify each variable as qualitative, quantitative discrete or quantitative continuous. Part 2: name the random sampling design.</p>
+    <ol type="a" style="list-style-type: lower-alpha">
+      <li>The HTTP status code of a request</li>
+      <li>The number of retries before a request succeeds</li>
+      <li>The response time of a request, in ms</li>
+      <li>The cloud region a server runs in</li>
+      <li>Servers are grouped by data centre, and 10 are chosen at random from each data centre</li>
+      <li>Five racks are chosen at random, and every server in them is tested</li>
+      <li>Every 50th entry of a log file is taken, starting from a random entry</li>
+      <li>2,000 users are selected so that every possible sample of 2,000 users has the same chance of being chosen</li>
+    </ol>
+    <details class="hint"><summary>İpucu</summary><div><p>(a)–(d) için sor: bu değerlerin ortalaması anlamlı mı, sayılarak mı ölçülerek mi elde ediliyor? (e) ve (f) için sor: her gruptan birkaç birim mi alınıyor, birkaç grubun tamamı mı?</p></div></details>
+    <details class="reveal"><summary>Çözümü göster</summary><div>
+      <div class="table-wrap"><table>
+        <thead><tr><th scope="col">Madde</th><th scope="col">Cevap</th><th scope="col">Neden</th></tr></thead>
+        <tbody>
+          <tr><td>(a)</td><td>Qualitative</td><td>404 bir etiket, miktar değil</td></tr>
+          <tr><td>(b)</td><td>Quantitative, discrete</td><td>Sayım: 0, 1, 2, …</td></tr>
+          <tr><td>(&zwnj;c)</td><td>Quantitative, continuous</td><td>Ölçüm: aralıktaki her değeri alabilir</td></tr>
+          <tr><td>(d)</td><td>Qualitative</td><td>Kategori</td></tr>
+          <tr><td>(e)</td><td>Stratified</td><td>Her gruptan birkaç birim seçiliyor</td></tr>
+          <tr><td>(f)</td><td>Cluster</td><td>Rastgele seçilen grupların tamamı alınıyor</td></tr>
+          <tr><td>(g)</td><td>Systematic</td><td>Listedeki her $k$. birim alınıyor, burada $k = 50$</td></tr>
+          <tr><td>(h)</td><td>Simple random</td><td>2,000 kişilik her örneklem eşit olasılıklı</td></tr>
+        </tbody>
+      </table></div>
+      <p>Yöntemi veri türü belirler. Status code'ların ortalaması hesaplanabilir ama anlamı yoktur.</p>
+    </div></details>
+  </div>
+
+  <div class="box box--exam" data-exam="2026-27-QB1-Q3" id="qb1-q3"><span class="box__label">Q3 · Centre and Spread by Hand · Week 1, slides 16–18</span>
+    <p>Build times (s) of six runs of the same job: 12, 15, 11, 14, 13, 40.</p>
+    <ol type="a" style="list-style-type: lower-alpha">
+      <li>Find the mean and the median.</li>
+      <li>Find the sample standard deviation $s$.</li>
+      <li>Repeat (a) and (b) without the 40 s run. What does the comparison show?</li>
+    </ol>
+    <details class="hint"><summary>İpucu</summary><div><p>Median için önce sırala. $n$ çiftse ortadaki iki değerin ortalamasını al. Sample variance'ta payda $n-1$.</p></div></details>
+    <details class="reveal"><summary>Çözümü göster</summary><div>
+      <ol type="a" style="list-style-type: lower-alpha">
+        <li>Sıralı veri: 11, 12, 13, 14, 15, 40. Altı değer var, median ortadaki ikisinin ortalaması.
+          $$\bar x = \frac{105}{6} = 17.5 \text{ s} \qquad \text{median} = \frac{13+14}{2} = 13.5 \text{ s}$$</li>
+        <li>17.5'ten sapmaların kareleri, verinin soruda yazıldığı sırayla: 30.25, 6.25, 42.25, 12.25, 20.25, 506.25. Toplamları 617.5.
+          $$s^2 = \frac{\sum (x-\bar x)^2}{n-1} = \frac{617.5}{5} = 123.5 \qquad s = \sqrt{123.5} = 11.1 \text{ s}$$</li>
+        <li>40 olmadan $n = 5$ ve toplam 65. Sıralı veride ortadaki değer 13.
+          $$\bar x = \frac{65}{5} = 13 \qquad \text{median} = 13$$
+          13'ten sapmaların kareleri: 1, 4, 4, 1, 0. Toplamları 10.
+          $$s = \sqrt{\frac{10}{4}} = 1.58 \text{ s}$$
+          Tek yavaş çalışma mean'i 4.5 s kaydırıyor ve $s$'yi yaklaşık yedi katına çıkarıyor ($11.1/1.58 \approx 7$). Median yalnızca 0.5 s oynuyor.</li>
+      </ol>
+      <p>Çarpık veride median'ı raporla ve o çalışmanın neden yavaş olduğunu araştır.</p>
+    </div></details>
+  </div>
+
+  <div class="box box--exam" data-exam="2026-27-QB1-Q4" id="qb1-q4"><span class="box__label">Q4 · z-Scores, the Empirical Rule, Chebyshev · Week 1, slides 17–19</span>
+    <p>Daily active users of an app: mean 52,000, standard deviation 4,000.</p>
+    <ol type="a" style="list-style-type: lower-alpha">
+      <li>One day had 61,000 users. Find its z-score.</li>
+      <li>If the distribution is mound-shaped, about what percentage of days have between 44,000 and 60,000 users?</li>
+      <li>If nothing is known about the shape, what can you say about the same interval?</li>
+      <li>One day had 39,000 users. Is it a candidate outlier?</li>
+    </ol>
+    <details class="hint"><summary>İpucu</summary><div><p>44,000 ve 60,000 ortalamadan kaç standard deviation uzakta? Chebyshev: verinin en az $1 - 1/k^2$ kadarı $\bar x \pm ks$ içindedir.</p></div></details>
+    <details class="reveal"><summary>Çözümü göster</summary><div>
+      <ol type="a" style="list-style-type: lower-alpha">
+        <li>$$z = \frac{61{,}000 - 52{,}000}{4{,}000} = 2.25$$ O gün ortalamanın 2.25 standard deviation üstünde.</li>
+        <li>$52{,}000 \pm 2 \times 4{,}000$ aralığı 44,000 ile 60,000 arasıdır, yani $\bar x \pm 2s$. Empirical rule'a göre günlerin yaklaşık <strong>%95</strong>'i bu aralıkta.</li>
+        <li>Chebyshev'de $k = 2$: $1 - \frac{1}{2^2} = 0.75$. Şekil ne olursa olsun günlerin <strong>en az %75</strong>'i bu aralıkta.</li>
+        <li>$$z = \frac{39{,}000 - 52{,}000}{4{,}000} = -3.25$$ $|z| = 3.25 &gt; 3$ olduğu için candidate outlier. Silmeden önce o güne bak: kesinti mi oldu, log kaydı mı eksik?</li>
+      </ol>
+      <p>Empirical rule mound shape ister. Chebyshev her veri için geçerlidir, bu yüzden daha zayıf bir garanti verir.</p>
+    </div></details>
+  </div>
+
+  <div class="box box--exam" data-exam="2026-27-QB1-Q5" id="qb1-q5"><span class="box__label">Q5 · Reading a Box Plot · Week 1, slide 20</span>
+    <p>API latency (ms) over one day: minimum 30, Q1 = 42, median 47, Q3 = 58, maximum 101.</p>
+    <ol type="a" style="list-style-type: lower-alpha">
+      <li>Find the interquartile range and the two fences.</li>
+      <li>Which of the extreme values are flagged?</li>
+      <li>What does the five-number summary suggest about the shape? Can you tell whether the mean is above or below 47 ms?</li>
+    </ol>
+    <details class="hint"><summary>İpucu</summary><div><p>Fence'ler $Q_1 - 1.5\,\text{IQR}$ ve $Q_3 + 1.5\,\text{IQR}$. Şekil için median'ın iki çeyreğe uzaklığını karşılaştır.</p></div></details>
+    <details class="reveal"><summary>Çözümü göster</summary><div>
+      <ol type="a" style="list-style-type: lower-alpha">
+        <li>$$\text{IQR} = Q_3 - Q_1 = 58 - 42 = 16 \text{ ms}$$ Kutu verinin ortadaki yarısını taşır.
+          $$\text{lower fence} = 42 - 1.5 \times 16 = 18 \qquad \text{upper fence} = 58 + 1.5 \times 16 = 82$$</li>
+        <li>$101 &gt; 82$: maximum işaretlenir. $30 &gt; 18$: minimum işaretlenmez. İşaretlenen değer silinmez, incelenir.</li>
+        <li>Median, Q1'in 5 ms üstünde ama Q3'ün 11 ms altında. Maximum da Q3'ten çok uzakta. Bu <strong>right skew</strong> düşündürür. Mean için kesin bir şey söylenemez, çünkü five-number summary mean'i belirlemez.</li>
+      </ol>
+      <p>Box plot'ta 101 ayrı bir nokta olarak çizilir. Üst whisker, fence içindeki en büyük değerde biter. O değer soruda verilmemiş. Yavaş isteklerin oluşturduğu sağ kuyruk, response time verisinde tipiktir.</p>
+    </div></details>
+  </div>
+
+  <div class="box box--exam" data-exam="2026-27-QB1-Q6" id="qb1-q6"><span class="box__label">Q6 · Where the Data Come From · Week 1, slides 12 and 14</span>
+    <p>To measure user satisfaction, a team emails a survey to everyone who logged in this week. 12% reply, and 80% of the replies are positive. The team reports: “80% of our users are satisfied.”</p>
+    <ol type="a" style="list-style-type: lower-alpha">
+      <li>Name two sources of bias in this design.</li>
+      <li>Would emailing ten times as many users fix the problem?</li>
+      <li>How would you redesign the study?</li>
+    </ol>
+    <details class="hint"><summary>İpucu</summary><div><p>İki soru sor: kimin seçilme şansı hiç yok? Seçilenlerden kim cevap vermiyor?</p></div></details>
+    <details class="reveal"><summary>Çözümü göster</summary><div>
+      <ol type="a" style="list-style-type: lower-alpha">
+        <li><strong>Selection bias:</strong> bu hafta giriş yapmayan kullanıcılar hiç seçilemez, belki de en memnuniyetsizler onlar. <strong>Nonresponse bias:</strong> cevap veren %12, cevap vermeyen %88'den farklı olabilir.</li>
+        <li>Hayır. Büyük ama yanlı bir örneklem yine yanlıdır. Yalnızca yanlış niceliği daha hassas tahmin eder.</li>
+        <li>Bütün kayıtlı kullanıcılardan simple random sample çek. Cevap vermeyenlere yeniden ulaş. Sonucu response rate ile birlikte raporla.</li>
+      </ol>
+      <p>Bias'a karşı koruyan şey rastgeleliktir. Sample size yalnızca şansa bağlı oynamayı azaltır.</p>
+    </div></details>
+  </div>
+</section>
+
+<section class="lsec" id="olasilik-ve-orneklem-dagilimlari" data-min="28">
+  <h2>Part 2: Olasılık araçları ve örneklem dağılımları (Week 2)</h2>
+
+  <div class="box box--exam" data-exam="2026-27-QB1-Q7" id="qb1-q7"><span class="box__label">Q7 · Sums and Differences · Week 2, slides 6, 10 and 19</span>
+    <p>Request time = network time $N$ + server time $S$. $N$ has mean 20 ms and standard deviation 4 ms; $S$ has mean 35 ms and standard deviation 9 ms.</p>
+    <ol type="a" style="list-style-type: lower-alpha">
+      <li>If $N$ and $S$ are independent, find the mean and the standard deviation of $N + S$.</li>
+      <li>Find the mean and the standard deviation of $S - N$.</li>
+      <li>Now suppose $\text{Cov}(N, S) = 18$. Redo (a) and (b).</li>
+    </ol>
+    <details class="hint"><summary>İpucu</summary><div><p>$\text{Var}(aX + bY) = a^2\,\text{Var}X + b^2\,\text{Var}Y + 2ab\,\text{Cov}(X,Y)$. Standard deviation'ları doğrudan toplama, variance üzerinden git.</p></div></details>
+    <details class="reveal"><summary>Çözümü göster</summary><div>
+      <ol type="a" style="list-style-type: lower-alpha">
+        <li>Bağımsızlıkta covariance terimi sıfırdır.
+          $$E(N+S) = 20 + 35 = 55 \text{ ms}$$
+          $$\text{Var}(N+S) = 4^2 + 9^2 = 16 + 81 = 97 \qquad \text{SD} = \sqrt{97} = 9.85 \text{ ms}$$</li>
+        <li>$N$'nin katsayısı $-1$ ve $(-1)^2 = +1$. Çıkarma yaparken de variance'lar toplanır.
+          $$E(S-N) = 35 - 20 = 15 \text{ ms}$$
+          $$\text{Var}(S-N) = 81 + 16 = 97 \qquad \text{SD} = 9.85 \text{ ms}$$</li>
+        <li>Mean'ler değişmez: 55 ms ve 15 ms. Covariance terimi toplamda artı, farkta eksi işaretlidir.
+          $$\text{Var}(N+S) = 97 + 2(18) = 133 \qquad \text{SD} = \sqrt{133} = 11.53 \text{ ms}$$
+          $$\text{Var}(S-N) = 97 - 2(18) = 61 \qquad \text{SD} = \sqrt{61} = 7.81 \text{ ms}$$</li>
+      </ol>
+      <p>Mean'ler işaretleri izler. Variance'lar her zaman toplanır. İşareti covariance terimi taşır.</p>
+    </div></details>
+  </div>
+
+  <div class="box box--exam" data-exam="2026-27-QB1-Q8" id="qb1-q8"><span class="box__label">Q8 · Covariance and Correlation by Hand · Week 2, slides 13–17</span>
+    <p>CPU load $x$ (%) and mean response time $y$ (ms) in five time windows:</p>
+    <div class="table-wrap"><table>
+      <tbody>
+        <tr><th scope="row">$x$ (%)</th><td>20</td><td>30</td><td>40</td><td>50</td><td>60</td></tr>
+        <tr><th scope="row">$y$ (ms)</th><td>110</td><td>125</td><td>120</td><td>145</td><td>150</td></tr>
+      </tbody>
+    </table></div>
+    <ol type="a" style="list-style-type: lower-alpha">
+      <li>Compute the sample covariance.</li>
+      <li>Compute the correlation $r$.</li>
+      <li>Interpret $r$. Does high CPU load cause slow responses?</li>
+    </ol>
+    <details class="hint"><summary>İpucu</summary><div><p>Önce $\bar x$ ve $\bar y$. Sonra her pencere için iki sapmayı ve çarpımlarını bir tabloya yaz. $r = s_{xy}/(s_x s_y)$.</p></div></details>
+    <details class="reveal"><summary>Çözümü göster</summary><div>
+      <p>$\bar x = 200/5 = 40$ ve $\bar y = 650/5 = 130$.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th scope="col">Pencere</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">Toplam</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">$x - 40$</th><td>−20</td><td>−10</td><td>0</td><td>10</td><td>20</td><td>0</td></tr>
+          <tr><th scope="row">$y - 130$</th><td>−20</td><td>−5</td><td>−10</td><td>15</td><td>20</td><td>0</td></tr>
+          <tr><th scope="row">Çarpım</th><td>400</td><td>50</td><td>0</td><td>150</td><td>400</td><td>1000</td></tr>
+        </tbody>
+      </table></div>
+      <ol type="a" style="list-style-type: lower-alpha">
+        <li>$$s_{xy} = \frac{\sum (x-\bar x)(y-\bar y)}{n-1} = \frac{1000}{5-1} = 250$$</li>
+        <li>Sapma karelerinin toplamı $x$ için $400+100+0+100+400 = 1000$, $y$ için $400+25+100+225+400 = 1150$.
+          $$s_x = \sqrt{\frac{1000}{4}} = 15.81 \qquad s_y = \sqrt{\frac{1150}{4}} = 16.96$$
+          $$r = \frac{s_{xy}}{s_x s_y} = \frac{250}{15.81 \times 16.96} = 0.93$$</li>
+        <li>Güçlü, pozitif, doğrusal bir ilişki var. Bu neden-sonuç kanıtı değildir: yoğun trafik hem CPU yükünü hem response time'ı artırıyor olabilir.</li>
+      </ol>
+    </div></details>
+  </div>
+
+  <div class="box box--exam" data-exam="2026-27-QB1-Q9" id="qb1-q9"><span class="box__label">Q9 · The Sampling Distribution of the Mean · Week 2, slides 24–30</span>
+    <p>Response times are right-skewed with mean $\mu = 200$ ms and standard deviation $\sigma = 60$ ms. We average a random sample of $n = 36$ requests.</p>
+    <ol type="a" style="list-style-type: lower-alpha">
+      <li>Find the mean and the standard error of $\bar x$.</li>
+      <li>What is the shape of the sampling distribution of $\bar x$, and why?</li>
+      <li>Find $P(\bar x &gt; 215 \text{ ms})$.</li>
+      <li>Can you use the normal curve for the probability that one request takes more than 215 ms?</li>
+    </ol>
+    <details class="hint"><summary>İpucu</summary><div><p>$\bar x$ için $z$ hesaplarken paydaya $\sigma$ değil $\sigma/\sqrt n$ gelir. Central limit theorem hangi niceliğin dağılımından söz ediyor?</p></div></details>
+    <details class="reveal"><summary>Çözümü göster</summary><div>
+      <ol type="a" style="list-style-type: lower-alpha">
+        <li>$\bar x$ unbiased'dır, yayılımı $\sqrt n$ ile küçülür.
+          $$E(\bar x) = \mu = 200 \text{ ms} \qquad \text{SE} = \frac{\sigma}{\sqrt n} = \frac{60}{\sqrt{36}} = 10 \text{ ms}$$</li>
+        <li>Yaklaşık normal. Tek tek istekler çarpık olsa da $n = 36 \ge 30$ olduğu için central limit theorem devreye girer. $n \ge 30$ bir pratik kuraldır, garanti değildir. Güçlü çarpıklık daha büyük $n$ ister.</li>
+        <li>$$P(\bar x &gt; 215) = P\!\left(Z &gt; \frac{215-200}{10}\right) = P(Z &gt; 1.5) = 1 - 0.9332 = 0.067$$ z tablosunda satır 1.5, sütun .00.</li>
+        <li>Hayır. Tek bir response time çarpık dağılır. Central limit theorem ortalamalar hakkındadır, tek tek değerler hakkında değil.</li>
+      </ol>
+    </div></details>
+  </div>
+
+  <div class="box box--exam" data-exam="2026-27-QB1-Q10" id="qb1-q10"><span class="box__label">Q10 · Standard Error and Sample Size · Week 2, slides 26–27</span>
+    <p>In Q9 the standard error with $n = 36$ was 10 ms ($\sigma = 60$ ms).</p>
+    <ol type="a" style="list-style-type: lower-alpha">
+      <li>What $n$ halves the standard error to 5 ms?</li>
+      <li>What $n$ gives a standard error of 4 ms?</li>
+      <li>A colleague says: “With $n = 400$ the standard deviation of the response times drops to 3 ms.” What is wrong?</li>
+    </ol>
+    <details class="hint"><summary>İpucu</summary><div><p>$\text{SE} = \sigma/\sqrt n$ eşitliğini $n$ için çöz.</p></div></details>
+    <details class="reveal"><summary>Çözümü göster</summary><div>
+      <ol type="a" style="list-style-type: lower-alpha">
+        <li>$\text{SE} \propto 1/\sqrt n$. SE'yi yarıya indirmek dört kat veri ister.
+          $$n = 4 \times 36 = 144 \qquad \text{kontrol: } \frac{60}{\sqrt{144}} = 5 \text{ ms}$$</li>
+        <li>$$n = \left(\frac{\sigma}{\text{SE}}\right)^2 = \left(\frac{60}{4}\right)^2 = 15^2 = 225$$</li>
+        <li>Standard deviation tek tek isteklerin yayılımıdır ve $n$ ne olursa olsun 60 ms civarında kalır. Küçülen, mean'in standard error'ıdır: $60/\sqrt{400} = 3$ ms.</li>
+      </ol>
+      <p>Standard deviation veriyi, standard error tahmini anlatır.</p>
+    </div></details>
+  </div>
+
+  <div class="box box--exam" data-exam="2026-27-QB1-Q11" id="qb1-q11"><span class="box__label">Q11 · A Sample Proportion · Week 2, slides 31–32</span>
+    <p>5% of requests to a service fail. We take a random sample of $n = 475$ requests and compute the proportion of failures, $\hat p$.</p>
+    <ol type="a" style="list-style-type: lower-alpha">
+      <li>Find the mean and the standard error of $\hat p$.</li>
+      <li>Check the condition for the normal approximation.</li>
+      <li>Find $P(\hat p &gt; 0.07)$.</li>
+    </ol>
+    <details class="hint"><summary>İpucu</summary><div><p>$\hat p$, 0/1 verisinin ortalamasıdır: $\text{SE} = \sqrt{p(1-p)/n}$. Koşul: $np$ ve $n(1-p)$ en az 15.</p></div></details>
+    <details class="reveal"><summary>Çözümü göster</summary><div>
+      <ol type="a" style="list-style-type: lower-alpha">
+        <li>$$E(\hat p) = p = 0.05 \qquad \text{SE} = \sqrt{\frac{0.05 \times 0.95}{475}} = \sqrt{0.0001} = 0.01$$</li>
+        <li>$$np = 475 \times 0.05 = 23.75 \qquad n(1-p) = 475 \times 0.95 = 451.25$$ İkisi de en az 15, normal approximation uygun.</li>
+        <li>$$P(\hat p &gt; 0.07) = P\!\left(Z &gt; \frac{0.07-0.05}{0.01}\right) = P(Z &gt; 2) = 1 - 0.9772 = 0.023$$ z tablosunda satır 2.0, sütun .00. Bu büyüklükteki örneklemlerin yaklaşık %2.3'ünde hata oranı %7'yi aşar.</li>
+      </ol>
+    </div></details>
+  </div>
+
+  <div class="box box--exam" data-exam="2026-27-QB1-Q12" id="qb1-q12"><span class="box__label">Q12 · Monte Carlo and the Bootstrap · Week 2, slides 34–35</span>
+    <p>You have 50 measured latencies and want the standard error of their median. There is no simple formula.</p>
+    <ol type="a" style="list-style-type: lower-alpha">
+      <li>Describe the bootstrap, step by step.</li>
+      <li>What does the standard deviation of the bootstrap medians estimate?</li>
+      <li>How does a Monte Carlo simulation differ from the bootstrap?</li>
+    </ol>
+    <details class="hint"><summary>İpucu</summary><div><p>Yeni örneklemler nereden çekiliyor: varsayılan bir modelden mi, eldeki veriden mi?</p></div></details>
+    <details class="reveal"><summary>Çözümü göster</summary><div>
+      <ol type="a" style="list-style-type: lower-alpha">
+        <li>50 ölçümden, yerine koyarak (with replacement) 50 değer çek. Bu resample'ın median'ını hesapla. Bunu çok kez, örneğin 10,000 kez tekrarla.</li>
+        <li>Sample median'ın standard error'ını: median'ın örneklemden örnekleme ne kadar oynayacağını.</li>
+        <li>Monte Carlo, varsaydığımız bir modelden (örneğin bilinen bir dağılımdan) yeni örneklemler çeker. Bootstrap ise eldeki veriden yeniden örneklem çeker. Veri, population'ın yerine geçer.</li>
+      </ol>
+      <p>İkisi de formülün yerine tekrarı koyar. Bootstrap'in veriden başka bir şeye ihtiyacı yoktur.</p>
+    </div></details>
+  </div>
+</section>
+
+<section class="lsec" id="hipotez-testleri-1" data-min="27">
+  <h2>Part 3: Hipotez testleri I (Week 3)</h2>
+  <div class="box box--rule"><span class="box__label">Sınavda test yazma sırası</span>
+    <p>Her testi dört adımda yaz: hypotheses, condition, statistic ve p-value, problemin diliyle conclusion. Büyük örneklemde derste olduğu gibi $\sigma$ yerine $s$ koyup z kullan. t de yaklaşık aynı sonucu verir.</p>
+  </div>
+
+  <div class="box box--exam" data-exam="2026-27-QB1-Q13" id="qb1-q13"><span class="box__label">Q13 · Stating the Hypotheses · Week 3, slides 7–8</span>
+    <p>Write $H_0$ and $H_a$, and say whether each test is upper-tailed, lower-tailed or two-tailed.</p>
+    <ol type="a" style="list-style-type: lower-alpha">
+      <li>A vendor claims the mean disk write latency is 5 ms; you suspect it is higher.</li>
+      <li>After a redesign, has the mean session length changed from 12 minutes?</li>
+      <li>A new cache should bring the mean page load time below 300 ms.</li>
+      <li>A regulator must output 5.00 V on average; too low and too high are both faults.</li>
+    </ol>
+    <details class="hint"><summary>İpucu</summary><div><p>Göstermek istediğin iddia $H_a$'ya gider. "Higher", "below", "changed" sözcükleri yönü verir.</p></div></details>
+    <details class="reveal"><summary>Çözümü göster</summary><div>
+      <div class="table-wrap"><table>
+        <thead><tr><th scope="col">Madde</th><th scope="col">$H_0$</th><th scope="col">$H_a$</th><th scope="col">Test</th><th scope="col">Yönü veren ifade</th></tr></thead>
+        <tbody>
+          <tr><td>(a)</td><td>$\mu = 5$</td><td>$\mu &gt; 5$</td><td>Upper-tailed</td><td>"higher"</td></tr>
+          <tr><td>(b)</td><td>$\mu = 12$</td><td>$\mu \ne 12$</td><td>Two-tailed</td><td>"changed", yön yok</td></tr>
+          <tr><td>(&zwnj;c)</td><td>$\mu = 300$</td><td>$\mu &lt; 300$</td><td>Lower-tailed</td><td>"below"</td></tr>
+          <tr><td>(d)</td><td>$\mu = 5.00$</td><td>$\mu \ne 5.00$</td><td>Two-tailed</td><td>"too low and too high"</td></tr>
+        </tbody>
+      </table></div>
+      <p>Eşitlik $H_0$'da durur. Yönü veriyi görmeden önce seç.</p>
+    </div></details>
+  </div>
+
+  <div class="box box--exam" data-exam="2026-27-QB1-Q14" id="qb1-q14"><span class="box__label">Q14 · Two Ways to Be Wrong · Week 3, slides 11–12</span>
+    <p>Before each release a team tests $H_0: \mu = 250$ ms against $H_a: \mu &gt; 250$ ms, where $\mu$ is the new build's mean response time. If $H_0$ is rejected, the release is stopped.</p>
+    <ol type="a" style="list-style-type: lower-alpha">
+      <li>Describe a Type I error and a Type II error in this context.</li>
+      <li>What does each one cost?</li>
+      <li>The team lowers $\alpha$ from 0.05 to 0.01. What happens to $\beta$?</li>
+      <li>How can both errors be made less likely at once?</li>
+    </ol>
+    <details class="hint"><summary>İpucu</summary><div><p>Type I: doğru $H_0$'ı reddetmek. Type II: yanlış $H_0$'ı reddedememek. $H_0$'ın bu ekip için anlamı "build yavaş değil".</p></div></details>
+    <details class="reveal"><summary>Çözümü göster</summary><div>
+      <ol type="a" style="list-style-type: lower-alpha">
+        <li><strong>Type I:</strong> build yavaşlamamış ama test yavaşladığını söylüyor. <strong>Type II:</strong> build gerçekten yavaşlamış ama test bunu kaçırıyor.</li>
+        <li><strong>Type I:</strong> sürüm boş yere durur, hata aramaya zaman gider. <strong>Type II:</strong> kullanıcılar daha yavaş hizmet alır, belki SLA ihlal edilir.</li>
+        <li>$\beta$ büyür. Daha katı bir test gerçek yavaşlamaların daha çoğunu kaçırır. $\alpha$ ile $\beta$ arasındaki trade-off budur.</li>
+        <li>Daha çok veri topla. $\alpha$ sabitken büyük $n$, $\beta$'yı düşürür ve power'ı artırır. Yeterli veriyle $\alpha$ da düşürülebilir ve $\beta$ küçük kalır.</li>
+      </ol>
+    </div></details>
+  </div>
+
+  <div class="box box--exam" data-exam="2026-27-QB1-Q15" id="qb1-q15"><span class="box__label">Q15 · What a p-Value Says · Week 3, slides 16–17</span>
+    <p>A two-tailed test of $H_0: \mu = 100$ gives $p = 0.03$. True or false?</p>
+    <ol type="a" style="list-style-type: lower-alpha">
+      <li>The probability that $H_0$ is true is 0.03.</li>
+      <li>If $H_0$ were true, data at least this extreme would turn up about 3% of the time.</li>
+      <li>At $\alpha = 0.05$ we reject $H_0$.</li>
+      <li>The difference from 100 is large.</li>
+      <li>At $\alpha = 0.01$ we accept $H_0$.</li>
+    </ol>
+    <details class="hint"><summary>İpucu</summary><div><p>p-value hangi varsayım altında hesaplanıyor? Neyin olasılığı?</p></div></details>
+    <details class="reveal"><summary>Çözümü göster</summary><div>
+      <div class="table-wrap"><table>
+        <thead><tr><th scope="col">Madde</th><th scope="col">Cevap</th><th scope="col">Neden</th></tr></thead>
+        <tbody>
+          <tr><td>(a)</td><td>False</td><td>$p$, $H_0$ doğru varsayılarak hesaplanır. $H_0$'ın olasılığı değildir.</td></tr>
+          <tr><td>(b)</td><td>True</td><td>p-value'nun tanımı budur.</td></tr>
+          <tr><td>(&zwnj;c)</td><td>True</td><td>$0.03 &lt; 0.05$</td></tr>
+          <tr><td>(d)</td><td>False</td><td>$p$, etkinin büyüklüğü hakkında bir şey söylemez.</td></tr>
+          <tr><td>(e)</td><td>False</td><td>$0.03 &gt; 0.01$ olduğu için fail to reject $H_0$ deriz. $H_0$ hiçbir zaman kabul edilmez.</td></tr>
+        </tbody>
+      </table></div>
+    </div></details>
+  </div>
+
+  <div class="box box--exam" data-exam="2026-27-QB1-Q16" id="qb1-q16"><span class="box__label">Q16 · A Large-Sample z Test · Week 3, slides 14 and 21</span>
+    <p>The SLA says the mean API latency is at most 120 ms. A random sample of 64 requests gives $\bar x = 124.5$ ms and $s = 16$ ms. Test at $\alpha = 0.05$.</p>
+    <ol type="a" style="list-style-type: lower-alpha">
+      <li>State the hypotheses.</li>
+      <li>Compute the test statistic, and give the rejection region.</li>
+      <li>Find the p-value.</li>
+      <li>Write the conclusion in one sentence.</li>
+    </ol>
+    <details class="hint"><summary>İpucu</summary><div><p>SLA'nın bozulduğuna kanıt arıyorsun, yani $H_a$ üst kuyrukta. $n \ge 30$ olduğu için $\sigma$ yerine $s$ kullanılabilir.</p></div></details>
+    <details class="reveal"><summary>Çözümü göster</summary><div>
+      <ol type="a" style="list-style-type: lower-alpha">
+        <li>$$H_0: \mu = 120 \qquad H_a: \mu &gt; 120$$</li>
+        <li>Örneklem rastgele ve $n = 64 \ge 30$, bu yüzden $s$, $\sigma$'nın yerine geçer.
+          $$z = \frac{\bar x - \mu_0}{s/\sqrt n} = \frac{124.5 - 120}{16/\sqrt{64}} = \frac{4.5}{2} = 2.25$$
+          Rejection region: $z &gt; 1.645$ (üst %5). $2.25 &gt; 1.645$, reject $H_0$.</li>
+        <li>$$p = P(Z \ge 2.25) = 1 - 0.9878 = 0.012$$ z tablosunda satır 2.2, sütun .05. $0.012 &lt; 0.05$, karar aynı.</li>
+        <li>$\alpha = 0.05$ düzeyinde ortalama latency'nin 120 ms'yi aştığına dair yeterli kanıt var ($z = 2.25$, $p = 0.012$).</li>
+      </ol>
+    </div></details>
+  </div>
+
+  <div class="box box--exam" data-exam="2026-27-QB1-Q17" id="qb1-q17"><span class="box__label">Q17 · A Small-Sample t Test · Week 3, slides 22–25</span>
+    <p>Sensor nodes should give a mean battery voltage of 3.70 V. Sixteen nodes give $\bar x = 3.655$ V and $s = 0.08$ V. Test at $\alpha = 0.05$, two-tailed.</p>
+    <ol type="a" style="list-style-type: lower-alpha">
+      <li>Why a t test, and what must you assume?</li>
+      <li>Compute $t$ and its degrees of freedom.</li>
+      <li>Decide with the critical value, and bound the p-value with the t table.</li>
+      <li>Write the conclusion.</li>
+    </ol>
+    <details class="hint"><summary>İpucu</summary><div><p>Two-tailed testte $\alpha$'yı ikiye böl: tabloda 0.025 sütunu. Tablodan bulduğun kuyruk alanını p-value için ikiyle çarp.</p></div></details>
+    <details class="reveal"><summary>Çözümü göster</summary><div>
+      <p>$H_0: \mu = 3.70$, $H_a: \mu \ne 3.70$.</p>
+      <ol type="a" style="list-style-type: lower-alpha">
+        <li>$n = 16 &lt; 30$ ve $\sigma$ bilinmiyor, bu yüzden t. Varsayım: voltajlar yaklaşık normal dağılıyor. Q-Q plot ile kontrol et.</li>
+        <li>$$t = \frac{\bar x - \mu_0}{s/\sqrt n} = \frac{3.655 - 3.70}{0.08/\sqrt{16}} = \frac{-0.045}{0.02} = -2.25 \qquad df = n - 1 = 15$$</li>
+        <li>t tablosunda 15 df, 0.025 sütunu: 2.131. $|-2.25| &gt; 2.131$, reject $H_0$.
+          <br>0.01 sütunu: 2.602. $2.131 &lt; 2.25 &lt; 2.602$ olduğu için tek kuyruk alanı 0.01 ile 0.025 arasında. İkiyle çarp: $0.02 &lt; p &lt; 0.05$. Yazılım 0.040 verir.</li>
+        <li>$\alpha = 0.05$ düzeyinde ortalama voltajın 3.70 V'tan farklı olduğuna dair yeterli kanıt var ($t = -2.25$, $df = 15$, $p = 0.04$).</li>
+      </ol>
+    </div></details>
+  </div>
+
+  <div class="box box--exam" data-exam="2026-27-QB1-Q18" id="qb1-q18"><span class="box__label">Q18 · Rejection Region and p-Value · Week 3, slides 16 and 19</span>
+    <p>An upper-tailed z test gives $z = 1.80$.</p>
+    <ol type="a" style="list-style-type: lower-alpha">
+      <li>Find the p-value.</li>
+      <li>Decide at $\alpha = 0.05$ and at $\alpha = 0.01$.</li>
+      <li>What would change if the test had been two-tailed?</li>
+      <li>Why must $\alpha$ and the direction be chosen before the data are seen?</li>
+    </ol>
+    <details class="hint"><summary>İpucu</summary><div><p>z tablosu soldaki alanı verir. Two-tailed p-value iki kuyruğu da sayar.</p></div></details>
+    <details class="reveal"><summary>Çözümü göster</summary><div>
+      <ol type="a" style="list-style-type: lower-alpha">
+        <li>$$p = P(Z \ge 1.80) = 1 - 0.9641 = 0.036$$ z tablosunda satır 1.8, sütun .00.</li>
+        <li>$0.036 &lt; 0.05$: reject $H_0$. $0.036 &gt; 0.01$: fail to reject $H_0$. Critical value ile de aynı: $1.80 &gt; 1.645$ ama $1.80 &lt; 2.326$.</li>
+        <li>$p = 2 \times 0.036 = 0.072 &gt; 0.05$. 0.05 düzeyinde karar fail to reject $H_0$ olur.</li>
+        <li>Aksi hâlde sonucu significant yapan $\alpha$ ve yön seçilebilir. %5 yanlış alarm sözü yalnızca kurallar baştan sabitse geçerlidir.</li>
+      </ol>
+      <p>Aynı $\alpha$ ve aynı yön için p-value ile rejection region her zaman aynı kararı verir.</p>
+    </div></details>
+  </div>
+</section>
+
+<section class="lsec" id="hipotez-testleri-2" data-min="38">
+  <h2>Part 4: Hipotez testleri II (Week 4)</h2>
+
+  <div class="box box--exam" data-exam="2026-27-QB1-Q19" id="qb1-q19"><span class="box__label">Q19 · A Test for a Proportion · Week 4, slides 5–6</span>
+    <p>Last quarter, 8% of CI builds failed. After a pipeline change, 46 of 800 builds failed. At $\alpha = 0.05$, has the failure rate dropped?</p>
+    <ol type="a" style="list-style-type: lower-alpha">
+      <li>State the hypotheses and check the condition.</li>
+      <li>Compute the test statistic and the p-value.</li>
+      <li>Write the conclusion.</li>
+    </ol>
+    <details class="hint"><summary>İpucu</summary><div><p>Hem koşulda hem standard error'da $\hat p$ değil $p_0 = 0.08$ kullanılır, çünkü hesap $H_0$ altında yapılır.</p></div></details>
+    <details class="reveal"><summary>Çözümü göster</summary><div>
+      <ol type="a" style="list-style-type: lower-alpha">
+        <li>$$H_0: p = 0.08 \qquad H_a: p &lt; 0.08$$
+          Koşul: $np_0 = 800 \times 0.08 = 64$ ve $n(1-p_0) = 800 \times 0.92 = 736$. İkisi de en az 15, z testi uygun.</li>
+        <li>$\hat p = 46/800 = 0.0575$.
+          $$z = \frac{\hat p - p_0}{\sqrt{p_0(1-p_0)/n}} = \frac{0.0575 - 0.08}{\sqrt{0.08 \times 0.92/800}} = \frac{-0.0225}{0.00959} = -2.35$$
+          $$p = P(Z \le -2.35) = 0.0094 &lt; 0.05$$
+          z tablosunda satır −2.3, sütun .05. Reject $H_0$.</li>
+        <li>$\alpha = 0.05$ düzeyinde hata oranının %8'in altına indiğine dair yeterli kanıt var ($z = -2.35$, $p = 0.009$).</li>
+      </ol>
+    </div></details>
+  </div>
+
+  <div class="box box--exam" data-exam="2026-27-QB1-Q20" id="qb1-q20"><span class="box__label">Q20 · When the Condition Fails · Week 4, slides 7–8</span>
+    <p>A network link should corrupt at most 1% of packets. In a test, 7 of 300 packets are corrupted. Is the corruption rate above 1%? Use $\alpha = 0.05$. Binomial probabilities for $n = 300$, $p = 0.01$:</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">$k$</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th></tr></thead>
+      <tbody><tr><th scope="row">$P(X = k)$</th><td>0.0490</td><td>0.1486</td><td>0.2244</td><td>0.2252</td><td>0.1689</td><td>0.1010</td><td>0.0502</td></tr></tbody>
+    </table></div>
+    <ol type="a" style="list-style-type: lower-alpha">
+      <li>Check the condition for the z test.</li>
+      <li>Compute the p-value with the normal approximation.</li>
+      <li>Compute the exact binomial p-value from the table.</li>
+      <li>Which p-value do you trust, and why?</li>
+    </ol>
+    <details class="hint"><summary>İpucu</summary><div><p>Upper-tailed exact p-value $P(X \ge 7)$'dir. Tabloda 0'dan 6'ya kadar olan değerler var: tümleyeni kullan.</p></div></details>
+    <details class="reveal"><summary>Çözümü göster</summary><div>
+      <p>$H_0: p = 0.01$, $H_a: p &gt; 0.01$.</p>
+      <ol type="a" style="list-style-type: lower-alpha">
+        <li>$np_0 = 300 \times 0.01 = 3 &lt; 15$. Koşul sağlanmıyor.</li>
+        <li>$\hat p = 7/300 = 0.0233$.
+          $$z = \frac{7/300 - 0.01}{\sqrt{0.01 \times 0.99/300}} = \frac{0.0133}{0.00574} = 2.32$$
+          $$p = P(Z \ge 2.32) = 1 - 0.9898 = 0.010$$</li>
+        <li>Tablodaki yedi olasılığın toplamı 0.9673.
+          $$P(X \ge 7) = 1 - (0.0490 + 0.1486 + \cdots + 0.0502) = 1 - 0.9673 = 0.033$$</li>
+        <li>Exact teste güven, çünkü normal approximation'ın koşulu sağlanmıyor. $\alpha = 0.05$'te ikisi de $H_0$'ı reddeder: corruption rate'in %1'i aştığına dair yeterli kanıt var. Ama normal yaklaşımın $p$'si gerçek değerin yaklaşık üçte biri. $\alpha = 0.025$ olsaydı iki test ayrı karar verirdi ($0.010 &lt; 0.025 &lt; 0.033$).</li>
+      </ol>
+    </div></details>
+  </div>
+
+  <div class="box box--exam" data-exam="2026-27-QB1-Q21" id="qb1-q21"><span class="box__label">Q21 · A Test for a Variance · Week 4, slides 10–13</span>
+    <p>A clock's jitter must have a standard deviation of at most 2.0 ns. Fifteen measurements give $s = 2.7$ ns. Test at $\alpha = 0.05$.</p>
+    <ol type="a" style="list-style-type: lower-alpha">
+      <li>State the hypotheses and compute the test statistic.</li>
+      <li>Decide with the chi-square table, and bound the p-value.</li>
+      <li>What must be true about the data for this test to be valid?</li>
+    </ol>
+    <details class="hint"><summary>İpucu</summary><div><p>$\chi^2 = (n-1)s^2/\sigma_0^2$. Verilen değerler standard deviation, formüle kareleri girer.</p></div></details>
+    <details class="reveal"><summary>Çözümü göster</summary><div>
+      <ol type="a" style="list-style-type: lower-alpha">
+        <li>Şartnameyi yalnızca fazla jitter bozar, test upper-tailed.
+          $$H_0: \sigma = 2.0 \qquad H_a: \sigma &gt; 2.0$$
+          $$\chi^2 = \frac{(n-1)s^2}{\sigma_0^2} = \frac{14 \times 2.7^2}{2.0^2} = \frac{14 \times 7.29}{4} = 25.52 \qquad df = 14$$</li>
+        <li>14 df için üst %5 noktası 23.685. $25.52 &gt; 23.685$, reject $H_0$.
+          <br>Üst %2.5 noktası 26.119. $23.685 &lt; 25.52 &lt; 26.119$ olduğu için $0.025 &lt; p &lt; 0.05$.
+          <br>$\alpha = 0.05$ düzeyinde jitter'ın standard deviation'ının 2.0 ns'yi aştığına dair yeterli kanıt var.</li>
+        <li>Ölçümler normal bir population'dan gelmeli. Önce Q-Q plot'a bak. Çarpık veride bu test çok fazla yanlış alarm verir ve daha çok veri toplamak bunu düzeltmez.</li>
+      </ol>
+    </div></details>
+  </div>
+
+  <div class="box box--exam" data-exam="2026-27-QB1-Q22" id="qb1-q22"><span class="box__label">Q22 · Computing β and Power · Week 4, slides 16–17</span>
+    <p>A z test of $H_0: \mu = 50$ against $H_a: \mu &gt; 50$ uses $\sigma = 12$, $n = 36$ and $\alpha = 0.05$. Suppose the true mean is 54.</p>
+    <ol type="a" style="list-style-type: lower-alpha">
+      <li>Find the cut-off for $\bar x$ above which $H_0$ is rejected.</li>
+      <li>Find $\beta$.</li>
+      <li>Find the power and interpret it.</li>
+    </ol>
+    <details class="hint"><summary>İpucu</summary><div><p>Sınırı $H_0$'ın dünyasında bul (merkez 50). $\beta$'yı gerçek dünyada hesapla (merkez 54): $\bar x$'in sınırın altında kalma olasılığı.</p></div></details>
+    <details class="reveal"><summary>Çözümü göster</summary><div>
+      <ol type="a" style="list-style-type: lower-alpha">
+        <li>$$\text{SE} = \frac{12}{\sqrt{36}} = 2 \qquad \bar x^* = 50 + 1.645 \times 2 = 53.29$$ $\bar x &gt; 53.29$ ise reject $H_0$.</li>
+        <li>$\beta$, gerçek mean 54 iken $\bar x$'in 53.29'un altında kalma olasılığıdır.
+          $$z = \frac{53.29 - 54}{2} = -0.355 \qquad \beta = P(Z &lt; -0.355) \approx 0.361$$
+          Tabloda −0.35 için 0.3632, −0.36 için 0.3594 var. −0.355 ikisinin tam ortası: $(0.3632 + 0.3594)/2 = 0.3613$.</li>
+        <li>$$\text{power} = 1 - \beta = 1 - 0.361 = 0.639$$ Gerçek mean 54 ise test bunu yaklaşık %64 olasılıkla yakalar, %36 olasılıkla kaçırır.</li>
+      </ol>
+    </div></details>
+  </div>
+
+  <div class="box box--exam" data-exam="2026-27-QB1-Q23" id="qb1-q23"><span class="box__label">Q23 · Choosing the Sample Size · Week 4, slides 18–19</span>
+    <p>The same test as in Q22: $\sigma = 12$, $\alpha = 0.05$, one-tailed.</p>
+    <p class="src">Not: Q22'deki test $H_0: \mu = 50$, $H_a: \mu &gt; 50$.</p>
+    <ol type="a" style="list-style-type: lower-alpha">
+      <li>What $n$ gives power 0.90 when the true mean is 54?</li>
+      <li>What $n$ is needed if the true mean is only 52?</li>
+      <li>Name two other ways to raise the power, and what each one costs.</li>
+    </ol>
+    <details class="hint"><summary>İpucu</summary><div><p>$n = \left(\dfrac{(z_\alpha + z_\beta)\,\sigma}{\delta}\right)^2$, $\delta$ gerçek mean ile $\mu_0$ arasındaki fark. Power 0.90 ise $\beta = 0.10$. Sonucu her zaman yukarı yuvarla.</p></div></details>
+    <details class="reveal"><summary>Çözümü göster</summary><div>
+      <ol type="a" style="list-style-type: lower-alpha">
+        <li>$\delta = 54 - 50 = 4$, $z_{0.05} = 1.645$, $z_{0.10} = 1.282$.
+          $$n = \left(\frac{(1.645 + 1.282) \times 12}{4}\right)^2 = 8.781^2 = 77.1 \;\to\; 78$$</li>
+        <li>$\delta = 52 - 50 = 2$. Power yine 0.90.
+          $$n = \left(\frac{2.927 \times 12}{2}\right)^2 = 17.562^2 = 308.4 \;\to\; 309$$
+          Yarı büyüklükte etki, dört kat veri ister.</li>
+        <li><strong>Daha büyük $\alpha$:</strong> bedeli daha çok yanlış alarm. <strong>Daha küçük $\sigma$:</strong> daha iyi ölçüm ya da daha kontrollü deney gerekir, bedeli emek. $\delta$'yı power artırmak için seçemezsin, onu pratikte hangi farkın önemli olduğu belirler.</li>
+      </ol>
+    </div></details>
+  </div>
+
+  <div class="box box--exam" data-exam="2026-27-QB1-Q24" id="qb1-q24"><span class="box__label">Q24 · Intervals, Importance, Many Tests · Week 4, slides 23–26</span>
+    <p>Three short questions.</p>
+    <ol type="a" style="list-style-type: lower-alpha">
+      <li>A 95% confidence interval for a mean latency is 101.2 to 108.6 ms. Would a two-tailed test of $H_0: \mu = 100$ reject at $\alpha = 0.05$? Can you tell for $\alpha = 0.01$?</li>
+      <li>With 2 million requests, a 0.02 ms rise in mean latency gives $p &lt; 0.001$. Is it important? What should be reported?</li>
+      <li>After a deployment, 10 independent metrics are each tested at $\alpha = 0.05$, and nothing has really changed. What is the chance of at least one false alarm? What level does Bonferroni use?</li>
+    </ol>
+    <details class="hint"><summary>İpucu</summary><div><p>(a) $\alpha$ düzeyindeki two-tailed test, $1-\alpha$ güven aralığıyla eşleşir. (&zwnj;c) Önce hiç yanlış alarm olmama olasılığını bul.</p></div></details>
+    <details class="reveal"><summary>Çözümü göster</summary><div>
+      <ol type="a" style="list-style-type: lower-alpha">
+        <li>Evet. 100, %95 aralığın (101.2, 108.6) dışında, bu yüzden test 0.05'te $H_0$'ı reddeder. 0.01 için %99 aralık gerekir. O aralık daha geniştir ve 100'ü içerebilir. Eldeki bilgiyle söylenemez.</li>
+        <li>Statistically significant, ama 0.02 ms neredeyse kesinlikle önemsiz. Çok büyük $n$ ile hemen her fark significant çıkar. Etkiyi confidence interval'ıyla raporla ve SLA'ya göre değerlendir.</li>
+        <li>Tek testte yanlış alarm olmama olasılığı 0.95. On bağımsız testte:
+          $$P(\text{en az bir yanlış alarm}) = 1 - 0.95^{10} = 0.40$$
+          Bonferroni her metriği $0.05/10 = 0.005$ düzeyinde test eder. O zaman:
+          $$1 - 0.995^{10} = 0.049$$
+          Toplam yanlış alarm olasılığı yeniden 0.05'in altında kalır.</li>
+      </ol>
+    </div></details>
+  </div>
+
+  <div class="box box--exam" data-exam="2026-27-QB1-Q25" id="qb1-q25"><span class="box__label">Q25 · Which Test? · Week 4, slide 27</span>
+    <p>For each situation, name the parameter, the test statistic and the condition you must check.</p>
+    <ol type="a" style="list-style-type: lower-alpha">
+      <li>25 voltage readings: is the standard deviation above 0.05 V?</li>
+      <li>63 of 900 users cancelled: is the cancellation rate above 5%?</li>
+      <li>12 runs of a job with roughly normal times: is the mean run time different from 40 s?</li>
+      <li>200 page loads: is the mean load time above 2 s?</li>
+      <li>5 of 400 chips are defective: is the defect rate above 0.5%?</li>
+    </ol>
+    <details class="hint"><summary>İpucu</summary><div><p>Önce parametre: mean, proportion, variance? Mean ise $n$'ye bak, proportion ise $np_0$'ı 15 ile karşılaştır.</p></div></details>
+    <details class="reveal"><summary>Çözümü göster</summary><div>
+      <div class="table-wrap"><table>
+        <thead><tr><th scope="col">Madde</th><th scope="col">Parameter</th><th scope="col">Statistic</th><th scope="col">Kontrol</th></tr></thead>
+        <tbody>
+          <tr><td>(a)</td><td>Variance</td><td>$\chi^2 = (n-1)s^2/\sigma_0^2$, 24 df</td><td>Veri normal olmalı, bu koşul katıdır</td></tr>
+          <tr><td>(b)</td><td>Proportion</td><td>z, SE'de $p_0 = 0.05$</td><td>$900 \times 0.05 = 45 \ge 15$ (ve $900 \times 0.95 = 855 \ge 15$)</td></tr>
+          <tr><td>(&zwnj;c)</td><td>Mean</td><td>t, 11 df</td><td>Yaklaşık normal (Q-Q plot)</td></tr>
+          <tr><td>(d)</td><td>Mean</td><td>$s$ ile z ($n \ge 30$), t de olur</td><td>Random sample</td></tr>
+          <tr><td>(e)</td><td>Proportion</td><td>Exact binomial test</td><td>$400 \times 0.005 = 2 &lt; 15$, z testi uygun değil</td></tr>
+        </tbody>
+      </table></div>
+      <p>Koşul testin parçasıdır. Hesaba başlamadan önce kontrol et.</p>
+    </div></details>
+  </div>
+</section>
+
+<section class="lsec" id="tablo-degerleri" data-min="2">
+  <h2>Kullanılan tablo değerleri</h2>
+  <p>z tablosu $z$'nin solundaki alanı verir. t ve chi-square tablolarında sütun başlığı üst kuyruk alanıdır. Değerleri kendi tablonda bulmayı dene.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th scope="col">Tablo</th><th scope="col">Aranan</th><th scope="col">Değer</th><th scope="col">Soru</th></tr></thead>
+    <tbody>
+      <tr><td>z</td><td>$P(Z &lt; 1.50)$</td><td>0.9332</td><td>Q9</td></tr>
+      <tr><td>z</td><td>$P(Z &lt; 1.80)$</td><td>0.9641</td><td>Q18</td></tr>
+      <tr><td>z</td><td>$P(Z &lt; 2.00)$</td><td>0.9772</td><td>Q11</td></tr>
+      <tr><td>z</td><td>$P(Z &lt; 2.25)$</td><td>0.9878</td><td>Q16</td></tr>
+      <tr><td>z</td><td>$P(Z &lt; 2.32)$</td><td>0.9898</td><td>Q20</td></tr>
+      <tr><td>z</td><td>$P(Z &lt; -2.35)$</td><td>0.0094</td><td>Q19</td></tr>
+      <tr><td>z</td><td>$P(Z &lt; -0.35)$, $P(Z &lt; -0.36)$</td><td>0.3632, 0.3594</td><td>Q22</td></tr>
+      <tr><td>z</td><td>Üst kuyruk 0.10, 0.05, 0.01</td><td>1.282, 1.645, 2.326</td><td>Q16, Q18, Q22, Q23</td></tr>
+      <tr><td>t, 15 df</td><td>Üst kuyruk 0.025, 0.01</td><td>2.131, 2.602</td><td>Q17</td></tr>
+      <tr><td>$\chi^2$, 14 df</td><td>Üst kuyruk 0.05, 0.025</td><td>23.685, 26.119</td><td>Q21</td></tr>
+    </tbody>
+  </table></div>
+</section>
+</article>

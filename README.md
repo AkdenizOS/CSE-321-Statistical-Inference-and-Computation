@@ -69,7 +69,7 @@ after the deadline. You may discuss assignments with classmates, not solve them 
 | 5 | Two-sample inference I: independent means, pooled vs. Welch | §9.1–9.2 | [slides](resources/2026-2027-fall/05-comparing-two-means.pdf) · [notebook](resources/2026-2027-fall/notebooks/week05_06_two_samples.ipynb) |
 | 6 | Two-sample inference II: paired, proportions, variances | §9.3–9.6 | [slides](resources/2026-2027-fall/06-two-samples-ii.pdf) · [notebook](resources/2026-2027-fall/notebooks/week05_06_two_samples.ipynb) |
 | 7 | Categorical data: goodness of fit, contingency tables | Ch. 13 | [slides](resources/2026-2027-fall/07-categorical-data.pdf) |
-| 8 | **Midterm examination** | | [keys A–D](exams/2026-2027-fall-midterm-keys.pdf) |
+| 8 | **Midterm examination** | | [keys A–D](exams/2026-2027-fall-midterm-keys.pdf) · [solve in the lab](https://akdenizos.org/lab/cse-321/?konu=vize-2026-2027) |
 | 9 | Experimental design and ANOVA (one-way, multiple comparisons, blocks, interaction) | §10.1–10.5 | [slides](resources/2026-2027-fall/08-experimental-design-and-anova.pdf) |
 | 10 | ANOVA II: randomised block and two-factor factorial designs | §10.4–10.5 | *(covered in Week 9 slides)* |
 | 11 | Simple linear regression and correlation | Ch. 11 | |
@@ -82,12 +82,12 @@ The schedule is tentative. Notebooks run with the packages in
 
 Question banks for weeks 1–4 and weeks 5–9 (final) are in [`resources/2026-2027-fall/examples/`](resources/2026-2027-fall/examples/).
 
-| Set | Full version | Questions only |
-|-----|--------------|----------------|
-| Question Bank 1 (Weeks 1–4) | [PDF](resources/2026-2027-fall/examples/question-bank-1-weeks-01-04.pdf) | [PDF](resources/2026-2027-fall/examples/question-bank-1-weeks-01-04-questions-only.pdf) |
-| Question Bank 2 (Weeks 1–4) | [PDF](resources/2026-2027-fall/examples/question-bank-2-weeks-01-04.pdf) | [PDF](resources/2026-2027-fall/examples/question-bank-2-weeks-01-04-questions-only.pdf) |
-| Question Bank 3 — Final (Weeks 5–9) | [PDF](resources/2026-2027-fall/examples/question-bank-3-final-weeks-05-09.pdf) | [PDF](resources/2026-2027-fall/examples/question-bank-3-final-weeks-05-09-questions-only.pdf) |
-| Question Bank 4 — Final In Class (Weeks 5–9) | [PDF](resources/2026-2027-fall/examples/question-bank-4-final-in-class-weeks-05-09.pdf) | [PDF](resources/2026-2027-fall/examples/question-bank-4-final-in-class-weeks-05-09-questions-only.pdf) |
+| Set | Solve in the lab | Full version | Questions only |
+|-----|------------------|--------------|----------------|
+| Question Bank 1 (Weeks 1–4) | [lab](https://akdenizos.org/lab/cse-321/?konu=soru-bankasi-1) | [PDF](resources/2026-2027-fall/examples/question-bank-1-weeks-01-04.pdf) | [PDF](resources/2026-2027-fall/examples/question-bank-1-weeks-01-04-questions-only.pdf) |
+| Question Bank 2 (Weeks 1–4) | [lab](https://akdenizos.org/lab/cse-321/?konu=soru-bankasi-2) | [PDF](resources/2026-2027-fall/examples/question-bank-2-weeks-01-04.pdf) | [PDF](resources/2026-2027-fall/examples/question-bank-2-weeks-01-04-questions-only.pdf) |
+| Question Bank 3 — Final (Weeks 5–9) | [lab](https://akdenizos.org/lab/cse-321/?konu=soru-bankasi-3) | [PDF](resources/2026-2027-fall/examples/question-bank-3-final-weeks-05-09.pdf) | [PDF](resources/2026-2027-fall/examples/question-bank-3-final-weeks-05-09-questions-only.pdf) |
+| Question Bank 4 — Final In Class (Weeks 5–9) | [lab](https://akdenizos.org/lab/cse-321/?konu=soru-bankasi-4) | [PDF](resources/2026-2027-fall/examples/question-bank-4-final-in-class-weeks-05-09.pdf) | [PDF](resources/2026-2027-fall/examples/question-bank-4-final-in-class-weeks-05-09-questions-only.pdf) |
 
 ## How to study with this repository
 

@@ -1,0 +1,612 @@
+<header class="lesson-head">
+  <div class="lesson-head__meta"><span class="chip">W5–W9</span><span class="chip chip--exam">Final</span><span class="chip">QB4</span></div>
+  <h1>Soru bankası 4: derste çözülen final soruları</h1>
+  <p class="lead">Finalin kapsadığı 5–9. haftalardan 18 soru. Her soruyu önce kâğıtta çöz, sonra çözümü aç. Her testte dört adımı yaz: hipotezler, koşul, istatistik ile p-value, problemin dilinde karar.</p>
+</header>
+<article class="lesson">
+
+<section class="lsec" id="part-1-two-means" data-min="17">
+  <h2>Part 1: İki ortalamayı karşılaştırma (Week 5)</h2>
+
+  <div class="box box--exam" data-exam="2026-27-QB4-Q1" id="qb4-q1"><span class="box__label">Q1 · Find the Errors: Pooled t · Week 5, slides 17–22</span>
+    <p>Two database drivers, independent runs, query time (ms): driver 1, n = 10, mean 64, s = 6; driver 2, n = 12, mean 58, s = 8. $H_a$: the means differ, $\alpha=0.05$. A student's solution:</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Line</th><th scope="col">Student's work</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>$s_p^2 = (36 + 64)/2 = 50$, so $s_p = 7.07$</td></tr>
+        <tr><td>2</td><td>$SE = 7.07 \times \sqrt{1/10 + 1/12} = 3.03$</td></tr>
+        <tr><td>3</td><td>$t = 6/3.03 = 1.98$ with df = 10 + 12 = 22; critical value 2.074</td></tr>
+        <tr><td>4</td><td>1.98 &lt; 2.074, so $H_0$ is true: the drivers are equally fast.</td></tr>
+      </tbody>
+    </table></div>
+    <ol type="a" style="list-style-type:lower-alpha">
+      <li>Find every error and correct it.</li>
+      <li>Does the corrected test change the decision?</li>
+    </ol>
+    <details class="hint"><summary>İpucu</summary><div>Pooled variance'ta her grubun ağırlığı $n_i-1$. Gruplar eşit büyüklükte değilse düz ortalama alınmaz.</div></details>
+    <details class="reveal"><summary>Çözümü göster</summary><div>
+      <ol type="a" style="list-style-type:lower-alpha">
+        <li>
+          <p><strong>Line 1 yanlış:</strong> varyanslar $n-1$ ile ağırlıklandırılmamış.</p>
+          $$s_p^2=\frac{(n_1-1)s_1^2+(n_2-1)s_2^2}{n_1+n_2-2}=\frac{9\times 36+11\times 64}{20}=\frac{1028}{20}=51.4,\qquad s_p=\sqrt{51.4}=7.17$$
+          <p><strong>Line 2:</strong> formül doğru, içine yanlış $s_p$ konmuş.</p>
+          $$SE=s_p\sqrt{\frac1{n_1}+\frac1{n_2}}=7.17\times 0.428=3.07$$
+          <p><strong>Line 3 yanlış:</strong> iki ortalama tahmin edildiği için $df=n_1+n_2-2=20$. Critical value 2.086.</p>
+          $$t=\frac{64-58}{3.07}=1.95$$
+          <p><strong>Line 4 yanlış:</strong> doğru ifade "fail to reject $H_0$". Test $H_0$'ın doğru olduğunu göstermez.</p>
+        </li>
+        <li>Karar değişmez. $1.95 &lt; 2.086$ ve $p=0.065 &gt; 0.05$, yani fail to reject. İki sürücünün ortalama sorgu süresinin farklı olduğuna dair yeterli kanıt yok. Bu, sürelerin eşit olduğu anlamına gelmez: 10 ve 12 çalıştırmayla gerçek bir 6 ms fark kolayca kaçırılabilir.</li>
+      </ol>
+      <p><strong>Akılda kalsın:</strong> $n-1$ ile ağırlıklandır, $n_1+n_2-2$ df kullan, "$H_0$ is true" yazma.</p>
+    </div></details>
+  </div>
+
+  <div class="box box--exam" data-exam="2026-27-QB4-Q2" id="qb4-q2"><span class="box__label">Q2 · Working Back from an Interval · Week 5, slides 34–35</span>
+    <p>A report says only: “Welch 95% CI for $\mu_1-\mu_2$: (2.1, 9.9) ms, $\nu=30$.”</p>
+    <ol type="a" style="list-style-type:lower-alpha">
+      <li>Find the estimated difference and its standard error (t, 30 df, 0.025 per tail: 2.042).</li>
+      <li>Find the t statistic for $H_0$: $\mu_1=\mu_2$ and decide at $\alpha=0.05$, two-tailed.</li>
+      <li>Would the 99% interval contain 0? (t, 30 df, 0.005 per tail: 2.750.)</li>
+      <li>Which of these $H_0$ values are rejected at $\alpha=0.05$: a difference of 0, 5 or 10 ms?</li>
+    </ol>
+    <details class="hint"><summary>İpucu</summary><div>Aralık "tahmin ± $t^*\times SE$" biçiminde. Orta nokta tahmini, yarı genişlik $t^*\times SE$ çarpımını verir.</div></details>
+    <details class="reveal"><summary>Çözümü göster</summary><div>
+      <ol type="a" style="list-style-type:lower-alpha">
+        <li>
+          <p>Tahmin aralığın ortası, standard error yarı genişliğin $t^*$ değerine bölümü:</p>
+          $$\bar x_1-\bar x_2=\frac{2.1+9.9}{2}=6.0\text{ ms}$$
+          $$SE=\frac{(9.9-2.1)/2}{2.042}=\frac{3.9}{2.042}=1.91\text{ ms}$$
+        </li>
+        <li>
+          <p>$H_0$ farkın 0 olduğunu söylüyor:</p>
+          $$t=\frac{6.0-0}{1.91}=3.14 &gt; 2.042,\qquad p=0.004$$
+          <p>Reject $H_0$: iki ortalama farklı.</p>
+        </li>
+        <li>
+          <p>%99 aralık için $t^*=2.750$:</p>
+          $$6.0\pm 2.750\times 1.91=6.0\pm 5.25\;\rightarrow\;(0.75,\ 11.25)$$
+          <p>Hayır, 0 bu aralıkta da yok. Dolayısıyla $p &lt; 0.01$.</p>
+        </li>
+        <li>0 ve 10, (2.1, 9.9) aralığının dışında: reject. 5 aralığın içinde: fail to reject.</li>
+      </ol>
+      <p><strong>Akılda kalsın:</strong> aralık testi içinde taşır. %95 aralığın dışında kalan her $H_0$ değeri two-tailed testte $\alpha=0.05$ düzeyinde reddedilir.</p>
+    </div></details>
+  </div>
+
+  <!-- Kaynak: Question Bank 4, Q3, Week 5, slides 36-37 -->
+  <div class="quiz" id="qb4-q3">
+    <p class="quiz__q"><strong>Q3.</strong> Two studies compare a new and an old build with a pooled t test. Study 1: 20 builds per version, Cohen's d = 0.9. Study 2: 2,000 builds per version, d = 0.09. Both give t = 2.85. Which statement is correct?</p>
+    <button class="quiz__opt">Both studies found the same effect, because t is the same.<span class="why">Yanlış. Etkiyi standart sapma cinsinden $d$ ölçer: 0.9 büyük, 0.09 ihmal edilebilir. $t$ örneklem büyüklüğünü de içerir.</span></button>
+    <button class="quiz__opt">Study 2 found the larger effect, because it used more data.<span class="why">Yanlış. Çok veri $SE$'yi küçültür, etkiyi büyütmez. Study 2'nin etkisi on kat daha küçük: 0.09'a karşı 0.9.</span></button>
+    <button class="quiz__opt" data-correct>The p-values are nearly equal (0.007 and 0.004), but study 1's difference is ten times larger relative to the spread.<span class="why">Doğru. Eşit gruplarda $t=d\sqrt{n/2}$: $0.9\sqrt{10}=2.85$ ve $0.09\sqrt{1000}=2.85$. $t$, $\sqrt n$ ile büyür, $d$ büyümez. Her p-value'nun yanında $d$ ya da bir güven aralığı ver.</span></button>
+    <button class="quiz__opt">Study 1 cannot be trusted, because 20 builds is less than 30.<span class="why">Yanlış. Küçük örneklem için t dağılımı kullanılır. Koşul verinin kabaca normal olması, $n\ge 30$ değil.</span></button>
+    <button class="quiz__opt">Since p &lt; 0.01 in both, both differences are practically important.<span class="why">Yanlış. Küçük p-value farkın büyük olasılıkla gerçek olduğunu söyler, büyük olduğunu söylemez. $d=0.09$ pratikte önemsiz kalabilir.</span></button>
+  </div>
+</section>
+
+<section class="lsec" id="part-2-two-samples" data-min="24">
+  <h2>Part 2: Eşli veri, oranlar ve permutation (Week 6)</h2>
+
+  <div class="box box--exam" data-exam="2026-27-QB4-Q4" id="qb4-q4"><span class="box__label">Q4 · Firmware and Eight SSDs · Week 6, slides 5–11</span>
+    <p>Write latency (ms) of 8 SSDs was measured before and after a firmware update. The reductions (before − after) are: 1.2, 0.8, 1.5, 0.3, 1.1, 0.9, 1.4, 0.8.</p>
+    <ol type="a" style="list-style-type:lower-alpha">
+      <li>Find the mean and standard deviation of the reductions.</li>
+      <li>Test at $\alpha=0.01$ whether the update lowers the latency.</li>
+      <li>Find a 95% confidence interval for the mean reduction.</li>
+      <li>Why are only the 8 reductions needed, and not the 16 latencies?</li>
+    </ol>
+    <details class="hint"><summary>İpucu</summary><div>Aynı disk iki kez ölçülmüş. Farkları tek bir örneklem gibi ele al: $df=8-1$. "Lowers" sözcüğü one-tailed test demek.</div></details>
+    <details class="reveal"><summary>Çözümü göster</summary><div>
+      <ol type="a" style="list-style-type:lower-alpha">
+        <li>
+          <p>Farkların toplamı 8.0:</p>
+          $$\bar d=\frac{8.0}{8}=1.0\text{ ms}$$
+          <p>Kareli sapmalar 0.04, 0.04, 0.25, 0.49, 0.01, 0.01, 0.16, 0.04. Toplamları 1.04.</p>
+          $$s_d=\sqrt{\frac{1.04}{7}}=\sqrt{0.149}=0.385\text{ ms}$$
+        </li>
+        <li>
+          <p>$H_0:\mu_d=0$, $H_a:\mu_d &gt; 0$. Koşul: farklar kabaca normal ve diskler birbirinden bağımsız.</p>
+          $$SE=\frac{0.385}{\sqrt 8}=0.136,\qquad t=\frac{1.0-0}{0.136}=7.34$$
+          <p>$df=7$ için tek kuyrukta 0.0005 alan bırakan değer 5.408. $7.34 &gt; 5.408$, yani $p &lt; 0.0005 &lt; 0.01$. Reject $H_0$: güncelleme ortalama yazma gecikmesini düşürüyor.</p>
+        </li>
+        <li>
+          <p>$df=7$, her kuyrukta 0.025 için $t^*=2.365$:</p>
+          $$1.0\pm 2.365\times 0.136=1.0\pm 0.32\;\rightarrow\;(0.68,\ 1.32)\text{ ms}$$
+          <p>Ortalama düşüş %95 güvenle 0.68 ile 1.32 ms arasında.</p>
+        </li>
+        <li>Her SSD kendisiyle karşılaştırılıyor. Diskten diske değişen hız farkı, çıkarma yapılınca her farkta sadeleşir. Geriye yalnızca güncellemenin etkisi ve ölçüm gürültüsü kalır.</li>
+      </ol>
+      <p><strong>Akılda kalsın:</strong> eşli veri, farklardan oluşan tek örneklemdir ve $n-1$ df kullanır.</p>
+    </div></details>
+  </div>
+
+  <div class="box box--exam" data-exam="2026-27-QB4-Q5" id="qb4-q5"><span class="box__label">Q5 · How Many Users per Variant? · Week 6, slides 25–26</span>
+    <p>A team plans an A/B test of a checkout page. The current conversion rate is 5%; they want to detect a rise to 7%.</p>
+    <ol type="a" style="list-style-type:lower-alpha">
+      <li>Find the users needed per variant for a one-tailed test at $\alpha=0.05$ with power 0.80.</li>
+      <li>Repeat for a two-tailed test. Why is it larger?</li>
+      <li>They can get only 1,000 users per variant. What happens to the power, and what are their options?</li>
+    </ol>
+    <details class="hint"><summary>İpucu</summary><div>$n=\dfrac{(z_\alpha+z_\beta)^2(p_1q_1+p_2q_2)}{\delta^2}$. Power 0.80 için $z_\beta=0.842$. Sonucu her zaman yukarı yuvarla.</div></details>
+    <details class="reveal"><summary>Çözümü göster</summary><div>
+      <ol type="a" style="list-style-type:lower-alpha">
+        <li>
+          <p>$\delta=0.07-0.05=0.02$ ve varyans terimi:</p>
+          $$p_1q_1+p_2q_2=0.05\times 0.95+0.07\times 0.93=0.0475+0.0651=0.1126$$
+          $$n=\frac{(1.645+0.842)^2\times 0.1126}{0.02^2}=\frac{6.185\times 0.1126}{0.0004}=1741.1\;\rightarrow\;1742$$
+          <p>Varyant başına 1742 kullanıcı gerekir.</p>
+        </li>
+        <li>
+          <p>$z_\alpha$ yerine $z_{\alpha/2}=1.96$ gelir:</p>
+          $$n=\frac{(1.96+0.842)^2\times 0.1126}{0.0004}=2210.1\;\rightarrow\;2211$$
+          <p>Two-tailed testte $\alpha$ iki kuyruğa bölünür. Kesim noktası 1.645'ten 1.96'ya çıkar, aynı power için daha çok kullanıcı gerekir.</p>
+        </li>
+        <li>
+          <p>Power 0.80'in epey altına iner. Aynı normal yaklaşımla one-tailed test için:</p>
+          $$SE=\sqrt{\frac{0.1126}{1000}}=0.0106,\qquad \text{power}\approx P\!\left(Z &lt; \frac{0.02}{0.0106}-1.645\right)=P(Z &lt; 0.24)\approx 0.59$$
+          <p>Two-tailed testte yaklaşık 0.47. Gerçek 2 puanlık artış sık sık kaçırılır. Seçenekler: testi daha uzun sürdürmek, düşük power'ı kabul edip raporda belirtmek ya da daha büyük bir artışı hedeflemek.</p>
+        </li>
+      </ol>
+      <p><strong>Akılda kalsın:</strong> örneklem büyüklüğü $(z_\alpha+z_\beta)^2$ ile büyür, aranan farkın karesiyle ters orantılıdır.</p>
+    </div></details>
+  </div>
+
+  <div class="box box--exam" data-exam="2026-27-QB4-Q6" id="qb4-q6"><span class="box__label">Q6 · List Every Split · Week 6, slides 35–36</span>
+    <p>Two CPUs, compile time (s): CPU A took 8 and 9; CPU B took 4, 5 and 7. $H_a$: A is slower. Statistic: mean of A − mean of B.</p>
+    <ol type="a" style="list-style-type:lower-alpha">
+      <li>How many ways can the five times be split into a group of 2 and a group of 3?</li>
+      <li>List the splits whose statistic is at least the observed one. Find the permutation p-value.</li>
+      <li>What is the smallest p-value this design can ever give? What does that mean at $\alpha=0.05$?</li>
+    </ol>
+    <details class="hint"><summary>İpucu</summary><div>Beş süreden hangi ikisinin "A" etiketi alacağını seç. $H_0$ altında bütün seçimler eşit olasılıklı.</div></details>
+    <details class="reveal"><summary>Çözümü göster</summary><div>
+      <ol type="a" style="list-style-type:lower-alpha">
+        <li><p>Beş süreden A etiketini alacak ikisini seç:</p>
+          $$\binom52=10$$</li>
+        <li>
+          <p>Gözlenen istatistik:</p>
+          $$\frac{8+9}{2}-\frac{4+5+7}{3}=8.5-5.33=3.17$$
+          <div class="table-wrap"><table>
+            <thead><tr><th scope="col">Times labelled A</th><th scope="col">A mean − B mean</th><th scope="col">At least 3.17?</th></tr></thead>
+            <tbody>
+              <tr><td>8, 9 (observed)</td><td>3.17</td><td>Yes</td></tr>
+              <tr><td>9, 7</td><td>2.33</td><td>No</td></tr>
+              <tr><td>8, 7</td><td>1.50</td><td>No</td></tr>
+              <tr><td>all 7 others</td><td>0.67 or less</td><td>No</td></tr>
+            </tbody>
+          </table></div>
+          <p>Yalnızca gözlenen bölünme koşulu sağlar: $p=1/10=0.10$.</p>
+        </li>
+        <li>En küçük p-value da $1/10=0.10$, çünkü gözlenen bölünme her zaman sayılır. 2 ve 3 çalıştırmayla bu test, veri ne olursa olsun $\alpha=0.05$'te reject edemez. Daha çok çalıştırma gerekir.</li>
+      </ol>
+      <p><strong>Akılda kalsın:</strong> çok küçük örneklemlerde olası bölünme sayısı, ulaşılabilecek en küçük p-value'yu sınırlar.</p>
+    </div></details>
+  </div>
+
+  <!-- Kaynak: Question Bank 4, Q7, Week 6, slides 19 and 24 -->
+  <div class="quiz" id="qb4-q7">
+    <p class="quiz__q"><strong>Q7.</strong> An A/B test of a sign-up button reports: new minus old sign-up rate, 95% CI (−0.004, 0.034). Which statement is correct?</p>
+    <button class="quiz__opt">The new button is better, because most of the interval is above 0.<span class="why">Yanlış. Aralık 0'ı içeriyor. Büyük kısmının pozitif olması artışı kanıtlamaz.</span></button>
+    <button class="quiz__opt">The new button is worse, because the interval contains negative values.<span class="why">Yanlış. Aralık hem negatif hem pozitif değer içeriyor, iki yön de kanıtlanmış değil.</span></button>
+    <button class="quiz__opt" data-correct>At $\alpha=0.05$ (two-tailed) there is no significant difference; the true gain may be anywhere from −0.4 to +3.4 points.<span class="why">Doğru. Tahmin aralığın ortası: $(-0.004+0.034)/2=0.015$. Veri, 0.4 puanlık küçük bir kayıptan 3.4 puanlık kazanca kadar her değerle uyumlu. Aralığın iki ucunu da oku.</span></button>
+    <button class="quiz__opt">The two buttons have exactly the same sign-up rate.<span class="why">Yanlış. "Not significant" eşit demek değil. Testin power'ı yetersiz kalmış olabilir.</span></button>
+    <button class="quiz__opt">95% of users gained between −0.4 and 3.4 points.<span class="why">Yanlış. Aralık iki population oranının farkı hakkında, tek tek kullanıcılar hakkında değil.</span></button>
+  </div>
+</section>
+
+<section class="lsec" id="part-3-categorical" data-min="22">
+  <h2>Part 3: Kategorik veri ve χ² (Week 7)</h2>
+
+  <div class="box box--exam" data-exam="2026-27-QB4-Q8" id="qb4-q8"><span class="box__label">Q8 · Errors by Weekday · Week 7, slides 5–12</span>
+    <p>60 production errors last month, by weekday: Monday 18, Tuesday 10, Wednesday 9, Thursday 11, Friday 12. Is the error rate the same on every weekday?</p>
+    <ol type="a" style="list-style-type:lower-alpha">
+      <li>State $H_0$ and find the expected counts.</li>
+      <li>Compute $\chi^2$ and decide at $\alpha=0.05$.</li>
+      <li>Monday has 50% more errors than expected. Why is that not enough?</li>
+    </ol>
+    <details class="hint"><summary>İpucu</summary><div>Tek değişken, beş kategori, eşit paylar: goodness of fit. $E=n/k$ ve $df=k-1$.</div></details>
+    <details class="reveal"><summary>Çözümü göster</summary><div>
+      <ol type="a" style="list-style-type:lower-alpha">
+        <li>
+          <p>$H_0$: beş günün payı eşit, $p_i=1/5$. $H_a$: en az bir günün payı farklı.</p>
+          $$E=60\times\frac15=12\text{ (her gün)}$$
+          <p>Bütün expected count'lar en az 5, koşul sağlanıyor.</p>
+        </li>
+        <li>
+          $$\chi^2=\sum\frac{(O-E)^2}{E}=\frac{6^2+(-2)^2+(-3)^2+(-1)^2+0^2}{12}=\frac{50}{12}=4.17$$
+          <p>$df=5-1=4$, critical value 9.488. $4.17 &lt; 9.488$ ve $p=0.38$: fail to reject. Hata oranının günden güne değiştiğine dair yeterli kanıt yok.</p>
+        </li>
+        <li>Günde yalnızca 12 hata beklenirken 6'lık sapma şansla açıklanabilir. Pazartesinin katkısı $36/12=3.0$, toplam 4.17'nin çoğu, ama yine de 9.488'e ulaşmıyor. Bir çeyreğin tamamının verisi daha çok şey söylerdi.</li>
+      </ol>
+      <p><strong>Akılda kalsın:</strong> eşit paylarda $E=n/k$. Her kareli farkı $E$'ye böl, sonra topla.</p>
+    </div></details>
+  </div>
+
+  <div class="box box--exam" data-exam="2026-27-QB4-Q9" id="qb4-q9"><span class="box__label">Q9 · Test Outcomes by OS · Week 7, slides 14–21 and 35</span>
+    <p>300 CI test runs, 150 on each operating system (fixed by design), classified by outcome.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">OS</th><th scope="col">Pass</th><th scope="col">Flaky</th><th scope="col">Fail</th><th scope="col">Total</th></tr></thead>
+      <tbody>
+        <tr><td>Linux</td><td>120</td><td>20</td><td>10</td><td>150</td></tr>
+        <tr><td>Windows</td><td>80</td><td>30</td><td>40</td><td>150</td></tr>
+        <tr><td>Total</td><td>200</td><td>50</td><td>50</td><td>300</td></tr>
+      </tbody>
+    </table></div>
+    <ol type="a" style="list-style-type:lower-alpha">
+      <li>Is this a test of independence or of homogeneity? Why?</li>
+      <li>Find the expected counts, $\chi^2$ and the decision at $\alpha=0.05$.</li>
+      <li>Which cells contribute most? Find Cramér's V.</li>
+    </ol>
+    <details class="hint"><summary>İpucu</summary><div>$E=\dfrac{\text{row total}\times\text{column total}}{n}$. Satır toplamları eşit olduğu için iki satırın expected count'ları aynı.</div></details>
+    <details class="reveal"><summary>Çözümü göster</summary><div>
+      <ol type="a" style="list-style-type:lower-alpha">
+        <li>Homogeneity. Her işletim sistemi için 150 çalıştırma önceden sabitlenmiş. Soru, sonuç paylarının iki sistemde aynı olup olmadığı. Independence testinde hesap aynı olurdu.</li>
+        <li>
+          <p>Her iki satırda:</p>
+          $$E_{\text{Pass}}=\frac{150\times 200}{300}=100,\qquad E_{\text{Flaky}}=E_{\text{Fail}}=\frac{150\times 50}{300}=25$$
+          <p>Hepsi en az 5. Sapmalar iki satırda da 20, 5 ve 15 büyüklüğünde:</p>
+          $$\chi^2=2\left[\frac{20^2}{100}+\frac{5^2}{25}+\frac{15^2}{25}\right]=2(4+1+9)=28.0$$
+          <p>$df=(2-1)(3-1)=2$. 0.05 için critical value 5.991, 0.001 için 13.816. $28.0 &gt; 13.816$, yani $p &lt; 0.001$. Reject $H_0$: test sonuçlarının payları Linux ve Windows'ta aynı değil.</p>
+        </li>
+        <li>
+          <p>En büyük katkı Fail hücrelerinden, her biri 9. Windows'ta 25 beklenirken 40, Linux'ta 10 başarısız test var.</p>
+          $$V=\sqrt{\frac{\chi^2}{n\,(\min(r,c)-1)}}=\sqrt{\frac{28.0}{300(2-1)}}=0.31$$
+          <p>Orta düzeyde bir ilişki.</p>
+        </li>
+      </ol>
+      <p><strong>Akılda kalsın:</strong> independence ve homogeneity aynı aritmetiği kullanır. Hipotezin nasıl yazılacağını tasarım belirler.</p>
+    </div></details>
+  </div>
+
+  <div class="box box--exam" data-exam="2026-27-QB4-Q10" id="qb4-q10"><span class="box__label">Q10 · Find the Errors: 2 × 2 χ² · Week 7, slides 14–23</span>
+    <p>A feature flag was on for 200 sessions (30 crashed) and off for 300 sessions (15 crashed). A student's solution:</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Line</th><th scope="col">Student's work</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Expected crashes = 45 / 2 = 22.5 in each group</td></tr>
+        <tr><td>2</td><td>$\chi^2$ = (30 − 22.5)² / 30 + (15 − 22.5)² / 15 = 5.63</td></tr>
+        <tr><td>3</td><td>df = 4 − 1 = 3; critical value 7.815, so fail to reject</td></tr>
+      </tbody>
+    </table></div>
+    <ol type="a" style="list-style-type:lower-alpha">
+      <li>Find the errors and redo the test at $\alpha=0.05$.</li>
+      <li>Q7-style check: the two-proportion z is 3.83. How is it related to your $\chi^2$?</li>
+    </ol>
+    <details class="hint"><summary>İpucu</summary><div>Önce çökmeyen oturumları da yazıp 2 × 2 tabloyu tamamla. $\chi^2$ dört hücrenin hepsini kullanır.</div></details>
+    <details class="reveal"><summary>Çözümü göster</summary><div>
+      <ol type="a" style="list-style-type:lower-alpha">
+        <li>
+          <p><strong>Line 1 yanlış:</strong> gruplar eşit büyüklükte değil, 45 çökme ikiye eşit bölünmez.</p>
+          $$E_{\text{on}}=\frac{200\times 45}{500}=18,\qquad E_{\text{off}}=\frac{300\times 45}{500}=27$$
+          <p><strong>Line 2 yanlış:</strong> $E$ yerine $O$'ya bölünmüş, çökmeyen oturumların hücreleri atlanmış. Dört terim gerekir.</p>
+          <div class="table-wrap"><table>
+            <thead><tr><th scope="col">Flag</th><th scope="col">Crash: O (E)</th><th scope="col">No crash: O (E)</th><th scope="col">Total</th></tr></thead>
+            <tbody>
+              <tr><td>On</td><td>30 (18)</td><td>170 (182)</td><td>200</td></tr>
+              <tr><td>Off</td><td>15 (27)</td><td>285 (273)</td><td>300</td></tr>
+              <tr><td>Total</td><td>45</td><td>455</td><td>500</td></tr>
+            </tbody>
+          </table></div>
+          <p>Her hücrede $|O-E|=12$:</p>
+          $$\chi^2=\frac{12^2}{18}+\frac{12^2}{27}+\frac{12^2}{182}+\frac{12^2}{273}=8.00+5.33+0.79+0.53=14.65$$
+          <p><strong>Line 3 yanlış:</strong> $df=(2-1)(2-1)=1$, critical value 3.841.</p>
+          <p>$14.65 &gt; 3.841$. 0.001 için sınır olan 10.828 de aşılıyor, yani $p &lt; 0.001$. Reject $H_0$: flag açıkken çökme oranı daha yüksek, $30/200=15\%$'e karşı $15/300=5\%$.</p>
+        </li>
+        <li>
+          <p>2 × 2 tabloda $\chi^2$, two-proportion z'nin karesidir. Yuvarlanmamış değerle:</p>
+          $$z^2=3.828^2=14.65=\chi^2$$
+          <p>Yuvarlanmış 3.83'ün karesi 14.67 verir. Aradaki fark yalnızca yuvarlamadan gelir.</p>
+        </li>
+      </ol>
+      <p><strong>Akılda kalsın:</strong> $E$ = satır toplamı × sütun toplamı / $n$. Bütün hücreleri kullan, her terimi $E$'ye böl.</p>
+    </div></details>
+  </div>
+
+  <!-- Kaynak: Question Bank 4, Q11, Week 7, slides 21 and 37 -->
+  <div class="quiz" id="qb4-q11">
+    <p class="quiz__q"><strong>Q11.</strong> Each of three data centres sampled 200 incident reports, and each report was classified by root cause (hardware, software, network, human). Which statement is correct?</p>
+    <button class="quiz__opt">This is a goodness-of-fit test with 4 − 1 = 3 df.<span class="why">Yanlış. Goodness of fit, tek bir değişkeni iddia edilen paylarla karşılaştırır. Burada üç grup birbiriyle karşılaştırılıyor.</span></button>
+    <button class="quiz__opt" data-correct>This is a test of homogeneity with (3 − 1)(4 − 1) = 6 df: are the cause shares the same in every data centre?<span class="why">Doğru. Veri merkezi başına 200 rapor tasarımla sabitlenmiş. Grup büyüklükleri sabitse test homogeneity, $df=(r-1)(c-1)=2\times 3=6$.</span></button>
+    <button class="quiz__opt">This is a test of independence, because two variables are recorded.<span class="why">Yanlış. Independence için iki değişkenin de serbest kaldığı tek bir örneklem gerekir. Burada satır toplamları sabit. Aritmetik yine aynı olurdu.</span></button>
+    <button class="quiz__opt">A one-way ANOVA on the four cause counts is the right analysis.<span class="why">Yanlış. Veri kategori sayımlarından oluşuyor. ANOVA nicel ölçümlerin ortalamalarını karşılaştırır.</span></button>
+    <button class="quiz__opt">The test needs 12 − 1 = 11 df, one less than the number of cells.<span class="why">Yanlış. Expected count'lar yalnızca genel toplamı değil, satır ve sütun toplamlarını da sabit tutar. Bu yüzden 11 değil 6 df kalır.</span></button>
+  </div>
+</section>
+
+<section class="lsec" id="part-4-anova" data-min="36">
+  <h2>Part 4: Deney tasarımı ve ANOVA (Week 9)</h2>
+
+  <div class="box box--exam" data-exam="2026-27-QB4-Q12" id="qb4-q12"><span class="box__label">Q12 · One-Way ANOVA by Hand · Week 9, slides 10–16</span>
+    <p>Three load-balancing algorithms, 4 runs each, p99 latency (ms).</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Algorithm</th><th scope="col">Runs</th><th scope="col">Mean</th></tr></thead>
+      <tbody>
+        <tr><td>A</td><td>12, 14, 13, 15</td><td>13.5</td></tr>
+        <tr><td>B</td><td>16, 18, 17, 17</td><td>17.0</td></tr>
+        <tr><td>C</td><td>13, 15, 14, 14</td><td>14.0</td></tr>
+      </tbody>
+    </table></div>
+    <ol type="a" style="list-style-type:lower-alpha">
+      <li>Find the grand mean, SST and SSE.</li>
+      <li>Build the ANOVA table and decide at $\alpha=0.05$ and $\alpha=0.01$.</li>
+      <li>Find $\eta^2$ and check the equal-variance rule.</li>
+    </ol>
+    <details class="hint"><summary>İpucu</summary><div>SST burada treatment kareler toplamı, yani gruplar arası. SSE her grubun kendi ortalamasından sapmalarından gelir. Critical value'lar (2 ve 9 df): 4.256 ve 8.022.</div></details>
+    <details class="reveal"><summary>Çözümü göster</summary><div>
+      <ol type="a" style="list-style-type:lower-alpha">
+        <li>
+          <p>Grup büyüklükleri eşit, genel ortalama grup ortalamalarının ortalaması:</p>
+          $$\bar x=\frac{13.5+17.0+14.0}{3}=14.83$$
+          $$SST=4\left[(-1.33)^2+2.17^2+(-0.83)^2\right]=28.67$$
+          <p>Grup içi sapmaların kareleri:</p>
+          <ul>
+            <li>A: $(-1.5)^2+0.5^2+(-0.5)^2+1.5^2=5$</li>
+            <li>B: $(-1)^2+1^2+0^2+0^2=2$</li>
+            <li>C: $(-1)^2+1^2+0^2+0^2=2$</li>
+          </ul>
+          $$SSE=5+2+2=9$$
+        </li>
+        <li>
+          <p>$H_0:\mu_A=\mu_B=\mu_C$. $H_a$: en az iki ortalama farklı.</p>
+          <div class="table-wrap"><table>
+            <thead><tr><th scope="col">Source</th><th scope="col">df</th><th scope="col">SS</th><th scope="col">MS</th><th scope="col">F</th></tr></thead>
+            <tbody>
+              <tr><td>Treatments</td><td>3 − 1 = 2</td><td>28.67</td><td>28.67 / 2 = 14.33</td><td>14.33 / 1.0 = 14.33</td></tr>
+              <tr><td>Error</td><td>12 − 3 = 9</td><td>9</td><td>9 / 9 = 1.0</td><td></td></tr>
+              <tr><td>Total</td><td>11</td><td>37.67</td><td></td><td></td></tr>
+            </tbody>
+          </table></div>
+          <p>$14.33 &gt; 4.256$ ve $14.33 &gt; 8.022$, $p=0.002$. İki düzeyde de reject $H_0$: algoritmaların ortalama p99 gecikmesi aynı değil.</p>
+        </li>
+        <li>
+          <p>Treatment kareler toplamının toplamdaki payı:</p>
+          $$\eta^2=\frac{SST}{SS(\text{Total})}=\frac{28.67}{37.67}=0.76$$
+          <p>Gecikmedeki değişkenliğin %76'sını algoritma açıklıyor. Varyanslar $5/3=1.67$, $2/3=0.67$ ve $0.67$:</p>
+          $$\frac{s_{\max}}{s_{\min}}=\sqrt{\frac{1.67}{0.67}}=\sqrt{2.5}=1.58 &lt; 2$$
+          <p>Equal-variance kuralı sağlanıyor.</p>
+        </li>
+      </ol>
+      <p><strong>Akılda kalsın:</strong> SST ortalamalardan, SSE grupların içinden gelir. $F=MST/MSE$.</p>
+    </div></details>
+  </div>
+
+  <div class="box box--exam" data-exam="2026-27-QB4-Q13" id="qb4-q13"><span class="box__label">Q13 · Rebuild the Table from Output · Week 9, slides 15–16</span>
+    <p>Software prints only this for a one-way ANOVA of four caching layers, 5 runs each: F = 6.40, p = 0.0047, MSE = 2.5.</p>
+    <ol type="a" style="list-style-type:lower-alpha">
+      <li>Find all df, MS and SS entries of the ANOVA table.</li>
+      <li>Check the p-value with the F table (3 and 16 df: 3.239 at 0.05, 5.292 at 0.01).</li>
+      <li>Find $\eta^2$. What should the analysis do next?</li>
+    </ol>
+    <details class="hint"><summary>İpucu</summary><div>Geriye doğru git: $MST=F\times MSE$, sonra $SS=MS\times df$.</div></details>
+    <details class="reveal"><summary>Çözümü göster</summary><div>
+      <ol type="a" style="list-style-type:lower-alpha">
+        <li>
+          <p>$k=4$ grup, $n=4\times 5=20$ gözlem.</p>
+          <div class="table-wrap"><table>
+            <thead><tr><th scope="col">Source</th><th scope="col">df</th><th scope="col">SS</th><th scope="col">MS</th><th scope="col">F</th></tr></thead>
+            <tbody>
+              <tr><td>Treatments</td><td>4 − 1 = 3</td><td>3 × 16 = 48</td><td>6.40 × 2.5 = 16</td><td>6.40</td></tr>
+              <tr><td>Error</td><td>20 − 4 = 16</td><td>16 × 2.5 = 40</td><td>2.5</td><td></td></tr>
+              <tr><td>Total</td><td>19</td><td>88</td><td></td><td></td></tr>
+            </tbody>
+          </table></div>
+        </li>
+        <li>$6.40 &gt; 5.292$, yani tablodan $p &lt; 0.01$. Yazılımın verdiği 0.0047 ile uyumlu.</li>
+        <li>
+          <p>Treatment payı:</p>
+          $$\eta^2=\frac{48}{88}=0.55$$
+          <p>Değişkenliğin %55'ini caching layer açıklıyor. F anlamlı olduğu için sıradaki adım, hangi katmanların farklı olduğunu bulmak üzere Tukey testi.</p>
+        </li>
+      </ol>
+    </div></details>
+  </div>
+
+  <div class="box box--exam" data-exam="2026-27-QB4-Q14" id="qb4-q14"><span class="box__label">Q14 · Tukey after Q12 · Week 9, slides 20–23</span>
+    <p>Continue Q12: MSE = 1.0, n = 4 per algorithm, 9 error df; q(3, 9) = 3.948. Means: A 13.5, B 17.0, C 14.0.</p>
+    <ol type="a" style="list-style-type:lower-alpha">
+      <li>Find Tukey's HSD.</li>
+      <li>Which pairs differ? Draw the line diagram and state the conclusion.</li>
+      <li>Without correction, how many t tests would there be, and what is wrong with that?</li>
+    </ol>
+    <details class="hint"><summary>İpucu</summary><div>$HSD=q\sqrt{MSE/n}$. Buradaki $n$ bir gruptaki gözlem sayısı.</div></details>
+    <details class="reveal"><summary>Çözümü göster</summary><div>
+      <ol type="a" style="list-style-type:lower-alpha">
+        <li>
+          <p>$q$ ile tek bir ortalamanın standard error'ının çarpımı:</p>
+          $$HSD=3.948\sqrt{\frac{1.0}{4}}=3.948\times 0.5=1.97\text{ ms}$$
+        </li>
+        <li>
+          <p>Her farkı HSD ile karşılaştır:</p>
+          <div class="table-wrap"><table>
+            <thead><tr><th scope="col">Pair</th><th scope="col">Difference</th><th scope="col">Larger than 1.97?</th></tr></thead>
+            <tbody>
+              <tr><td>B − A</td><td>3.5</td><td>Yes</td></tr>
+              <tr><td>B − C</td><td>3.0</td><td>Yes</td></tr>
+              <tr><td>C − A</td><td>0.5</td><td>No</td></tr>
+            </tbody>
+          </table></div>
+          <p>Ortalamaları sırala, ayırt edilemeyenlerin altına ortak çizgi çek:</p>
+          <svg viewBox="0 0 320 90" width="100%" style="display:block;max-width:400px" role="img" aria-label="Line diagram: A 13.5 ve C 14.0 ortak bir çizgiyi paylaşıyor, B 17.0 çizginin dışında tek başına">
+            <g fill="var(--fg)" font-size="15" text-anchor="middle">
+              <text x="50" y="24" font-weight="700">A</text><text x="50" y="46">13.5</text>
+              <text x="110" y="24" font-weight="700">C</text><text x="110" y="46">14.0</text>
+              <text x="270" y="24" font-weight="700">B</text><text x="270" y="46">17.0</text>
+            </g>
+            <line x1="28" y1="64" x2="132" y2="64" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+          <p>B, hem A'dan hem C'den daha yavaş (yazılımda $p=0.002$ ve $0.006$). A ile C arasında anlamlı fark gösterilemedi.</p>
+        </li>
+        <li>
+          <p>$\binom32=3$ t testi olurdu. Her biri %5 düzeyinde yapılınca en az bir false alarm olasılığı %5'in üstüne çıkar. Testler bağımsız olsaydı $1-0.95^3=0.14$ olurdu. Tukey bu toplam hatayı %5'te tutar.</p>
+        </li>
+      </ol>
+    </div></details>
+  </div>
+
+  <div class="box box--exam" data-exam="2026-27-QB4-Q15" id="qb4-q15"><span class="box__label">Q15 · Three Tools, Three Projects · Week 9, slides 25–34</span>
+    <p>Three static-analysis tools were each run once on the same three projects (blocks). Warnings found:</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Project</th><th scope="col">Tool 1</th><th scope="col">Tool 2</th><th scope="col">Tool 3</th><th scope="col">Mean</th></tr></thead>
+      <tbody>
+        <tr><td>P1</td><td>22</td><td>25</td><td>28</td><td>25</td></tr>
+        <tr><td>P2</td><td>30</td><td>34</td><td>35</td><td>33</td></tr>
+        <tr><td>P3</td><td>14</td><td>16</td><td>21</td><td>17</td></tr>
+        <tr><td>Mean</td><td>22</td><td>25</td><td>28</td><td>25</td></tr>
+      </tbody>
+    </table></div>
+    <ol type="a" style="list-style-type:lower-alpha">
+      <li>SS(Total) = 442. Find SST, SSB and SSE.</li>
+      <li>Test whether the tools differ at $\alpha=0.05$.</li>
+      <li>A one-way ANOVA gives F = 0.42. Explain the difference in one sentence.</li>
+    </ol>
+    <details class="hint"><summary>İpucu</summary><div>SST sütun ortalamalarından, SSB satır ortalamalarından gelir. SSE geriye kalandır. $F$ için critical value (2 ve 4 df): 6.944.</div></details>
+    <details class="reveal"><summary>Çözümü göster</summary><div>
+      <ol type="a" style="list-style-type:lower-alpha">
+        <li>
+          <p>Genel ortalama 25. Her araç 3 projede, her proje 3 araçla ölçülmüş:</p>
+          $$SST=3\left[(22-25)^2+(25-25)^2+(28-25)^2\right]=3(9+0+9)=54$$
+          $$SSB=3\left[(25-25)^2+(33-25)^2+(17-25)^2\right]=3(0+64+64)=384$$
+          $$SSE=442-54-384=4$$
+        </li>
+        <li>
+          <p>$H_0$: üç aracın ortalama uyarı sayısı eşit. $H_a$: en az ikisi farklı.</p>
+          <p>Treatment df $=3-1=2$, error df $=(3-1)(3-1)=4$.</p>
+          $$F=\frac{MST}{MSE}=\frac{54/2}{4/4}=\frac{27}{1}=27.0 &gt; 6.944$$
+          <p>$p=0.005$. Reject $H_0$: araçların bulduğu ortalama uyarı sayısı farklı.</p>
+        </li>
+        <li>
+          <p>Projeler arası yayılım (384) araç etkisini gölgede bırakıyor. Blocking bu yayılımı error'dan çıkarır, one-way ANOVA ise error'ın içinde bırakır:</p>
+          $$F_{\text{one-way}}=\frac{54/2}{(384+4)/6}=\frac{27}{64.67}=0.42$$
+        </li>
+      </ol>
+      <p><strong>Akılda kalsın:</strong> her treatment aynı birimlere uygulanıyorsa block kullan, gürültü küçülür.</p>
+    </div></details>
+  </div>
+
+  <div class="box box--exam" data-exam="2026-27-QB4-Q16" id="qb4-q16"><span class="box__label">Q16 · Parallel or Not? · Week 9, slides 36–41</span>
+    <p>Cell means (ms) from two 2 × 3 experiments; rows are two servers, columns three request sizes (S, M, L).</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col"></th><th scope="col">S</th><th scope="col">M</th><th scope="col">L</th></tr></thead>
+      <tbody>
+        <tr><td>Exp. 1, server X</td><td>10</td><td>14</td><td>18</td></tr>
+        <tr><td>Exp. 1, server Y</td><td>20</td><td>24</td><td>28</td></tr>
+        <tr><td>Exp. 2, server X</td><td>10</td><td>14</td><td>18</td></tr>
+        <tr><td>Exp. 2, server Y</td><td>20</td><td>18</td><td>16</td></tr>
+      </tbody>
+    </table></div>
+    <ol type="a" style="list-style-type:lower-alpha">
+      <li>Sketch both interaction plots. Which experiment shows an interaction?</li>
+      <li>In experiment 1, state the effect of the server in one sentence.</li>
+      <li>In experiment 2, the server's average effect is 4 ms. Why is that a poor summary?</li>
+    </ol>
+    <details class="hint"><summary>İpucu</summary><div>Her sütunda Y − X farkını hesapla. Fark sabitse çizgiler paralel.</div></details>
+    <details class="reveal"><summary>Çözümü göster</summary><div>
+      <ol type="a" style="list-style-type:lower-alpha">
+        <li>
+          <p>Yatay eksen istek boyutu, her çizgi bir sunucu:</p>
+          <div style="display:flex;flex-wrap:wrap;gap:16px">
+            <svg viewBox="0 0 320 230" width="100%" style="flex:1 1 240px;max-width:360px" role="img" aria-label="Experiment 1 interaction plot: X 10, 14, 18 ve Y 20, 24, 28; çizgiler paralel">
+              <text x="170" y="16" text-anchor="middle" font-size="14" font-weight="700" fill="var(--fg)">Exp. 1: parallel</text>
+              <path d="M40 26V190H300" fill="none" stroke="var(--border-strong)"/>
+              <g font-size="12" fill="var(--fg)" text-anchor="end"><text x="34" y="160">10</text><text x="34" y="92">20</text><text x="34" y="24">ms</text></g>
+              <g font-size="13" fill="var(--fg)" text-anchor="middle"><text x="70" y="208">S</text><text x="170" y="208">M</text><text x="270" y="208">L</text><text x="170" y="226">Request size</text></g>
+              <polyline points="70,156 170,128.8 270,101.6" fill="none" stroke="var(--blue-500)" stroke-width="3"/>
+              <polyline points="70,88 170,60.8 270,33.6" fill="none" stroke="var(--orange-600)" stroke-width="3" stroke-dasharray="7 4"/>
+              <g fill="var(--blue-500)"><circle cx="70" cy="156" r="4"/><circle cx="170" cy="128.8" r="4"/><circle cx="270" cy="101.6" r="4"/></g>
+              <g fill="var(--orange-600)"><circle cx="70" cy="88" r="4"/><circle cx="170" cy="60.8" r="4"/><circle cx="270" cy="33.6" r="4"/></g>
+              <g font-size="14" font-weight="700" fill="var(--fg)"><text x="282" y="106">X</text><text x="282" y="38">Y</text></g>
+            </svg>
+            <svg viewBox="0 0 320 230" width="100%" style="flex:1 1 240px;max-width:360px" role="img" aria-label="Experiment 2 interaction plot: X 10, 14, 18 ve Y 20, 18, 16; çizgiler M ile L arasında kesişiyor">
+              <text x="170" y="16" text-anchor="middle" font-size="14" font-weight="700" fill="var(--fg)">Exp. 2: interaction</text>
+              <path d="M40 26V190H300" fill="none" stroke="var(--border-strong)"/>
+              <g font-size="12" fill="var(--fg)" text-anchor="end"><text x="34" y="160">10</text><text x="34" y="92">20</text><text x="34" y="24">ms</text></g>
+              <g font-size="13" fill="var(--fg)" text-anchor="middle"><text x="70" y="208">S</text><text x="170" y="208">M</text><text x="270" y="208">L</text><text x="170" y="226">Request size</text></g>
+              <polyline points="70,156 170,128.8 270,101.6" fill="none" stroke="var(--blue-500)" stroke-width="3"/>
+              <polyline points="70,88 170,101.6 270,115.2" fill="none" stroke="var(--orange-600)" stroke-width="3" stroke-dasharray="7 4"/>
+              <g fill="var(--blue-500)"><circle cx="70" cy="156" r="4"/><circle cx="170" cy="128.8" r="4"/><circle cx="270" cy="101.6" r="4"/></g>
+              <g fill="var(--orange-600)"><circle cx="70" cy="88" r="4"/><circle cx="170" cy="101.6" r="4"/><circle cx="270" cy="115.2" r="4"/></g>
+              <g font-size="14" font-weight="700" fill="var(--fg)"><text x="282" y="102">X</text><text x="282" y="124">Y</text></g>
+            </svg>
+          </div>
+          <div class="table-wrap"><table>
+            <thead><tr><th scope="col">Y − X (ms)</th><th scope="col">S</th><th scope="col">M</th><th scope="col">L</th></tr></thead>
+            <tbody>
+              <tr><td>Exp. 1</td><td>20 − 10 = 10</td><td>24 − 14 = 10</td><td>28 − 18 = 10</td></tr>
+              <tr><td>Exp. 2</td><td>20 − 10 = 10</td><td>18 − 14 = 4</td><td>16 − 18 = −2</td></tr>
+            </tbody>
+          </table></div>
+          <p>Exp. 1'de fark sabit: çizgiler paralel, interaction yok. Exp. 2'de fark değişiyor ve çizgiler kesişiyor: interaction var.</p>
+        </li>
+        <li>“Server Y is 10 ms slower than X at every request size.” Interaction yoksa tek bir main effect yeterli özet.</li>
+        <li>
+          <p>Üç boyuttaki farkların ortalaması:</p>
+          $$\frac{10+4+(-2)}{3}=4\text{ ms}$$
+          <p>Bu ortalama yönün tersine döndüğünü gizler. Y küçük isteklerde 10 ms daha yavaş, büyük isteklerde 2 ms daha hızlı. Sunucu etkisini her istek boyutu için ayrı ver.</p>
+        </li>
+      </ol>
+      <p><strong>Akılda kalsın:</strong> satır farklarını sütunlar boyunca karşılaştır. Sabit fark paralel çizgi, değişen fark interaction demek. Gerçek veride farkların şanstan büyük olup olmadığını interaction F testi söyler.</p>
+    </div></details>
+  </div>
+</section>
+
+<section class="lsec" id="part-5-together" data-min="11">
+  <h2>Part 5: Testi seç ve sonucu oku (Weeks 5–9)</h2>
+
+  <div class="box box--exam" data-exam="2026-27-QB4-Q17" id="qb4-q17"><span class="box__label">Q17 · Name the Test · Weeks 5–9: the “Which test?” slides</span>
+    <p>For each study, name the test and its df (or say why there are none).</p>
+    <ol type="a" style="list-style-type:lower-alpha">
+      <li>Mean boot time of 15 laptops with an old and a new BIOS; each laptop booted with both.</li>
+      <li>Is the variance of disk latency different on two storage vendors? Data roughly normal; 10 and 13 disks.</li>
+      <li>Share of users who enable dark mode: 412 of 2,000 on Android, 350 of 2,000 on iOS.</li>
+      <li>Mean response time of 4 API gateways, 10 independent requests each.</li>
+      <li>Do crash reports split 40/30/20/10 across four app modules, as the team claims?</li>
+      <li>A 2 × 2 table of a canary release with expected counts 2.5 in two cells.</li>
+    </ol>
+    <details class="hint"><summary>İpucu</summary><div>Sırayla sor: Ne ölçülüyor (ortalama, varyans, oran, sayım)? Kaç grup var? Eşli mi? Expected count'lar yeterince büyük mü?</div></details>
+    <details class="reveal"><summary>Çözümü göster</summary><div>
+      <div class="table-wrap"><table>
+        <thead><tr><th scope="col"></th><th scope="col">Test</th><th scope="col">df / not</th><th scope="col">Neden</th></tr></thead>
+        <tbody>
+          <tr><td>a</td><td>Paired t test on 15 differences</td><td>15 − 1 = 14 df</td><td>Her laptop iki BIOS'la da ölçülmüş.</td></tr>
+          <tr><td>b</td><td>F test (Brown–Forsythe if skewed)</td><td>10 − 1 = 9 ve 13 − 1 = 12 df</td><td>İki varyans karşılaştırılıyor, veri kabaca normal.</td></tr>
+          <tr><td>c</td><td>Two-proportion z test (or 2 × 2 $\chi^2$)</td><td>z için df yok; $\chi^2$: 1 df</td><td>İki bağımsız grubun oranı karşılaştırılıyor.</td></tr>
+          <tr><td>d</td><td>One-way ANOVA, then Tukey</td><td>4 − 1 = 3 ve 40 − 4 = 36 df</td><td>Dört bağımsız grubun ortalaması. Tukey, F anlamlıysa yapılır.</td></tr>
+          <tr><td>e</td><td>$\chi^2$ goodness of fit</td><td>4 − 1 = 3 df</td><td>Tek kategorik değişken, iddia edilen paylar.</td></tr>
+          <tr><td>f</td><td>Fisher's exact test (or shuffling)</td><td>df yok</td><td>Expected count'lar 5'in altında, $\chi^2$ yaklaşımı güvenilmez. p-value bir eğriden değil, tabloları tek tek sayarak bulunur.</td></tr>
+        </tbody>
+      </table></div>
+    </div></details>
+  </div>
+
+  <!-- Kaynak: Question Bank 4, Q18, Week 4, slide 24; Week 9, slides 15-18 -->
+  <div class="quiz" id="qb4-q18">
+    <p class="quiz__q"><strong>Q18.</strong> Four compression levels, 5 files each. The report: F = 1.80 (3 and 16 df), p = 0.19, $\eta^2$ = 0.25. Which conclusion is correct?</p>
+    <button class="quiz__opt">The four levels give the same mean compression time.<span class="why">Yanlış. Fail to reject, ortalamaların eşit olduğunun kanıtı değil.</span></button>
+    <button class="quiz__opt">Tukey's test should be run to find which levels differ anyway.<span class="why">Yanlış. İkili karşılaştırmalar anlamlı bir F'den sonra gelir. Anlamlı olmayan F'nin ardından fark aramak false alarm olasılığını artırır.</span></button>
+    <button class="quiz__opt" data-correct>The evidence is inconclusive: the levels explain a quarter of the variation, but with 5 files each the test has little power. More files are needed.<span class="why">Doğru. $\eta^2=\dfrac{3\times 1.80}{3\times 1.80+16}=0.25$ küçük bir etki değil. Sorun örneklem büyüklüğü: anlamlı olmayan ama hatırı sayılır bir etki, power eksikliğine işaret eder.</span></button>
+    <button class="quiz__opt">p = 0.19 means a 19% chance that $H_0$ is true.<span class="why">Yanlış. p-value, $H_0$ doğru varsayılarak hesaplanır. $H_0$'ın doğru olma olasılığı değildir.</span></button>
+    <button class="quiz__opt">Since F &gt; 1, at least two levels differ.<span class="why">Yanlış. $H_0$ altında F, 1 civarında dalgalanır. 1.8 ve üstü değerler %19 olasılıkla şansla çıkar.</span></button>
+  </div>
+</section>
+
+<section class="lsec" id="table-values" data-min="3">
+  <h2>Kullanılan tablo değerleri</h2>
+  <p>Değerler upper-tail critical value. Tek istisna 0.842: solunda 0.80 alan bırakır ve power 0.80 için $z_\beta$ olarak kullanılır. Sınavda kendi tablolarını kullan.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th scope="col">Distribution</th><th scope="col">df</th><th scope="col">Upper tail</th><th scope="col">Value</th><th scope="col">Used in</th></tr></thead>
+    <tbody>
+      <tr><td>z</td><td></td><td>0.05, 0.025; power 0.80</td><td>1.645, 1.960; 0.842</td><td>Q5</td></tr>
+      <tr><td>t</td><td>7</td><td>0.025, 0.0005</td><td>2.365, 5.408</td><td>Q4</td></tr>
+      <tr><td>t</td><td>20 / 22 / 30</td><td>0.025</td><td>2.086 / 2.074 / 2.042</td><td>Q1 / Q1 / Q2</td></tr>
+      <tr><td>t</td><td>30</td><td>0.005</td><td>2.750</td><td>Q2</td></tr>
+      <tr><td>$\chi^2$</td><td>1</td><td>0.05, 0.001</td><td>3.841, 10.828</td><td>Q10</td></tr>
+      <tr><td>$\chi^2$</td><td>2 / 4</td><td>0.05, 0.001 / 0.05</td><td>5.991, 13.816 / 9.488</td><td>Q9 / Q8</td></tr>
+      <tr><td>F</td><td>2, 9</td><td>0.05, 0.01</td><td>4.256, 8.022</td><td>Q12</td></tr>
+      <tr><td>F</td><td>3, 16</td><td>0.05, 0.01</td><td>3.239, 5.292</td><td>Q13</td></tr>
+      <tr><td>F</td><td>2, 4</td><td>0.05</td><td>6.944</td><td>Q15</td></tr>
+      <tr><td>q (Tukey), 3 means</td><td>9</td><td>0.05</td><td>3.948</td><td>Q14</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+</article>
