@@ -252,12 +252,36 @@
      "file": "resources/2026-2027-fall/04-hypothesis-testing-ii.pdf"
     },
     {
+     "title": "W5 · Comparing two means",
+     "file": "resources/2026-2027-fall/05-comparing-two-means.pdf"
+    },
+    {
+     "title": "W6 · Two samples II",
+     "file": "resources/2026-2027-fall/06-two-samples-ii.pdf"
+    },
+    {
+     "title": "W7 · Categorical data",
+     "file": "resources/2026-2027-fall/07-categorical-data.pdf"
+    },
+    {
+     "title": "W9 · Experimental design and ANOVA",
+     "file": "resources/2026-2027-fall/08-experimental-design-and-anova.pdf"
+    },
+    {
      "title": "Question Bank 1 (W1–4)",
      "file": "resources/2026-2027-fall/examples/question-bank-1-weeks-01-04.pdf"
     },
     {
      "title": "Question Bank 2 (W1–4)",
      "file": "resources/2026-2027-fall/examples/question-bank-2-weeks-01-04.pdf"
+    },
+    {
+     "title": "Question Bank 3, final (W5–9)",
+     "file": "resources/2026-2027-fall/examples/question-bank-3-final-weeks-05-09.pdf"
+    },
+    {
+     "title": "Question Bank 4, final (W5–9)",
+     "file": "resources/2026-2027-fall/examples/question-bank-4-final-in-class-weeks-05-09.pdf"
     }
    ]
   },
@@ -265,6 +289,10 @@
    "title": "Çıkmış sınavlar",
    "note": "Çıkmış sınavlar ve hocanın sınav öncesi soruları",
    "items": [
+    {
+     "title": "Vize 2026–2027 cevap anahtarları (A–D)",
+     "file": "exams/2026-2027-fall-midterm-keys.pdf"
+    },
     {
      "title": "Vize öncesi sorular",
      "file": "exams/prep/problems-for-midterm.pdf"
