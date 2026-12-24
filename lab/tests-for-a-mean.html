@@ -1398,7 +1398,7 @@ const TM = {
     const W = 480, H = o.h || 200, L = 12, R = 12, T = 22, B = 34;
     const X = x => L + (x - o.xmin) / (o.xmax - o.xmin) * (W - L - R);
     const Y = y => H - B - y / o.ymax * (H - B - T);
-    let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${o.aria || "grafik"}" style="font-family:'Inter Tight',sans-serif">`;
+    let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${o.aria || "grafik"}" style="font-family:'Manrope',sans-serif">`;
     (o.bars || []).forEach(b => {
       const x0 = X(b.a), x1 = X(b.b), y = Y(b.y);
       s += `<rect x="${x0 + 0.5}" y="${y}" width="${Math.max(0.5, x1 - x0 - 1)}" height="${Math.max(0, H - B - y)}" style="fill:${b.color}"/>`;
@@ -1678,7 +1678,7 @@ const TT = {
     const pad = (ymax - ymin) * 0.08 || 1;
     const W = 480, H = 230, L = 52, Rr = 12, T = 12, B = 36;
     const X = v => L + (v + D) / (2 * D) * (W - L - Rr), Y = v => H - B - (v - (ymin - pad)) / ((ymax + pad) - (ymin - pad)) * (H - B - T);
-    let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Q-Q plot" style="font-family:'Inter Tight',sans-serif">`;
+    let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Q-Q plot" style="font-family:'Manrope',sans-serif">`;
     s += `<line x1="${L}" x2="${W - Rr}" y1="${H - B}" y2="${H - B}" style="stroke:var(--fg-muted)"/><line x1="${L}" x2="${L}" y1="${T}" y2="${H - B}" style="stroke:var(--fg-muted)"/>`;
     for (let t = -Math.floor(D); t <= Math.floor(D); t++) { s += `<text x="${X(t)}" y="${H - B + 16}" text-anchor="middle" font-size="12" style="fill:var(--fg-muted)">${String(t).replace("-", "−")}</text>`; }
     for (let k = 0; k <= 3; k++) { const v = ymin - pad + k * ((ymax + pad) - (ymin - pad)) / 3; s += `<text x="${L - 5}" y="${Y(v) + 4}" text-anchor="end" font-size="11" style="fill:var(--fg-muted)">${TM.num(v, 3)}</text>`; }
