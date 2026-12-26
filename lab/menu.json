@@ -135,15 +135,15 @@
     },
     {
      "title": "Vize formül kâğıdı (Türkçe)",
-     "file": "exams/prep/midterm-cheat-sheet.pdf"
+     "file": "exams/prep/midterm/midterm-cheat-sheet.pdf"
     },
     {
      "title": "Vize formül kâğıdı (İngilizce)",
-     "file": "exams/prep/midterm-cheat-sheet-en.pdf"
+     "file": "exams/prep/midterm/midterm-cheat-sheet-en.pdf"
     },
     {
      "title": "Vize öncesi olasılık soruları",
-     "file": "exams/prep/problems-for-midterm.pdf"
+     "file": "exams/prep/midterm/problems-for-midterm.pdf"
     }
    ]
   },
@@ -203,7 +203,7 @@
   },
   {
    "title": "Final sınavı",
-   "note": "5–9. hafta soru bankaları, tekrar dersi ve karışık test",
+   "note": "5–9. hafta soru bankaları, deneme finali ve formül kâğıdı",
    "exam": "final",
    "items": [
     {
@@ -242,8 +242,24 @@
      "file": "exams/2025-2026-final-group-b"
     },
     {
+     "title": "Deneme finali (5–9. hafta, 20 soru)",
+     "file": "exams/prep/final/practice-final.pdf"
+    },
+    {
+     "title": "Deneme finali cevapları",
+     "file": "exams/prep/final/practice-final-key.pdf"
+    },
+    {
+     "title": "Final formül kâğıdı (Türkçe)",
+     "file": "exams/prep/final/final-cheat-sheet.pdf"
+    },
+    {
+     "title": "Final formül kâğıdı (İngilizce)",
+     "file": "exams/prep/final/final-cheat-sheet-en.pdf"
+    },
+    {
      "title": "Final öncesi olasılık soruları",
-     "file": "exams/prep/problems-for-final.pdf"
+     "file": "exams/prep/final/problems-for-final.pdf"
     }
    ]
   },

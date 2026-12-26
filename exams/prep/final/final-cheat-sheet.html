@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>CSE 321 Final Cheat Sheet</title>
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 8mm; }
+  :root { --ink: #1d1d1f; --pen: #1f3f8f; --rule: #e6e9f0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #fff; color: var(--ink); }
+  body {
+    font-family: "Patrick Hand", "Comic Sans MS", cursive;
+    font-size: 13.6px; line-height: 1.2;
+  }
+  .page {
+    width: 194mm; height: 281mm; overflow: hidden;
+    background-image: repeating-linear-gradient(to bottom, transparent 0 17px, var(--rule) 17px 17.6px);
+  }
+  h1 {
+    font-family: "Caveat", cursive; font-size: 30px; margin: 0 0 3px; color: var(--pen);
+    border-bottom: 1.5px solid var(--pen);
+  }
+  h1 small { font-family: "Patrick Hand", cursive; font-size: 15px; color: var(--ink); }
+  .cols { column-count: 3; column-gap: 9px; column-rule: 1px dashed #c9cfdc; }
+  h2 {
+    font-family: "Caveat", cursive; font-size: 20px; color: var(--pen);
+    margin: 2px 0 0; break-after: avoid;
+  }
+  .box { break-inside: avoid; margin-bottom: 3px; }
+  p { margin: 0 0 1px; }
+  .f { font-size: 14.6px; margin: 0 0 0 5px; }
+  .n { color: #555; font-size: 12.7px; }
+  table { border-collapse: collapse; width: 100%; font-size: 12.4px; margin: 1px 0 3px; }
+  td, th { border: 1px solid #9aa3b5; padding: 0 3px; text-align: left; vertical-align: top; }
+  th { font-weight: normal; color: var(--pen); }
+  ul { margin: 0 0 2px; padding-left: 13px; }
+  li { margin: 0; }
+  b { color: var(--pen); font-weight: normal; text-decoration: underline; text-underline-offset: 2px; }
+</style>
+</head>
+<body>
+<div class="page">
+<h1>CSE 321 · Final cheat sheet <small>(Hafta 5, 6, 7, 9)</small></h1>
+<div class="cols">
+
+<div class="box">
+<h2>Semboller</h2>
+<table>
+<tr><td>n / N</td><td>grup başı / toplam gözlem</td></tr>
+<tr><td>k, b</td><td>treatment (grup), block sayısı</td></tr>
+<tr><td>s<sub>p</sub></td><td>pooled std. deviation</td></tr>
+<tr><td>ν</td><td>Welch df</td></tr>
+<tr><td>p̂, q̂</td><td>sample oranı, q̂ = 1 − p̂</td></tr>
+<tr><td>O / E</td><td>observed / expected count</td></tr>
+<tr><td>δ</td><td>yakalanacak fark</td></tr>
+</table>
+</div>
+
+<div class="box">
+<h2>Her testin mantığı</h2>
+<p class="f">istatistik = (tahmin − H₀ değeri) / SE</p>
+<p class="n">= sinyal / gürültü. "Fark kaç SE?" (birimi ms değil!)</p>
+<p><b>p-value</b>: H₀ doğru olsaydı bu kadar (ya da daha) uç sonuç görme şansı. p ≤ α → <b>reject</b>; p &gt; α → <b>fail to reject</b>.</p>
+<p class="n">İki kuyruk (≠): p = 2 × tek kuyruk. Tablodan p aralığı: tek kuyruk 0,01–0,025 → ×2 → 0,02 &lt; p &lt; 0,05. Yön veriden <u>önce</u> seçilir.</p>
+<table>
+<tr><th>α</th><th>z tek kuyruk</th><th>z iki kuyruk</th></tr>
+<tr><td>0,05</td><td>1,645</td><td>1,960</td></tr>
+<tr><td>0,01</td><td>2,326</td><td>2,576</td></tr>
+</table>
+</div>
+
+<div class="box">
+<h2>5 · İki bağımsız mean</h2>
+<p class="f">SE = √( s₁²/n₁ + s₂²/n₂ )</p>
+<p class="n">Variance toplanır, s'ler ve SE'ler toplanmaz. s'nin <u>karesi</u>!</p>
+<p><b>z</b>: n₁ ≥ 30 <u>ve</u> n₂ ≥ 30 (toplam değil).</p>
+<p class="f">z = (x̄₁ − x̄₂) / SE</p>
+<p><b>Welch t</b> (küçük n, veri ≈ normal; varsayılan): aynı SE, df = ν</p>
+<p class="n">min(n₁,n₂) − 1 ≤ ν ≤ n₁+n₂−2. s²/n'si büyük olan grubun n − 1'ine yaklaşır. Tabloda aşağı yuvarla.</p>
+<p><b>Pooled t</b> (variance'lar eşitse): df = n₁+n₂−2</p>
+<p class="f">s<sub>p</sub>² = [ (n₁−1)s₁² + (n₂−1)s₂² ] / (n₁+n₂−2)</p>
+<p class="f">t = (x̄₁ − x̄₂) / ( s<sub>p</sub> · √(1/n₁ + 1/n₂) )</p>
+<p class="n">Büyük s / küçük s &gt; 2 → Welch. <b>Küçük grup + büyük s</b> → pooled SE fazla küçük → yanlış alarm. n₁ = n₂ → iki t aynı.</p>
+<p class="f">CI: (x̄₁ − x̄₂) ± t* · SE</p>
+<p class="n">Tersten: tahmin = orta nokta, SE = yarı genişlik / t*. CI içindeki değer reddedilmez, dışındaki reddedilir. %99 CI, %95'ten geniş.</p>
+<p class="f">Cohen's d = (x̄₁ − x̄₂) / s<sub>p</sub></p>
+<p class="n">0,2 small · 0,5 medium · 0,8 large. n × 4 → SE ÷ 2, t × 2, <b>d aynı</b>.</p>
+</div>
+
+<div class="box">
+<h2>6 · Paired t</h2>
+<p><b>Aynı birim iki kez</b> → önce farklar d, sonra tek sample t.</p>
+<p class="f">t = d̄ / ( s<sub>d</sub> / √n ), &nbsp;df = n − 1</p>
+<p class="f">CI: d̄ ± t* · s<sub>d</sub> / √n</p>
+<p class="n">n = <u>çift</u> sayısı; farklar ≈ normal. Birimler arası yayılım silinir → SE küçülür.</p>
+</div>
+
+<div class="box">
+<h2>6 · İki proportion (A/B)</h2>
+<p class="f">pooled p̂ = (x₁ + x₂) / (n₁ + n₂)</p>
+<p class="f">test: SE = √( p̂(1−p̂)(1/n₁ + 1/n₂) )</p>
+<p class="f">z = (p̂₁ − p̂₂) / SE</p>
+<p class="f">CI: SE = √( p̂₁q̂₁/n₁ + p̂₂q̂₂/n₂ )</p>
+<p class="n">Test → pooled (H₀: p₁ = p₂). CI → ayrı oranlar. Koşul: her grupta ≥ 15 başarı ve ≥ 15 başarısızlık.</p>
+<p class="f">n (grup başı) = (z<sub>α</sub>+z<sub>β</sub>)² (p₁q₁ + p₂q₂) / δ²</p>
+<p class="n"><u>Yukarı</u> yuvarla. δ = p₂ − p₁. İki kuyruk: z<sub>α/2</sub>. Power 0,80 → 0,842; 0,90 → 1,282.</p>
+</div>
+
+<div class="box">
+<h2>6 · İki variance: F</h2>
+<p class="f">F = büyük s² / küçük s²</p>
+<p class="n">df: (üsttekinin n−1, alttakinin n−1), sıra önemli. İki kuyruk → α/2 = 0,025 sütunu. Veri normal olmalı; skewed → <b>Brown–Forsythe</b>, n büyütmek kurtarmaz.</p>
+</div>
+
+<div class="box">
+<h2>6 · Permutation</h2>
+<p class="f">p = en az bu kadar uç bölünme / tüm bölünme</p>
+<p class="n">Bağımsız: C(n₁+n₂, n₁) bölünme. Paired: 2ⁿ işaret. Gözleneni de say! En küçük p = 1 / toplam.</p>
+</div>
+
+<div class="box">
+<h2>7 · Chi-square (sayımlar)</h2>
+<p class="f">χ² = Σ (O − E)² / E</p>
+<p class="n">E'ye böl, O'ya değil. Tüm hücreler. Hep sağ kuyruk.</p>
+<p><b>Goodness of fit</b>: E = n · p<sub>i</sub>, df = k − 1</p>
+<p><b>Tablo</b>: E = satır top. × sütun top. / n, df = (r−1)(c−1)</p>
+<p class="n">Tek sample → <b>independence</b>; grup başına sabit n → <b>homogeneity</b>. Hesap aynı.</p>
+<table>
+<tr><th>df</th><th>1</th><th>2</th><th>3</th><th>4</th><th>6</th></tr>
+<tr><td>χ² 0,05</td><td>3,841</td><td>5,991</td><td>7,815</td><td>9,488</td><td>12,592</td></tr>
+</table>
+<p><b>2 × 2</b>: χ² = z², df = 1, p = iki kuyruk z'nin p'si. χ² yön söylemez; "B daha iyi mi?" → tek kuyruk z.</p>
+<p><b>Bir E &lt; 5</b> → eğriye güvenme → Fisher / shuffling.</p>
+<p class="f">Fisher (hepsi A'da): C(n<sub>A</sub>, m) / C(N, m)</p>
+<p class="n">m = toplam hata. Gruplar eşitse iki kuyruk = × 2.</p>
+<p class="f">Cramér's V = √( χ² / (n(q−1)) ), &nbsp;q = min(r, c)</p>
+<p class="n">q = 2: 0,1 small · 0,3 medium · 0,5 large. Veri × 10 → χ² × 10, V aynı. Log verisi → sebep göstermez.</p>
+</div>
+
+<div class="box">
+<h2>9 · One-way ANOVA</h2>
+<table>
+<tr><th></th><th>df</th><th>SS</th><th>MS</th><th>F</th></tr>
+<tr><td>Treat.</td><td>k−1</td><td>SST</td><td>SST/df</td><td>MST/MSE</td></tr>
+<tr><td>Error</td><td>N−k</td><td>SSE</td><td>SSE/df</td><td></td></tr>
+<tr><td>Total</td><td>N−1</td><td>SST+SSE</td><td></td><td></td></tr>
+</table>
+<p class="f">SST = Σ nᵢ(x̄ᵢ − x̄)² &nbsp; SSE = Σ (nᵢ−1)sᵢ²</p>
+<p class="n">H₀: tüm mean'ler eşit; Hₐ: <u>en az ikisi</u> farklı. Sağ kuyruk; H₀ doğruysa F ≈ 1. Büyük s / küçük s &lt; 2. Tersten: MST = F · MSE, SS = MS · df. η² = SST / SS(Total).</p>
+<p>F significant → <b>Tukey</b>. Değilse Tukey <u>yok</u>.</p>
+<p class="f">HSD = q(k, df<sub>error</sub>) · √( MSE / n )</p>
+<p class="n">n = grup başı. Fark &gt; HSD → o ikili farklı. <b>Bonferroni</b>: α / m; çift sayısı k(k−1)/2.</p>
+</div>
+
+<div class="box">
+<h2>9 · Block &amp; iki faktör</h2>
+<p><b>Block</b>: her treatment aynı birimlerde (b blok).</p>
+<p class="f">SSE = SS(Total) − SST − SSB</p>
+<p class="f">df<sub>error</sub> = (k−1)(b−1), &nbsp;F = MST / MSE</p>
+<p class="n">k = 2 → paired t ile aynı: F = t². Bloğu unutursan SSB hataya girer, F küçülür.</p>
+<p><b>İki faktör</b> (a × b): interaction df = (a−1)(b−1), error df = N − ab. <b>Önce interaction!</b></p>
+<p class="n">Çizgiler paralel → yok. Değil / kesişiyor → var: etkiyi her seviyede ayrı söyle, ortalamayı değil.</p>
+</div>
+
+<div class="box">
+<h2>Hangi test?</h2>
+<table>
+<tr><th>Durum</th><th>Test</th></tr>
+<tr><td>2 grup, mean, bağımsız</td><td>z (ikisi ≥ 30) / Welch</td></tr>
+<tr><td>aynı birim × 2</td><td>paired t</td></tr>
+<tr><td>2 oran</td><td>z (yön) / χ²</td></tr>
+<tr><td>2 yayılım</td><td>F / Brown–Forsythe</td></tr>
+<tr><td>kategori sayımı</td><td>χ²; E &lt; 5 → Fisher</td></tr>
+<tr><td>3+ mean, ayrı birim</td><td>one-way ANOVA</td></tr>
+<tr><td>3+ mean, aynı birim</td><td>block ANOVA</td></tr>
+<tr><td>2 faktör</td><td>two-factor ANOVA</td></tr>
+</table>
+</div>
+
+<div class="box">
+<h2>Şık elerken</h2>
+<p class="n">Yanlış: "H₀ is true / equal" · "p = P(H₀)" · küçük p = büyük etki · "F significant → hepsi farklı" · çok sayıda düzeltmesiz t test · yanlış df.</p>
+</div>
+
+<div class="box">
+<h2>fx-991ES PLUS</h2>
+<p class="n">MODE 3 (STAT) → 1 → verileri gir → AC. SHIFT 1 → 4: x̄, sx (s, n−1'li). SHIFT 1 → 5: P(z) = sol alan, R(z) = sağ alan.</p>
+</div>
+
+<div class="box">
+<h2>Örnek: ANOVA tablosu (QB3 Q16)</h2>
+<p>k = 5, grup başı 5 (N = 25), SST = 84, SS(Total) = 284</p>
+<p class="f">SSE = 284 − 84 = 200; &nbsp;df: 4 ve 20</p>
+<p class="f">MST = 84/4 = 21, &nbsp;MSE = 200/20 = 10</p>
+<p class="f">F = 2,1 &lt; 2,866 → fail to reject</p>
+<p class="n">Significant değil → Tukey yapılmaz. η² = 84/284 = 0,30.</p>
+</div>
+
+<div class="box">
+<h2>Örnek: paired t (QB4 Q4)</h2>
+<p>8 fark: d̄ = 1,0 · s<sub>d</sub> = 0,385 · α = 0,01, tek kuyruk</p>
+<p class="f">SE = 0,385 / √8 = 0,1363</p>
+<p class="f">t = 1,0 / 0,1363 = 7,34, df = 7 → reject</p>
+<p class="f">CI: 1,0 ± 2,365 · 0,1363 = (0,68; 1,32)</p>
+</div>
+
+</div>
+</div>
+</body>
+</html>

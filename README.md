@@ -101,8 +101,9 @@ the concepts with their actual formulas, what to read, and what to practice.
 Each topic links three things: the official textbook, the supplementary Walpole,
 and the instructor's own lecture note for that chapter.
 
-**3. Practice with [`exams/prep/`](exams/prep/) first.** `problems-for-midterm.pdf`
-and `problems-for-final.pdf` come from the instructor — they are the closest thing
+**3. Practice with [`exams/prep/`](exams/prep/) first.** It has a folder per exam,
+[`midterm/`](exams/prep/midterm/) and [`final/`](exams/prep/final/), each with a one-page
+cheat sheet. `problems-for-midterm.pdf` and `problems-for-final.pdf` come from the instructor — they are the closest thing
 to knowing what will be asked. Both sets cover the probability topics (1-6) and hold
 no hypothesis-testing questions; for Fall 2026-2027 practice from the McClave & Sincich
 exercises of Ch. 6 and Ch. 8 and the released notebook solutions.
@@ -120,7 +121,7 @@ each topic note. Everything above that heading is shared; below it is yours — 
 README.md        This page
 course-info.md   Resource map (textbook page offsets, topic → chapter), Turkish ↔ English glossary
 weeks/NN-*.md    One file per topic: the shared plan on top, everyone's notes below
-exams/           Photographs of real papers, prep/ (the instructor's pre-exam problem sets), practice/ (practice exams from elsewhere)
+exams/           Photographs of real papers, prep/midterm/ and prep/final/ (pre-exam problem sets, cheat sheets, a student-made practice final), practice/ (practice exams from elsewhere)
 resources/       books/ (McClave & Sincich official, Walpole supplementary), lecture-notes/ (the instructor's slides, chapter by chapter), supplement/ (topic summaries, descriptive statistics through hypothesis testing), 2026-2027-fall/ (that term's course information, weekly slides, notebooks/, examples/)
 ```
 

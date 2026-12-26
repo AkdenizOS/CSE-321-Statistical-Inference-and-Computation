@@ -17,7 +17,8 @@ not recorded.
 
 | Path | What it is |
 |------|-----------|
-| [`prep/`](prep/) | **Start here.** `problems-for-midterm.pdf` and `problems-for-final.pdf` come from the instructor |
+| [`prep/midterm/`](prep/midterm/) | **Start here for the midterm.** Cheat sheet for weeks 1–4 (Turkish, English); `problems-for-midterm.pdf` comes from the instructor |
+| [`prep/final/`](prep/final/) | **Start here for the final.** Cheat sheet for weeks 5–9 (Turkish, English); `practice-final.pdf` and its key, an unofficial 20-question set modelled on Question Banks 3 and 4; `problems-for-final.pdf` comes from the instructor |
 | [`practice/`](practice/) | Practice sets from other courses and universities: STT 351, EEM 209, ME_A 2023 and 2024, three 315-series practice papers, and a comprehensive set |
 | [`../resources/supplement/`](../resources/supplement/) | Seven topic summaries, descriptive statistics through hypothesis testing |
 

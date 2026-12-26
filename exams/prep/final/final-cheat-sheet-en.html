@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CSE 321 Final Cheat Sheet</title>
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 8mm; }
+  :root { --ink: #1d1d1f; --pen: #1f3f8f; --rule: #e6e9f0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #fff; color: var(--ink); }
+  body {
+    font-family: "Patrick Hand", "Comic Sans MS", cursive;
+    font-size: 13.6px; line-height: 1.2;
+  }
+  .page {
+    width: 194mm; height: 281mm; overflow: hidden;
+    background-image: repeating-linear-gradient(to bottom, transparent 0 17px, var(--rule) 17px 17.6px);
+  }
+  h1 {
+    font-family: "Caveat", cursive; font-size: 30px; margin: 0 0 3px; color: var(--pen);
+    border-bottom: 1.5px solid var(--pen);
+  }
+  h1 small { font-family: "Patrick Hand", cursive; font-size: 15px; color: var(--ink); }
+  .cols { column-count: 3; column-gap: 9px; column-rule: 1px dashed #c9cfdc; }
+  h2 {
+    font-family: "Caveat", cursive; font-size: 20px; color: var(--pen);
+    margin: 2px 0 0; break-after: avoid;
+  }
+  .box { break-inside: avoid; margin-bottom: 3px; }
+  p { margin: 0 0 1px; }
+  .f { font-size: 14.6px; margin: 0 0 0 5px; }
+  .n { color: #555; font-size: 12.7px; }
+  table { border-collapse: collapse; width: 100%; font-size: 12.4px; margin: 1px 0 3px; }
+  td, th { border: 1px solid #9aa3b5; padding: 0 3px; text-align: left; vertical-align: top; }
+  th { font-weight: normal; color: var(--pen); }
+  ul { margin: 0 0 2px; padding-left: 13px; }
+  li { margin: 0; }
+  b { color: var(--pen); font-weight: normal; text-decoration: underline; text-underline-offset: 2px; }
+</style>
+</head>
+<body>
+<div class="page">
+<h1>CSE 321 · Final cheat sheet <small>(Weeks 5, 6, 7, 9)</small></h1>
+<div class="cols">
+
+<div class="box">
+<h2>Symbols</h2>
+<table>
+<tr><td>n / N</td><td>per group / total observations</td></tr>
+<tr><td>k, b</td><td>number of treatments, blocks</td></tr>
+<tr><td>s<sub>p</sub></td><td>pooled std. deviation</td></tr>
+<tr><td>ν</td><td>Welch df</td></tr>
+<tr><td>p̂, q̂</td><td>sample proportion, q̂ = 1 − p̂</td></tr>
+<tr><td>O / E</td><td>observed / expected count</td></tr>
+<tr><td>δ</td><td>difference to detect</td></tr>
+</table>
+</div>
+
+<div class="box">
+<h2>The logic of every test</h2>
+<p class="f">statistic = (estimate − H₀ value) / SE</p>
+<p class="n">= signal / noise. "How many SEs?" (not in ms!)</p>
+<p><b>p-value</b>: if H₀ were true, the chance of a result at least this extreme. p ≤ α → <b>reject</b>; p &gt; α → <b>fail to reject</b>.</p>
+<p class="n">Two-tailed (≠): p = 2 × one tail. p range from the table: one tail 0.01–0.025 → ×2 → 0.02 &lt; p &lt; 0.05. Choose the direction <u>before</u> the data.</p>
+<table>
+<tr><th>α</th><th>z one-tailed</th><th>z two-tailed</th></tr>
+<tr><td>0.05</td><td>1.645</td><td>1.960</td></tr>
+<tr><td>0.01</td><td>2.326</td><td>2.576</td></tr>
+</table>
+</div>
+
+<div class="box">
+<h2>5 · Two independent means</h2>
+<p class="f">SE = √( s₁²/n₁ + s₂²/n₂ )</p>
+<p class="n">Variances add; s's and SEs do not. <u>Square</u> s!</p>
+<p><b>z</b>: n₁ ≥ 30 <u>and</u> n₂ ≥ 30 (not the total).</p>
+<p class="f">z = (x̄₁ − x̄₂) / SE</p>
+<p><b>Welch t</b> (small n, data ≈ normal; the default): same SE, df = ν</p>
+<p class="n">min(n₁,n₂) − 1 ≤ ν ≤ n₁+n₂−2. Moves toward n − 1 of the group with the larger s²/n. Round down for the table.</p>
+<p><b>Pooled t</b> (equal variances): df = n₁+n₂−2</p>
+<p class="f">s<sub>p</sub>² = [ (n₁−1)s₁² + (n₂−1)s₂² ] / (n₁+n₂−2)</p>
+<p class="f">t = (x̄₁ − x̄₂) / ( s<sub>p</sub> · √(1/n₁ + 1/n₂) )</p>
+<p class="n">Larger s / smaller s &gt; 2 → Welch. <b>Small group + large s</b> → pooled SE too small → false alarms. n₁ = n₂ → same t.</p>
+<p class="f">CI: (x̄₁ − x̄₂) ± t* · SE</p>
+<p class="n">Backwards: estimate = centre, SE = half-width / t*. A value inside the CI is not rejected, outside is. A 99% CI is wider than 95%.</p>
+<p class="f">Cohen's d = (x̄₁ − x̄₂) / s<sub>p</sub></p>
+<p class="n">0.2 small · 0.5 medium · 0.8 large. n × 4 → SE ÷ 2, t × 2, <b>d unchanged</b>.</p>
+</div>
+
+<div class="box">
+<h2>6 · Paired t</h2>
+<p><b>Same unit twice</b> → differences d first, then a one-sample t.</p>
+<p class="f">t = d̄ / ( s<sub>d</sub> / √n ), &nbsp;df = n − 1</p>
+<p class="f">CI: d̄ ± t* · s<sub>d</sub> / √n</p>
+<p class="n">n = number of <u>pairs</u>; differences ≈ normal. Unit-to-unit spread cancels → smaller SE.</p>
+</div>
+
+<div class="box">
+<h2>6 · Two proportions (A/B)</h2>
+<p class="f">pooled p̂ = (x₁ + x₂) / (n₁ + n₂)</p>
+<p class="f">test: SE = √( p̂(1−p̂)(1/n₁ + 1/n₂) )</p>
+<p class="f">z = (p̂₁ − p̂₂) / SE</p>
+<p class="f">CI: SE = √( p̂₁q̂₁/n₁ + p̂₂q̂₂/n₂ )</p>
+<p class="n">Test → pooled (H₀: p₁ = p₂). CI → separate rates. Condition: ≥ 15 successes and ≥ 15 failures per group.</p>
+<p class="f">n (per group) = (z<sub>α</sub>+z<sub>β</sub>)² (p₁q₁ + p₂q₂) / δ²</p>
+<p class="n">Round <u>up</u>. δ = p₂ − p₁. Two-tailed: z<sub>α/2</sub>. Power 0.80 → 0.842; 0.90 → 1.282.</p>
+</div>
+
+<div class="box">
+<h2>6 · Two variances: F</h2>
+<p class="f">F = larger s² / smaller s²</p>
+<p class="n">df: (n−1 of the top, n−1 of the bottom), order matters. Two-tailed → α/2 = 0.025 column. Needs normal data; skewed → <b>Brown–Forsythe</b>, larger n does not help.</p>
+</div>
+
+<div class="box">
+<h2>6 · Permutation</h2>
+<p class="f">p = splits at least as extreme / all splits</p>
+<p class="n">Independent: C(n₁+n₂, n₁) splits. Paired: 2ⁿ sign patterns. Count the observed one too! Smallest p = 1 / total.</p>
+</div>
+
+<div class="box">
+<h2>7 · Chi-square (counts)</h2>
+<p class="f">χ² = Σ (O − E)² / E</p>
+<p class="n">Divide by E, not O. Every cell. Always upper-tailed.</p>
+<p><b>Goodness of fit</b>: E = n · p<sub>i</sub>, df = k − 1</p>
+<p><b>Table</b>: E = row total × column total / n, df = (r−1)(c−1)</p>
+<p class="n">One sample → <b>independence</b>; fixed n per group → <b>homogeneity</b>. Same arithmetic.</p>
+<table>
+<tr><th>df</th><th>1</th><th>2</th><th>3</th><th>4</th><th>6</th></tr>
+<tr><td>χ² 0.05</td><td>3.841</td><td>5.991</td><td>7.815</td><td>9.488</td><td>12.592</td></tr>
+</table>
+<p><b>2 × 2</b>: χ² = z², df = 1, p = the two-tailed p of z. χ² has no direction; "is B better?" → one-tailed z.</p>
+<p><b>Any E &lt; 5</b> → do not trust the curve → Fisher / shuffling.</p>
+<p class="f">Fisher (all in A): C(n<sub>A</sub>, m) / C(N, m)</p>
+<p class="n">m = total failures. Equal groups: two-sided = × 2.</p>
+<p class="f">Cramér's V = √( χ² / (n(q−1)) ), &nbsp;q = min(r, c)</p>
+<p class="n">q = 2: 0.1 small · 0.3 medium · 0.5 large. Data × 10 → χ² × 10, V unchanged. Logs do not show cause.</p>
+</div>
+
+<div class="box">
+<h2>9 · One-way ANOVA</h2>
+<table>
+<tr><th></th><th>df</th><th>SS</th><th>MS</th><th>F</th></tr>
+<tr><td>Treat.</td><td>k−1</td><td>SST</td><td>SST/df</td><td>MST/MSE</td></tr>
+<tr><td>Error</td><td>N−k</td><td>SSE</td><td>SSE/df</td><td></td></tr>
+<tr><td>Total</td><td>N−1</td><td>SST+SSE</td><td></td><td></td></tr>
+</table>
+<p class="f">SST = Σ nᵢ(x̄ᵢ − x̄)² &nbsp; SSE = Σ (nᵢ−1)sᵢ²</p>
+<p class="n">H₀: all means equal; Hₐ: <u>at least two</u> differ. Upper tail; F ≈ 1 under H₀. Larger s / smaller s &lt; 2. Backwards: MST = F · MSE, SS = MS · df. η² = SST / SS(Total).</p>
+<p>F significant → <b>Tukey</b>. If not, <u>no</u> Tukey.</p>
+<p class="f">HSD = q(k, df<sub>error</sub>) · √( MSE / n )</p>
+<p class="n">n = per group. Difference &gt; HSD → that pair differs. <b>Bonferroni</b>: α / m; number of pairs k(k−1)/2.</p>
+</div>
+
+<div class="box">
+<h2>9 · Blocks &amp; two factors</h2>
+<p><b>Block</b>: every treatment on the same units (b blocks).</p>
+<p class="f">SSE = SS(Total) − SST − SSB</p>
+<p class="f">df<sub>error</sub> = (k−1)(b−1), &nbsp;F = MST / MSE</p>
+<p class="n">k = 2 → same as paired t: F = t². Forget the blocks and SSB joins the error, F shrinks.</p>
+<p><b>Two factors</b> (a × b): interaction df = (a−1)(b−1), error df = N − ab. <b>Interaction first!</b></p>
+<p class="n">Parallel lines → none. Not parallel / crossing → yes: report the effect at each level, not the average.</p>
+</div>
+
+<div class="box">
+<h2>Which test?</h2>
+<table>
+<tr><th>Situation</th><th>Test</th></tr>
+<tr><td>2 groups, mean, independent</td><td>z (both ≥ 30) / Welch</td></tr>
+<tr><td>same unit × 2</td><td>paired t</td></tr>
+<tr><td>2 proportions</td><td>z (direction) / χ²</td></tr>
+<tr><td>2 spreads</td><td>F / Brown–Forsythe</td></tr>
+<tr><td>category counts</td><td>χ²; E &lt; 5 → Fisher</td></tr>
+<tr><td>3+ means, separate units</td><td>one-way ANOVA</td></tr>
+<tr><td>3+ means, same units</td><td>block ANOVA</td></tr>
+<tr><td>2 factors</td><td>two-factor ANOVA</td></tr>
+</table>
+</div>
+
+<div class="box">
+<h2>Eliminating options</h2>
+<p class="n">Wrong: "H₀ is true / equal" · "p = P(H₀)" · small p = large effect · "F significant → all differ" · many uncorrected t tests · wrong df.</p>
+</div>
+
+<div class="box">
+<h2>fx-991ES PLUS</h2>
+<p class="n">MODE 3 (STAT) → 1 → enter data → AC. SHIFT 1 → 4: x̄, sx (s with n−1). SHIFT 1 → 5: P(z) = left area, R(z) = right area.</p>
+</div>
+
+<div class="box">
+<h2>Example: ANOVA table (QB3 Q16)</h2>
+<p>k = 5, 5 per group (N = 25), SST = 84, SS(Total) = 284</p>
+<p class="f">SSE = 284 − 84 = 200; &nbsp;df: 4 and 20</p>
+<p class="f">MST = 84/4 = 21, &nbsp;MSE = 200/20 = 10</p>
+<p class="f">F = 2.1 &lt; 2.866 → fail to reject</p>
+<p class="n">Not significant → no Tukey. η² = 84/284 = 0.30.</p>
+</div>
+
+<div class="box">
+<h2>Example: paired t (QB4 Q4)</h2>
+<p>8 differences: d̄ = 1.0 · s<sub>d</sub> = 0.385 · α = 0.01, one tail</p>
+<p class="f">SE = 0.385 / √8 = 0.1363</p>
+<p class="f">t = 1.0 / 0.1363 = 7.34, df = 7 → reject</p>
+<p class="f">CI: 1.0 ± 2.365 · 0.1363 = (0.68, 1.32)</p>
+</div>
+
+</div>
+</div>
+</body>
+</html>
