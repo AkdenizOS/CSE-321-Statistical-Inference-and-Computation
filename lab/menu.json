@@ -300,44 +300,6 @@
    ]
   },
   {
-   "title": "Konu notları",
-   "note": "Sekiz konunun hedefleri, kavramları ve okuma listesi (İngilizce)",
-   "items": [
-    {
-     "title": "1 · Statistics, Data, and Statistical Thinking",
-     "file": "weeks/01-statistics-and-statistical-thinking.md"
-    },
-    {
-     "title": "2 · Methods for Describing Sets of Data",
-     "file": "weeks/02-describing-sets-of-data.md"
-    },
-    {
-     "title": "3 · Probability",
-     "file": "weeks/03-probability.md"
-    },
-    {
-     "title": "4 · Discrete Random Variables",
-     "file": "weeks/04-discrete-random-variables.md"
-    },
-    {
-     "title": "5 · Continuous Random Variables",
-     "file": "weeks/05-continuous-random-variables.md"
-    },
-    {
-     "title": "6 · Sampling Distributions",
-     "file": "weeks/06-sampling-distributions.md"
-    },
-    {
-     "title": "7 · Estimation with Confidence Intervals",
-     "file": "weeks/07-confidence-intervals.md"
-    },
-    {
-     "title": "8 · Tests of Hypothesis",
-     "file": "weeks/08-hypothesis-testing.md"
-    }
-   ]
-  },
-  {
    "title": "Kitaplar ve ek alıştırmalar",
    "note": "İki ders kitabı, ders bilgisi ve başka derslerin sınavları",
    "items": [
