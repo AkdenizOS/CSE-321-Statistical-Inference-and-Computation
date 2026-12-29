@@ -1,17 +1,21 @@
 {
+ "$schema": "https://raw.githubusercontent.com/AkdenizOS/.github/main/schemas/course.schema.json",
+ "version": 2,
+ "code": "CSE 321",
+ "slug": "cse-321",
+ "repo": "CSE-321-Statistical-Inference-and-Computation",
+ "title": "Statistical Inference and Computation",
+ "program": "cse",
+ "year": 3,
  "lead": "Finale ve vizeye hazırlık soruları, haftalık etkileşimli dersler, slaytlar ve notebook'lar tek yerde.",
- "start": {
-  "title": "Final sorularını çöz",
-  "page": "?konu=soru-bankasi-3"
- },
  "parts": [
   {
    "title": "1–2. hafta · Temeller",
-   "note": "Veri, örneklem, olasılık ve sampling distribution",
-   "exam": "vize",
    "items": [
     {
+     "kind": "lesson",
      "slug": "inference-and-data",
+     "file": "lessons/inference-and-data.html",
      "title": "Description'dan inference'a: population, sample, veri",
      "lecture": "W1",
      "min": 51,
@@ -22,7 +26,9 @@
      ]
     },
     {
+     "kind": "lesson",
      "slug": "descriptive-recap",
+     "file": "lessons/descriptive-recap.html",
      "title": "Center, spread, z-score, box plot ve normal distribution",
      "lecture": "W1",
      "min": 60,
@@ -32,7 +38,9 @@
      ]
     },
     {
+     "kind": "lesson",
      "slug": "probability-toolkit",
+     "file": "lessons/probability-toolkit.html",
      "title": "Linear combination, covariance ve correlation",
      "lecture": "W2",
      "min": 50,
@@ -42,7 +50,9 @@
      ]
     },
     {
+     "kind": "lesson",
      "slug": "sampling-distributions",
+     "file": "lessons/sampling-distributions.html",
      "title": "Sampling distribution, standard error ve CLT",
      "lecture": "W2",
      "min": 59,
@@ -51,15 +61,17 @@
       "Çıkmış sorular"
      ]
     }
-   ]
+   ],
+   "note": "Veri, örneklem, olasılık ve sampling distribution",
+   "exam": "vize"
   },
   {
    "title": "3–4. hafta · Hypothesis testing",
-   "note": "Ortalama, oran ve varyans testleri, güven aralığı, power",
-   "exam": "vize",
    "items": [
     {
+     "kind": "lesson",
      "slug": "tests-for-a-mean",
+     "file": "lessons/tests-for-a-mean.html",
      "title": "Hypothesis test mantığı: bir mean için z ve t",
      "lecture": "W3",
      "min": 59,
@@ -69,7 +81,9 @@
      ]
     },
     {
+     "kind": "lesson",
      "slug": "proportion-variance-tests",
+     "file": "lessons/proportion-variance-tests.html",
      "title": "Proportion ve variance testleri",
      "lecture": "W4",
      "min": 64,
@@ -79,7 +93,9 @@
      ]
     },
     {
+     "kind": "lesson",
      "slug": "power-and-sample-size",
+     "file": "lessons/power-and-sample-size.html",
      "title": "Type II error, power ve sample size",
      "lecture": "W4",
      "min": 55,
@@ -89,7 +105,9 @@
      ]
     },
     {
+     "kind": "lesson",
      "slug": "intervals-and-using-tests",
+     "file": "lessons/intervals-and-using-tests.html",
      "title": "Confidence interval'lar ve testleri doğru kullanmak",
      "lecture": "W4",
      "min": 61,
@@ -98,62 +116,71 @@
       "Her sınavda"
      ]
     }
-   ]
+   ],
+   "note": "Ortalama, oran ve varyans testleri, güven aralığı, power",
+   "exam": "vize"
   },
   {
    "title": "Vize sınavı",
-   "note": "Bu dönemin vizesi, 1–4. hafta soru bankaları ve formül kâğıdı",
-   "exam": "vize",
    "items": [
     {
+     "kind": "lesson",
      "slug": "vize-2026-2027",
+     "file": "lessons/vize-2026-2027.html",
      "title": "Vize 2026–2027: çözümlü sorular",
      "lecture": "Vize",
      "min": 75,
-     "desc": "A–D gruplarının 40 ayrı çoktan seçmeli sorusu, konuya göre sıralı ve çözümlü.",
-     "count": 40
+     "desc": "A–D gruplarının 40 ayrı çoktan seçmeli sorusu, konuya göre sıralı ve çözümlü."
     },
     {
+     "kind": "lesson",
      "slug": "soru-bankasi-1",
+     "file": "lessons/soru-bankasi-1.html",
      "title": "Soru bankası 1: 1–4. haftalar",
      "lecture": "W1–W4",
      "min": 120,
-     "desc": "Hocanın ilk dört hafta için hazırladığı 25 açık uçlu soru, ipuçları ve çözümleriyle.",
-     "count": 25
+     "desc": "Hocanın ilk dört hafta için hazırladığı 25 açık uçlu soru, ipuçları ve çözümleriyle."
     },
     {
+     "kind": "lesson",
      "slug": "soru-bankasi-2",
+     "file": "lessons/soru-bankasi-2.html",
      "title": "Soru bankası 2: 1–4. haftalar",
      "lecture": "W1–W4",
      "min": 152,
-     "desc": "İlk dört haftanın ikinci seti: 30 soru, ipuçları ve çözümleriyle.",
-     "count": 30
+     "desc": "İlk dört haftanın ikinci seti: 30 soru, ipuçları ve çözümleriyle."
     },
     {
-     "title": "Vize cevap anahtarları A–D (PDF)",
-     "file": "exams/2026-2027-fall-midterm-keys.pdf"
+     "kind": "file",
+     "file": "exams/archive/2026-2027-fall-midterm-keys.pdf",
+     "title": "Vize cevap anahtarları A–D (PDF)"
     },
     {
-     "title": "Vize formül kâğıdı (Türkçe)",
-     "file": "exams/prep/midterm/midterm-cheat-sheet.pdf"
+     "kind": "file",
+     "file": "exams/archive/prep/midterm/midterm-cheat-sheet.pdf",
+     "title": "Vize formül kâğıdı (Türkçe)"
     },
     {
-     "title": "Vize formül kâğıdı (İngilizce)",
-     "file": "exams/prep/midterm/midterm-cheat-sheet-en.pdf"
+     "kind": "file",
+     "file": "exams/archive/prep/midterm/midterm-cheat-sheet-en.pdf",
+     "title": "Vize formül kâğıdı (İngilizce)"
     },
     {
-     "title": "Vize öncesi olasılık soruları",
-     "file": "exams/prep/midterm/problems-for-midterm.pdf"
+     "kind": "file",
+     "file": "exams/archive/prep/midterm/problems-for-midterm.pdf",
+     "title": "Vize öncesi olasılık soruları"
     }
-   ]
+   ],
+   "note": "Bu dönemin vizesi, 1–4. hafta soru bankaları ve formül kâğıdı",
+   "exam": "vize"
   },
   {
    "title": "5–7. hafta · İki sample",
-   "note": "Bağımsız ve eşli örneklemler, kategorik veri",
-   "exam": "final",
    "items": [
     {
+     "kind": "lesson",
      "slug": "two-sample-independent",
+     "file": "lessons/two-sample-independent.html",
      "title": "İki bağımsız sample: pooled ve Welch t",
      "lecture": "W5",
      "min": 66,
@@ -163,7 +190,9 @@
      ]
     },
     {
+     "kind": "lesson",
      "slug": "paired-proportions-variances",
+     "file": "lessons/paired-proportions-variances.html",
      "title": "Paired design, iki proportion, iki variance",
      "lecture": "W6",
      "min": 68,
@@ -173,7 +202,9 @@
      ]
     },
     {
+     "kind": "lesson",
      "slug": "categorical-data",
+     "file": "lessons/categorical-data.html",
      "title": "Goodness of fit ve contingency table",
      "lecture": "W7",
      "min": 73,
@@ -182,15 +213,17 @@
       "McClave Ch.13"
      ]
     }
-   ]
+   ],
+   "note": "Bağımsız ve eşli örneklemler, kategorik veri",
+   "exam": "final"
   },
   {
    "title": "9. hafta · ANOVA",
-   "note": "Experimental design ve ANOVA",
-   "exam": "final",
    "items": [
     {
+     "kind": "lesson",
      "slug": "anova",
+     "file": "lessons/anova.html",
      "title": "Experimental design ve ANOVA",
      "lecture": "W9",
      "min": 75,
@@ -199,76 +232,76 @@
       "McClave Ch.10"
      ]
     }
-   ]
+   ],
+   "note": "Experimental design ve ANOVA",
+   "exam": "final"
   },
   {
    "title": "Final sınavı",
-   "note": "5–9. hafta soru bankaları, deneme finali ve formül kâğıdı",
-   "exam": "final",
    "items": [
     {
+     "kind": "lesson",
      "slug": "soru-bankasi-3",
+     "file": "lessons/soru-bankasi-3.html",
      "title": "Soru bankası 3: 5–9. haftalar",
      "lecture": "Final",
      "min": 184,
-     "desc": "Hocanın final için hazırladığı 34 soru: iki mean, paired, proportion, variance, chi-square ve ANOVA, adım adım çözümlü.",
-     "count": 34
+     "desc": "Hocanın final için hazırladığı 34 soru: iki mean, paired, proportion, variance, chi-square ve ANOVA, adım adım çözümlü."
     },
     {
+     "kind": "lesson",
      "slug": "soru-bankasi-4",
+     "file": "lessons/soru-bankasi-4.html",
      "title": "Soru bankası 4: derste çözülen final soruları",
      "lecture": "Final",
      "min": 113,
-     "desc": "Hocanın derste çözdüğü 18 final sorusu ve çözümleri, 5–9. haftalar.",
-     "count": 18
+     "desc": "Hocanın derste çözdüğü 18 final sorusu ve çözümleri, 5–9. haftalar."
     },
     {
+     "kind": "lesson",
      "slug": "final-review",
+     "file": "lessons/final-review.html",
      "title": "Final çalışma dersi",
      "lecture": "Final",
      "min": 64,
      "desc": "Doğru testi seç, varsayımları denetle, güven aralığını ve çıkarımı yorumla."
     },
     {
-     "title": "Karışık test: 10 rastgele soru",
-     "page": "practice.html?mode=mixed"
+     "kind": "file",
+     "file": "exams/archive/prep/final/practice-final.pdf",
+     "title": "Deneme finali (5–9. hafta, 20 soru)"
     },
     {
-     "title": "Tekrar kuyruğu: yanlışların",
-     "page": "practice.html?mode=queue"
+     "kind": "file",
+     "file": "exams/archive/prep/final/practice-final-key.pdf",
+     "title": "Deneme finali cevapları"
     },
     {
-     "title": "2025–2026 final, B grubu",
-     "file": "exams/2025-2026-final-group-b"
+     "kind": "file",
+     "file": "exams/archive/prep/final/final-cheat-sheet.pdf",
+     "title": "Final formül kâğıdı (Türkçe)"
     },
     {
-     "title": "Deneme finali (5–9. hafta, 20 soru)",
-     "file": "exams/prep/final/practice-final.pdf"
+     "kind": "file",
+     "file": "exams/archive/prep/final/final-cheat-sheet-en.pdf",
+     "title": "Final formül kâğıdı (İngilizce)"
     },
     {
-     "title": "Deneme finali cevapları",
-     "file": "exams/prep/final/practice-final-key.pdf"
-    },
-    {
-     "title": "Final formül kâğıdı (Türkçe)",
-     "file": "exams/prep/final/final-cheat-sheet.pdf"
-    },
-    {
-     "title": "Final formül kâğıdı (İngilizce)",
-     "file": "exams/prep/final/final-cheat-sheet-en.pdf"
-    },
-    {
-     "title": "Final öncesi olasılık soruları",
-     "file": "exams/prep/final/problems-for-final.pdf"
+     "kind": "file",
+     "file": "exams/archive/prep/final/problems-for-final.pdf",
+     "title": "Final öncesi olasılık soruları"
     }
-   ]
+   ],
+   "note": "5–9. hafta soru bankaları, deneme finali ve formül kâğıdı",
+   "exam": "final"
   },
   {
    "title": "11–14. hafta · Ek konular",
-   "note": "Regression ve nonparametric yöntemler",
    "items": [
     {
+     "kind": "lesson",
      "slug": "simple-regression",
+     "file": "lessons/simple-regression.html",
      "title": "Simple linear regression ve correlation",
      "lecture": "W11",
      "min": 57,
@@ -278,7 +311,9 @@
      ]
     },
     {
+     "kind": "lesson",
      "slug": "multiple-regression",
+     "file": "lessons/multiple-regression.html",
      "title": "Multiple regression ve diagnostics",
      "lecture": "W12–W13",
      "min": 64,
@@ -288,7 +323,9 @@
      ]
     },
     {
+     "kind": "lesson",
      "slug": "nonparametric",
+     "file": "lessons/nonparametric.html",
      "title": "Nonparametric yöntemler: sign, Wilcoxon, Kruskal–Wallis",
      "lecture": "W14",
      "min": 62,
@@ -297,41 +334,56 @@
       "Walpole Ch.16"
      ]
     }
-   ]
+   ],
+   "note": "Regression ve nonparametric yöntemler"
   },
   {
    "title": "Kitaplar ve ek alıştırmalar",
-   "note": "İki ders kitabı, ders bilgisi ve başka derslerin sınavları",
    "items": [
     {
-     "title": "McClave & Sincich, Statistics 13e",
-     "file": "resources/books/mcclave-sincich-statistics-13e.pdf"
+     "kind": "file",
+     "file": "resources/books/mcclave-sincich-statistics-13e.pdf",
+     "title": "McClave & Sincich, Statistics 13e"
     },
     {
-     "title": "Walpole, Probability & Statistics 9e",
-     "file": "resources/books/walpole-probability-and-statistics-9e.pdf"
+     "kind": "file",
+     "file": "resources/books/walpole-probability-and-statistics-9e.pdf",
+     "title": "Walpole, Probability & Statistics 9e"
     },
     {
-     "title": "Tarihsiz final",
-     "file": "exams/undated-stats-final.pdf"
+     "kind": "file",
+     "file": "exams/archive/undated-stats-final.pdf",
+     "title": "Tarihsiz final"
     },
     {
-     "title": "Başka derslerin alıştırma ve sınavları",
-     "file": "exams/practice"
+     "kind": "file",
+     "file": "resources/2026-2027-fall/00-course-info.pdf",
+     "title": "Ders bilgisi ve haftalık plan"
+    }
+   ],
+   "note": "İki ders kitabı, ders bilgisi ve başka derslerin sınavları"
+  },
+  {
+   "id": "sinav-arsivi",
+   "title": "Sınav arşivi & çıkmışlar",
+   "note": "Kırpılmış çıkmış sorular ve ham sınav PDF arşivi",
+   "items": [
+    {
+     "kind": "questions",
+     "title": "Soru bankası ve sınav arşivi"
     },
     {
-     "title": "Önceki dönemlerin ders notları",
-     "file": "resources/lecture-notes"
-    },
-    {
-     "title": "Ders bilgisi ve haftalık plan",
-     "file": "resources/2026-2027-fall/00-course-info.pdf"
-    },
-    {
-     "title": "Soru bankaları (PDF)",
-     "file": "resources/2026-2027-fall/examples"
+     "kind": "questions",
+     "title": "2025–2026 Finali (B Grubu)",
+     "hash": "2025-2026-final-b",
+     "count": 2
     }
    ]
   }
- ]
+ ],
+ "start": {
+  "title": "Final sorularını çöz",
+  "page": "?konu=soru-bankasi-3"
+ },
+ "questions": "exams/questions.json"
 }

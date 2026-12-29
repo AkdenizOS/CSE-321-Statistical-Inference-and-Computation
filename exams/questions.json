@@ -1,0 +1,182 @@
+{
+ "$schema": "https://raw.githubusercontent.com/AkdenizOS/.github/main/schemas/questions.schema.json",
+ "version": 2,
+ "papers": [
+  {
+   "id": "2026-2027-fall-midterm-keys",
+   "title": "2026 2027 fall midterm keys",
+   "exam": "vize",
+   "file": "exams/archive/2026-2027-fall-midterm-keys.pdf"
+  },
+  {
+   "id": "practice-315practice-2",
+   "title": "practice · 315Practice 2",
+   "exam": "practice",
+   "file": "exams/archive/practice/315Practice 2.pdf"
+  },
+  {
+   "id": "practice-315practice3",
+   "title": "practice · 315Practice3",
+   "exam": "practice",
+   "file": "exams/archive/practice/315Practice3.pdf"
+  },
+  {
+   "id": "practice-315practice1",
+   "title": "practice · 315practice1",
+   "exam": "practice",
+   "file": "exams/archive/practice/315practice1.pdf"
+  },
+  {
+   "id": "practice-comprehensive-exam-practice",
+   "title": "practice · COMPREHENSIVE EXAM PRACTICE",
+   "exam": "practice",
+   "file": "exams/archive/practice/COMPREHENSIVE EXAM PRACTICE.pdf"
+  },
+  {
+   "id": "practice-eem209-probability-theory-statistical-analysis",
+   "title": "practice · EEM209 Probability Theory & Statistical Analysis",
+   "exam": "practice",
+   "file": "exams/archive/practice/EEM209 Probability Theory & Statistical Analysis.pdf"
+  },
+  {
+   "id": "practice-me-a-2023",
+   "title": "practice · ME A 2023",
+   "exam": "practice",
+   "file": "exams/archive/practice/ME_A_2023.pdf"
+  },
+  {
+   "id": "practice-me-a-2024",
+   "title": "practice · ME A 2024",
+   "exam": "practice",
+   "file": "exams/archive/practice/ME_A_2024.pdf"
+  },
+  {
+   "id": "practice-stt-351-exam-1-prep",
+   "title": "practice · STT 351 Exam 1 PREP",
+   "exam": "practice",
+   "file": "exams/archive/practice/STT 351 Exam 1 PREP.doc"
+  },
+  {
+   "id": "practice-eem209-final-exercises",
+   "title": "practice · eem209 final exercises",
+   "exam": "final",
+   "file": "exams/archive/practice/eem209-final-exercises.pdf"
+  },
+  {
+   "id": "prep-final-final-cheat-sheet-en",
+   "title": "prep · final · final cheat sheet en",
+   "exam": "final",
+   "file": "exams/archive/prep/final/final-cheat-sheet-en.pdf"
+  },
+  {
+   "id": "prep-final-final-cheat-sheet",
+   "title": "prep · final · final cheat sheet",
+   "exam": "final",
+   "file": "exams/archive/prep/final/final-cheat-sheet.pdf"
+  },
+  {
+   "id": "prep-final-practice-final",
+   "title": "prep · final · practice final",
+   "exam": "final",
+   "file": "exams/archive/prep/final/practice-final.pdf",
+   "solutionFile": "exams/archive/prep/final/practice-final-key.pdf"
+  },
+  {
+   "id": "prep-final-problems-for-final",
+   "title": "prep · final · problems for final",
+   "exam": "final",
+   "file": "exams/archive/prep/final/problems-for-final.pdf"
+  },
+  {
+   "id": "prep-midterm-midterm-cheat-sheet-en",
+   "title": "prep · midterm · midterm cheat sheet en",
+   "exam": "vize",
+   "file": "exams/archive/prep/midterm/midterm-cheat-sheet-en.pdf"
+  },
+  {
+   "id": "prep-midterm-midterm-cheat-sheet",
+   "title": "prep · midterm · midterm cheat sheet",
+   "exam": "vize",
+   "file": "exams/archive/prep/midterm/midterm-cheat-sheet.pdf"
+  },
+  {
+   "id": "prep-midterm-problems-for-midterm",
+   "title": "prep · midterm · problems for midterm",
+   "exam": "vize",
+   "file": "exams/archive/prep/midterm/problems-for-midterm.pdf"
+  },
+  {
+   "id": "undated-stats-final",
+   "title": "undated stats final",
+   "exam": "final",
+   "file": "exams/archive/undated-stats-final.pdf"
+  }
+ ],
+ "questions": [
+  {
+   "id": "cse321-final-2025-2026-b-s15",
+   "type": "open",
+   "group": "2025-2026-final-b",
+   "topics": [
+    "sampling-distributions"
+   ],
+   "exam": "final",
+   "label": "2025–2026 · B grubu · Soru 15",
+   "number": "Soru 15",
+   "image": "exams/crops/2025-2026-final-b-s15.webp",
+   "imageWidth": 1035,
+   "imageHeight": 162,
+   "imageAlt": "B grubu final Soru 15. Golf skorlarının ortalaması 61, standart sapması 3.5. 49 golfçünün ortalamasının 62'yi aşma olasılığı soruluyor.",
+   "paper": "exams/archive/2025-2026-final-group-b/page-1.jpeg",
+   "summary": "CLT ve örneklem ortalaması dağılımı: n=49 golfçünün ortalama skorunun 62'yi aşma olasılığı.",
+   "stemHtml": "<p><strong>Görev.</strong> Golf skorlarının anakütle ortalaması 61, standart sapması 3.5 puan. Bugün oynayan 49 golfçünün ortalama skorunun 62'yi aşma olasılığını bul.</p>",
+   "hints": [
+    "Gözlem dağılımı ile $\\bar X$'in dağılımını ayır. 49 bağımsız skoru ortalayınca standart sapmayı neye bölersin?"
+   ],
+   "solutionHtml": "<p>Bağımsız ve temsil edici skorlar varsayımıyla CLT yaklaşımı kullanılır. $SE=3.5/\\sqrt{49}=0.5$ puan ve $z=(62-61)/0.5=2$. Sağ kuyruk $1-\\Phi(2)=0.02275\\approx0.0228$. <strong>D</strong>. Şık C olan 0.9772 sol kuyruktur.</p>"
+  },
+  {
+   "id": "cse321-final-2025-2026-b-s17",
+   "type": "open",
+   "group": "2025-2026-final-b",
+   "topics": [
+    "proportion-variance-tests"
+   ],
+   "exam": "final",
+   "label": "2025–2026 · B grubu · Soru 17",
+   "number": "Soru 17",
+   "image": "exams/crops/2025-2026-final-b-s17.webp",
+   "imageWidth": 1138,
+   "imageHeight": 178,
+   "imageAlt": "B grubu final Soru 17. Normal dağılımlı 12 CD çaların değiştirilme süresinin ortalaması 8.6, standart sapması 4.4 yıl. Anakütle varyansı için yüzde 99 güven aralığı soruluyor.",
+   "paper": "exams/archive/2025-2026-final-group-b/page-1.jpeg",
+   "summary": "Ki-kare dağılımıyla anakütle varyansı için %99 güven aralığı (n=12, s=4.4 yıl).",
+   "stemHtml": "<p><strong>Görev.</strong> Rastgele seçilen 12 CD çaların değiştirilme süresinin ortalaması 8.6 yıl, standart sapması 4.4 yıl. Normal anakütledeki varyans için %99 güven aralığını iki ondalık basamakla ver.</p>",
+   "hints": [
+    "11 serbestlik derecesiyle iki kuyruğa 0.005'er ayır. Kritik değerler için tablonun sol alan mı sağ alan mı verdiğini kontrol et."
+   ],
+   "solutionHtml": "<p>Sol alanla $q_{0.005}\\approx2.603$, $q_{0.995}\\approx26.757$. Pay $11\\cdot4.4^2=212.96$ yıl². $\\sigma^2$ paydada olduğu için $212.96/26.757$ alt, $212.96/2.603$ üst uç olur. Hassas kuantillerle $(7.96,81.81)$ yıl², <strong>D</strong>. Ortalama 8.6 yıl varyans aralığı hesabına girmez.</p>"
+  }
+ ],
+ "groups": [
+  {
+   "id": "2025-2026-final-b",
+   "title": "2025–2026 Finali (B Grubu)",
+   "note": "Kırpılmış sınav görselleri ve çözümlü çıkmış sorular",
+   "exam": "final",
+   "primary": true
+  }
+ ],
+ "topics": [
+  {
+   "id": "sampling-distributions",
+   "title": "Sampling distributions & CLT",
+   "lesson": "sampling-distributions"
+  },
+  {
+   "id": "proportion-variance-tests",
+   "title": "Varyans güven aralığı ve testleri",
+   "lesson": "proportion-variance-tests"
+  }
+ ]
+}
