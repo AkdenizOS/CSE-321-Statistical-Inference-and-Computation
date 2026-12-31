@@ -6,6 +6,7 @@ Etkileşimli görünüm: [akdenizos.org/lec/cse-321/?sorular](https://akdenizos.
 
 | Sınav | Tür | Dosya | Çözüm | Not |
 |---|---|---|---|---|
+| 2026–2027 Güz Finali (A–H) · A grubu öğrenci çözümü | final | [2026-2027-fall-final-groups-a-h.pdf](../exams/archive/2026-2027-fall-final-groups-a-h.pdf) | [2026-2027-fall-final-group-a-solutions-kurucay.pdf](../exams/archive/2026-2027-fall-final-group-a-solutions-kurucay.pdf) | A grubu için el yazısı öğrenci çözümü. A–H kitapçıklarındaki 160 sorunun cevapları ayrı ayrı hesaplandı. |
 | 2026 2027 fall midterm keys | vize | [2026-2027-fall-midterm-keys.pdf](../exams/archive/2026-2027-fall-midterm-keys.pdf) | — | — |
 | practice · 315Practice 2 | practice | [315Practice 2.pdf](../exams/archive/practice/315Practice 2.pdf) | — | — |
 | practice · 315Practice3 | practice | [315Practice3.pdf](../exams/archive/practice/315Practice3.pdf) | — | — |
@@ -27,8 +28,16 @@ Etkileşimli görünüm: [akdenizos.org/lec/cse-321/?sorular](https://akdenizos.
 
 ## Soru Bankası Özeti
 
-Toplam **2** soru (0 çoktan seçmeli, 2 klasik/görselli). Tüm sorular tek kaynak olan [`questions.json`](questions.json) dosyasındadır.
+Toplam **162** soru (160 çoktan seçmeli, 2 klasik/görselli). Tüm sorular tek kaynak olan [`questions.json`](questions.json) dosyasındadır.
 
 | Grup | Soru | Açıklama |
 |---|---:|---|
+| [2026–2027 Güz Finali · A grubu](https://akdenizos.org/lec/cse-321/?sorular#2026-2027-final-a) | 20 | 20 soru · 60 dakika · Hesaplanmış açıklamalı yanıtlar |
+| [2026–2027 Güz Finali · B grubu](https://akdenizos.org/lec/cse-321/?sorular#2026-2027-final-b) | 20 | 20 soru · 60 dakika · Hesaplanmış açıklamalı yanıtlar |
+| [2026–2027 Güz Finali · C grubu](https://akdenizos.org/lec/cse-321/?sorular#2026-2027-final-c) | 20 | 20 soru · 60 dakika · Hesaplanmış açıklamalı yanıtlar |
+| [2026–2027 Güz Finali · D grubu](https://akdenizos.org/lec/cse-321/?sorular#2026-2027-final-d) | 20 | 20 soru · 60 dakika · Hesaplanmış açıklamalı yanıtlar |
+| [2026–2027 Güz Finali · E grubu](https://akdenizos.org/lec/cse-321/?sorular#2026-2027-final-e) | 20 | 20 soru · 60 dakika · Hesaplanmış açıklamalı yanıtlar |
+| [2026–2027 Güz Finali · F grubu](https://akdenizos.org/lec/cse-321/?sorular#2026-2027-final-f) | 20 | 20 soru · 60 dakika · Hesaplanmış açıklamalı yanıtlar |
+| [2026–2027 Güz Finali · G grubu](https://akdenizos.org/lec/cse-321/?sorular#2026-2027-final-g) | 20 | 20 soru · 60 dakika · Hesaplanmış açıklamalı yanıtlar |
+| [2026–2027 Güz Finali · H grubu](https://akdenizos.org/lec/cse-321/?sorular#2026-2027-final-h) | 20 | 20 soru · 60 dakika · Hesaplanmış açıklamalı yanıtlar |
 | [2025–2026 Finali (B Grubu)](https://akdenizos.org/lec/cse-321/?sorular#2025-2026-final-b) | 2 | Kırpılmış sınav görselleri ve çözümlü çıkmış sorular |
